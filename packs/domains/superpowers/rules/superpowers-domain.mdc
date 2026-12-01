@@ -1,0 +1,11 @@
+---
+description: Route Superpowers workflow requests to packs/domains/superpowers
+alwaysApply: false
+---
+
+# Superpowers domain
+
+When the user asks to brainstorm, write a plan, use TDD, systematically debug, or run subagent-driven development:
+
+1. Read `packs/domains/superpowers/ENGAGE.md`.
+2. Start with `using-superpowers`, then the matching workflow skill.

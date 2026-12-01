@@ -1,0 +1,13 @@
+---
+description: Route AWS infrastructure work to packs/domains/aws
+globs: "**/aws/**/*;**/cdk/**/*;**/cloudformation/**/*;**/terraform/**/*"
+alwaysApply: false
+---
+
+# AWS domain
+
+When the task is AWS services, CDK, IAM, Lambda, containers, or Bedrock:
+
+1. Read `packs/domains/aws/ENGAGE.md`.
+2. Load the matching `aws-*` skill.
+3. Keep secrets out of git; never invent production account details.

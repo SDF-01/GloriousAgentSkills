@@ -1,0 +1,14 @@
+---
+description: Route specialized Claude-template catalog skills into Cursor via packs/domains/claude-templates
+alwaysApply: false
+---
+
+# Claude templates domain (Cursor)
+
+When the needed skill is not in `packs/canonical` or another domain pack:
+
+1. Open `packs/domains/claude-templates/ENGAGE.md`.
+2. Pick a category index under `categories/`.
+3. Load only the matching `skills/<name>/SKILL.md`.
+
+Do not dump `packs/runtimes/claude/templates` into context.

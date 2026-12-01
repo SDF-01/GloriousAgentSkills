@@ -1,0 +1,14 @@
+---
+description: Route UI/UX work to packs/domains/ui-ux
+globs: "**/components/**/*.{tsx,jsx,vue,css,scss};**/app/**/*.{tsx,jsx};**/*.css"
+alwaysApply: false
+---
+
+# UI / UX domain
+
+When the task is visual layout, landing pages, components, or design-system work:
+
+1. Read `packs/domains/ui-ux/ENGAGE.md`.
+2. Start with `ui-ux-pro-max` or `ui-design`.
+3. For pop / viral / DTC / social-ad landings: `viral-pop-landing` then `bold-launch` or `typeui-bold`.
+4. Prefer Mobbin / Figma / superdesign before inventing UI.

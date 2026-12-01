@@ -1,0 +1,22 @@
+---
+description: Route common intents to GloriousAgentSkills packs (public)
+alwaysApply: true
+---
+
+# Auto-engage routing (GloriousAgentSkills)
+
+When the user request matches a row, open ENGAGE.md or the matching skill first, then act.
+
+| Intent signals | Open first |
+|---|---|
+| UI, UX, landing, layout, component visual, Mobbin, Figma | `.cursor/skills/ui-ux/` + `packs/domains/ui-ux/ENGAGE.md` |
+| Superpowers, brainstorm, write plan, TDD, systematic debug | `.cursor/skills/superpowers/` + `packs/domains/superpowers/ENGAGE.md` |
+| Game, Unity, Unreal, Godot, Roblox, Phaser, gameplay, VFX, HUD, GDD | `.cursor/skills/gamedev/` + `packs/domains/gamedev/ENGAGE.md` |
+| AWS, CDK, IAM, Lambda, Bedrock, CloudFormation | `.cursor/skills/aws/` + `packs/domains/aws/ENGAGE.md` |
+| Specialized Claude catalog skill | `.cursor/skills/claude-templates/<category>/` + `packs/domains/claude-templates/ENGAGE.md` |
+| Security, secrets, destructive commands | `packs/canonical/rules/security/` |
+| Tests, CI, verify before done | `packs/canonical/skills/testing-test-before-complete/` |
+| Deploy, push, Vercel, Netlify | `packs/canonical/rules/deployment/` + human approval for production |
+| Equip / `/equip` / install skills pack | `.cursor/commands/equip.md` then `scripts/install-into-repo.ps1` |
+
+Category map: `packs/CATEGORIES.md`. Domain playbooks: `packs/domains/*/ENGAGE.md`.

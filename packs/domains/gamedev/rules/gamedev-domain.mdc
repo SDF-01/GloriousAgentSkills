@@ -1,0 +1,13 @@
+---
+description: Route game development work to packs/domains/gamedev
+globs: "**/*.{gd,tscn,godot,unity,uasset,umap,cs,cpp,h,hlsl,glsl,vue,tsx,ts,js}"
+alwaysApply: false
+---
+
+# Gamedev domain
+
+When the task is about games, engines, gameplay, VFX, levels, or game audio:
+
+1. Read `packs/domains/gamedev/ENGAGE.md`.
+2. Prefer engine-specific skills (`godot-*`, `unity-*`, `unreal-*`, `roblox-*`, `phaser-*`, `threejs` game skills).
+3. Use `packs/domains/gamedev/agents/gamedev-specialist.md` for broad game architecture asks.
