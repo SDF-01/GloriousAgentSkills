@@ -1,5 +1,5 @@
 ﻿# Export GloriousAgentSkills: full Agent Dev Ops harness minus personal/host-only content.
-# Ships the same folder layout (runtimes, packs, scripts, mcp, training, ...).
+# Ships the same folder layout (runtimes, packs, scripts, training, ...).
 # Includes reusable CAD / Fritzing / ERD / reverse-engineering specialty packs.
 # Excludes: personal app harvested packs, per-project Cursor rules, Engawa,
 # domain vendor trees (skills are materialized), secrets, and node_modules.
@@ -269,15 +269,20 @@ powershell -ExecutionPolicy Bypass -File .\scripts\sync-cursor-live.ps1
 | `data/` | ERD / schema diagram skills |
 | `reverse-engineering/` | Reverse Engineer Anything workflow |
 
-Also shipped: `packs/runtimes/`, `packs/harvested/` (specialty only), all IDE live roots, `scripts/`, `mcp/`, `training/`, `reference/`, `plugins-mirror/`.
+Also shipped: `packs/runtimes/`, `packs/harvested/` (specialty only), all IDE live roots, `scripts/`, `training/`, `reference/`, `plugins-mirror/`.
 
-Excluded on purpose: personal app packs (AFOQT, Plane Seat, Bill Tracker, ATAK, PACAF, etc.), machine-local CAD runners / MCP host paths, `.cursor/rules/projects`, Engawa/Habblaud, domain `vendor/` trees, secrets.
+Excluded on purpose: personal app packs (AFOQT, Plane Seat, Bill Tracker, ATAK, PACAF, etc.), machine-local `mcp/` allowlists and CAD runners / MCP host paths, `.cursor/rules/projects`, Engawa/Habblaud, domain `vendor/` trees, secrets.
 '@
 Set-Content -LiteralPath (Join-Path $packsOut 'CATEGORIES.md') -Value $publicCategories -Encoding UTF8
 
 # --- top-level library / docs folders ---
-foreach ($dir in @('mcp', 'training', 'reference', 'plugins-mirror', 'scripts')) {
+foreach ($dir in @('training', 'reference', 'plugins-mirror', 'scripts')) {
   Copy-TreeMaterialize (Join-Path $Root $dir) (Join-Path $OutDir $dir)
+}
+# Personal laptop MCP allowlists stay out of the public repo.
+$mcpOut = Join-Path $OutDir 'mcp'
+if (Test-Path -LiteralPath $mcpOut) {
+  Remove-Item -LiteralPath $mcpOut -Recurse -Force
 }
 # Personal project notes under training (not public).
 $trainingProjectDocs = Join-Path $OutDir 'training\project-docs'
@@ -399,7 +404,6 @@ Public portable agent harness by SDF-01. **Primary runtime: Cursor.**
 | `.cursor/` | Cursor live rules/agents/commands (run sync for skills) |
 | `.claude/`, `.codex/`, ... | Secondary IDE / CLI live entrypoints |
 | `scripts/` | sync, equip, doctor, report |
-| `mcp/GUIDANCE.md` | MCP allow/deny policy |
 | `training/` | Auto-engage and inventory notes |
 | `docs/` | Engineer HTML/PDF briefing |
 

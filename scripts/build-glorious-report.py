@@ -45,7 +45,7 @@ CLAUDE_TEMPLATE_CATEGORIES = [
 ]
 
 INCLUDED_PUBLIC = [
-    "Full harness folder layout: packs/, scripts/, mcp/, training/, reference/, plugins-mirror/",
+    "Full harness folder layout: packs/, scripts/, training/, reference/, plugins-mirror/",
     "All IDE/CLI live roots: .cursor, .claude, .codex, Antigravity, Gemini, Devin, Hermes, Kimi, Muse, OpenCode",
     "CAD specialty: SolidCraft (362) + SolidWorks Agent (358) skills, ~100 CAD rules, chief-engineer / mechanism / manufacturing / verification / builder agents",
     "Niche specialties: Fritzing, ERD MCP, Reverse Engineer Anything",

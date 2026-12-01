@@ -16,7 +16,7 @@ You are in the **Agent Dev Ops** master harness. This file is the Claude Code en
 1. Prefer `packs/canonical/` for platform standards.
 2. Prefer `packs/domains/<domain>/ENGAGE.md` for gamedev, ui-ux, superpowers, aws.
 3. Equip other repos with `scripts/install-into-repo.ps1` (thin install).
-4. Never install unverified MCP servers (`mcp/GUIDANCE.md`).
+4. Never install unverified MCP servers. Machine-local allowlists stay off the public pack.
 5. Engawa/Habblaud only on explicit `ENGAWA ON` / `ENGAWA OFF`.
 6. No secrets in git. No production deploy without human approval.
 

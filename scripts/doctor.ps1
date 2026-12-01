@@ -46,7 +46,6 @@ $requiredDirs = @(
   'packs\harvested\skills',
   'packs\harvested\rules',
   'packs\harvested\agents',
-  'mcp',
   'training',
   'scripts'
 )
@@ -55,13 +54,22 @@ foreach ($rel in $requiredDirs) {
   if (Test-Path -LiteralPath $p) { Ok $rel } else { Bad "missing $rel" }
 }
 
+# Optional: machine-local MCP guidance (Agent Dev Ops laptop trees only; not shipped publicly).
+$optionalMcp = @(
+  'mcp',
+  'mcp\GUIDANCE.md',
+  'mcp\allowlist.md'
+)
+foreach ($rel in $optionalMcp) {
+  $p = Join-Path $Root $rel
+  if (Test-Path -LiteralPath $p) { Ok "$rel (local)" }
+}
+
 $requiredFiles = @(
   'README.md',
   'AGENTS.md',
   'START_HERE.md',
   'packs\README.md',
-  'mcp\GUIDANCE.md',
-  'mcp\allowlist.md',
   '.cursor\rules\master-harness.mdc',
   '.cursor\rules\auto-engage-routing.mdc',
   '.cursor\skills\install-master-pack\SKILL.md',

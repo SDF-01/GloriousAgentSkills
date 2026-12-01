@@ -9,7 +9,7 @@ Check:
 
 1. Canonical packs stay curated; harvest folders are not treated as install defaults.
 2. No secrets, tokens, or `.env` content.
-3. New MCP entries have a rationale in `mcp/GUIDANCE.md` and are not auto-enabled.
+3. New MCP entries are reviewed, documented locally if needed, and are not auto-enabled.
 4. Installer profiles remain thin.
 5. UI/Superpowers mirrors are referenced, not forked into every pack.
 6. Doctor script still passes conceptually (paths exist, docs match layout).

@@ -12,7 +12,7 @@ This repository is the **canonical** DevOps agent control plane for Software Pro
 - Prefer `packs/canonical/` for platform work; `packs/domains/*/ENGAGE.md` for specialized work.
 - Claude template archive lives in `packs/runtimes/claude/templates/` (not under `reference/`).
 - Put new shared standards in `packs/canonical/`. Put domain plugin skills under `packs/domains/<domain>/`. Put project one-offs under `packs/harvested/<type>/<project>/`.
-- Before adding MCP, read `mcp/GUIDANCE.md`. No unverified servers.
+- Before adding MCP, verify the server and do not enable unverified ones. Machine-local allowlists are not part of the public pack.
 - UI tasks: `packs/domains/ui-ux/ENGAGE.md` then Mobbin/Figma/superdesign when available.
 - Gamedev: `packs/domains/gamedev/ENGAGE.md`.
 - Superpowers: `packs/domains/superpowers/ENGAGE.md`.

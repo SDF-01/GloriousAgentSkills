@@ -11,7 +11,6 @@ Public portable agent harness by SDF-01. **Primary runtime: Cursor.**
 | `.cursor/` | Cursor live rules/agents/commands (run sync for skills) |
 | `.claude/`, `.codex/`, ... | Secondary IDE / CLI live entrypoints |
 | `scripts/` | sync, equip, doctor, report |
-| `mcp/GUIDANCE.md` | MCP allow/deny policy |
 | `training/` | Auto-engage and inventory notes |
 | `docs/` | Engineer HTML/PDF briefing |
 

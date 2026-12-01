@@ -23,6 +23,6 @@ powershell -ExecutionPolicy Bypass -File .\scripts\sync-cursor-live.ps1
 | `data/` | ERD / schema diagram skills |
 | `reverse-engineering/` | Reverse Engineer Anything workflow |
 
-Also shipped: `packs/runtimes/`, `packs/harvested/` (specialty only), all IDE live roots, `scripts/`, `mcp/`, `training/`, `reference/`, `plugins-mirror/`.
+Also shipped: `packs/runtimes/`, `packs/harvested/` (specialty only), all IDE live roots, `scripts/`, `training/`, `reference/`, `plugins-mirror/`.
 
-Excluded on purpose: personal app packs (AFOQT, Plane Seat, Bill Tracker, ATAK, PACAF, etc.), machine-local CAD runners / MCP host paths, `.cursor/rules/projects`, Engawa/Habblaud, domain `vendor/` trees, secrets.
+Excluded on purpose: personal app packs (AFOQT, Plane Seat, Bill Tracker, ATAK, PACAF, etc.), machine-local `mcp/` allowlists and CAD runners / MCP host paths, `.cursor/rules/projects`, Engawa/Habblaud, domain `vendor/` trees, secrets.

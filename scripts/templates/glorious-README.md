@@ -198,7 +198,6 @@ packs/                          ← source of truth
   domains/                      ← cad, aws, ui-ux, gamedev, coding, robotics, algorithms, superpowers, claude-templates
   harvested/                    ← SolidCraft, SolidWorks Agent, Fritzing, ERD, RE (specialty only)
   runtimes/                     ← adapters + Claude template archive
-mcp/                            ← MCP allow/deny guidance
 scripts/                        ← sync, equip, doctor, report, export
 skills/                         ← Antigravity / cross-runtime skill surface
 training/  reference/  plugins-mirror/
