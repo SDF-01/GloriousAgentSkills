@@ -131,7 +131,7 @@
   <div class="pill">Primary runtime · Cursor · CAD specialties included</div>
   <h1>GloriousAgentSkills Engineer Report</h1>
   <p class="subtitle">GloriousAgentSkills by SDF-01 · Portable agent skills, rules, CAD methodology, and routing for engineers</p>
-  <div class="metric"><b>2,330</b>public skills</div>
+  <div class="metric"><b>2,358</b>public skills</div>
   <div class="metric"><b>720</b>CAD skills</div>
   <div class="metric"><b>~100</b>CAD rules</div>
   <div class="metric"><b>10</b>runtimes mapped</div>
@@ -156,7 +156,7 @@ After clone run <code>sync-cursor-live.ps1</code> <strong style="color:#e8e8ef">
 <li>CAD specialty: SolidCraft (362) + SolidWorks Agent (358) skills, ~100 CAD rules, chief-engineer / mechanism / manufacturing / verification / builder agents</li>
 <li>Niche specialties: Fritzing, ERD MCP, Reverse Engineer Anything</li>
 <li>packs/domains/cad/ENGAGE.md + packs/harvested specialty README</li>
-<li>Platform + AWS + Superpowers + UI/UX + Gamedev + Claude-templates catalog</li>
+<li>Platform + AWS + Superpowers + UI/UX + Gamedev + Coding + Robotics + Algorithms + Claude-templates catalog</li>
 <li>Equip / sync / doctor / engineer-report tooling</li></ul>
 <p style="color:#e8e8ef;margin-top:16px"><strong>Excluded on purpose (personal / machine-local)</strong></p>
 <ul><li>Personal app harvested packs (Repotia, AFOQT, ATAK, Plane Seat, Bill Tracker, PACAF, …)</li>
@@ -196,6 +196,9 @@ Non-Cursor tool maps live under <code>packs/runtimes/*/adapters/</code>.
   <span style="background:#AB47BC"></span> superpowers &nbsp;
   <span style="background:#EC407A"></span> ui-ux &nbsp;
   <span style="background:#66BB6A"></span> gamedev &nbsp;
+  <span style="background:#29B6F6"></span> coding &nbsp;
+  <span style="background:#EF5350"></span> robotics &nbsp;
+  <span style="background:#7E57C2"></span> algorithms &nbsp;
   <span style="background:#FFD54F"></span> claude-templates
 </p>
 
@@ -260,6 +263,24 @@ Non-Cursor tool maps live under <code>packs/runtimes/*/adapters/</code>.
   <td><span class="badge" style="background:#66BB6A22;border-color:#66BB6A;color:#66BB6A">gamedev</span></td>
   <td>Unity, Unreal, Godot, Roblox, web games</td>
   <td class="num">578</td>
+  <td><code>packs/</code> → sync → <code>.cursor/skills/</code></td>
+</tr>
+<tr>
+  <td><span class="badge" style="background:#29B6F622;border-color:#29B6F6;color:#29B6F6">coding</span></td>
+  <td>Language optimization, coding loop, speed</td>
+  <td class="num">13</td>
+  <td><code>packs/</code> → sync → <code>.cursor/skills/</code></td>
+</tr>
+<tr>
+  <td><span class="badge" style="background:#EF535022;border-color:#EF5350;color:#EF5350">robotics</span></td>
+  <td>Adafruit, Arduino, Raspberry Pi, general robotics</td>
+  <td class="num">7</td>
+  <td><code>packs/</code> → sync → <code>.cursor/skills/</code></td>
+</tr>
+<tr>
+  <td><span class="badge" style="background:#7E57C222;border-color:#7E57C2;color:#7E57C2">algorithms</span></td>
+  <td>Selection, pathfinding, DP, estimation, concurrency</td>
+  <td class="num">8</td>
   <td><code>packs/</code> → sync → <code>.cursor/skills/</code></td>
 </tr>
 <tr>
@@ -385,6 +406,9 @@ sequenceDiagram
   <div class="use-card"><h3 style="color:#EC407A">UI feature</h3>ui-ux ENGAGE → mobbin/figma skills</div>
   <div class="use-card"><h3 style="color:#FF9900">AWS change</h3>aws ENGAGE → iam/compute/serverless</div>
   <div class="use-card"><h3 style="color:#66BB6A">Gameplay</h3>gamedev ENGAGE → engine skill</div>
+  <div class="use-card"><h3 style="color:#29B6F6">Coding speed</h3>coding ENGAGE → loop-speed / language-*</div>
+  <div class="use-card"><h3 style="color:#EF5350">Robotics</h3>robotics ENGAGE → arduino / adafruit / pi</div>
+  <div class="use-card"><h3 style="color:#7E57C2">Algorithms</h3>algorithms ENGAGE → selection → one skill</div>
   <div class="use-card"><h3 style="color:#4FC3F7">Ship safely</h3>testing-test-before-complete + deployment-* + security-*</div>
 </div>
 

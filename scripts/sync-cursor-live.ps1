@@ -192,6 +192,9 @@ $domainMap = @{
   'aws' = 'aws'
   'ui-ux' = 'ui-ux'
   'superpowers' = 'superpowers'
+  'coding' = 'coding'
+  'robotics' = 'robotics'
+  'algorithms' = 'algorithms'
 }
 foreach ($kv in $domainMap.GetEnumerator()) {
   $src = Join-Path $Root "packs\domains\$($kv.Key)\skills"
@@ -264,7 +267,7 @@ if (-not $SkipHarvested) {
 $ruleStats = [ordered]@{ linked = 0; exists = 0; skip = 0; copied = 0 }
 
 # Clear old category junctions under rules that we manage (keep master flat mdc files)
-@('ai','backend','database','deployment','documentation','frontend','fullstack','global','project-profile','python','security','testing','_harvested','_user-global','projects','domains','cad','gamedev','aws','ui-ux','superpowers','harness') | ForEach-Object {
+@('ai','backend','database','deployment','documentation','frontend','fullstack','global','project-profile','python','security','testing','_harvested','_user-global','projects','domains','cad','gamedev','aws','ui-ux','superpowers','coding','robotics','algorithms','harness') | ForEach-Object {
   $p = Join-Path $ruleDest $_
   if ((Test-Path -LiteralPath $p) -and (Test-Reparse $p)) { Remove-Reparse $p }
 }
@@ -377,6 +380,9 @@ Get-ChildItem -LiteralPath (Join-Path $Root 'packs\canonical\agents') -File -Fil
     'aws' { $cat = 'aws' }
     'ui-ux|ui-ux-designer' { $cat = 'ui-ux' }
     'superpowers' { $cat = 'superpowers' }
+    'coding' { $cat = 'coding' }
+    'robotics' { $cat = 'robotics' }
+    'algorithms' { $cat = 'algorithms' }
     'claude-templates' { $cat = 'claude-templates' }
     'harness' { $cat = 'harness' }
   }
@@ -392,6 +398,9 @@ Get-ChildItem -LiteralPath (Join-Path $Root 'packs\domains') -Directory -ErrorAc
     'aws' { 'aws' }
     'ui-ux' { 'ui-ux' }
     'superpowers' { 'superpowers' }
+    'coding' { 'coding' }
+    'robotics' { 'robotics' }
+    'algorithms' { 'algorithms' }
     'claude-templates' { 'claude-templates' }
     default { $dom }
   }
@@ -470,7 +479,10 @@ $scCount = @(Get-ChildItem (Join-Path $skillDest 'cad\solidcraft') -Directory -E
 $swCount = @(Get-ChildItem (Join-Path $skillDest 'cad\solidworks') -Directory -EA SilentlyContinue).Count
 $fuCount = @(Get-ChildItem (Join-Path $skillDest 'cad\fusion') -Directory -EA SilentlyContinue).Count
 $gdCount = @(Get-ChildItem (Join-Path $skillDest 'gamedev') -Directory -EA SilentlyContinue).Count
-Write-Host "cad/solidcraft=$scCount cad/solidworks=$swCount cad/fusion=$fuCount gamedev=$gdCount" -ForegroundColor Cyan
+$codingCount = @(Get-ChildItem (Join-Path $skillDest 'coding') -Directory -EA SilentlyContinue).Count
+$roboticsCount = @(Get-ChildItem (Join-Path $skillDest 'robotics') -Directory -EA SilentlyContinue).Count
+$algorithmsCount = @(Get-ChildItem (Join-Path $skillDest 'algorithms') -Directory -EA SilentlyContinue).Count
+Write-Host "cad/solidcraft=$scCount cad/solidworks=$swCount cad/fusion=$fuCount gamedev=$gdCount coding=$codingCount robotics=$roboticsCount algorithms=$algorithmsCount" -ForegroundColor Cyan
 
 if ($liveSkillDirs -lt 1500) {
   Write-Host "WARNING: categorized skill count low ($liveSkillDirs). Expected ~2000+ with SolidCraft+SolidWorks+templates." -ForegroundColor Yellow

@@ -1,0 +1,12 @@
+---
+description: Route algorithm selection and implementation to packs/domains/algorithms
+alwaysApply: false
+---
+
+# Algorithms domain
+
+When the task is about algorithm choice, complexity, pathfinding, DP, Kalman/EKF, scheduling, hashing/caching, or computational geometry:
+
+1. Read `packs/domains/algorithms/ENGAGE.md`.
+2. Start with `algorithm-selection`, then load **one** specialized skill.
+3. When shipping code, also open the matching coding language skill.

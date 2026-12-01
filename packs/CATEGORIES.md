@@ -14,6 +14,9 @@ powershell -ExecutionPolicy Bypass -File .\scripts\sync-cursor-live.ps1
 | `superpowers/` | Planning / TDD / debug workflows |
 | `ui-ux/` | UI/UX domain (vendor binaries omitted; skills materialized) |
 | `gamedev/` | Gamedev domain (vendor binaries omitted; skills materialized) |
+| `coding/` | Language optimization, coding loop, speed, stdlib-first |
+| `robotics/` | Adafruit, Arduino, Raspberry Pi, generalized robotics |
+| `algorithms/` | Algorithm selection, pathfinding, DP, estimation, concurrency |
 | `claude-templates/` | Specialist catalog (usable from Cursor) |
 | `cad/` | SolidCraft + SolidWorks + Fusion methodology (from specialty harvested) |
 | `electronics/` | Fritzing breadboard harness |

@@ -20,6 +20,9 @@ PUBLIC_COUNTS = {
     "superpowers": ("Brainstorm, plans, TDD, debug", 15, "#AB47BC"),
     "ui-ux": ("UI / UX / landing / design tools", 40, "#EC407A"),
     "gamedev": ("Unity, Unreal, Godot, Roblox, web games", 578, "#66BB6A"),
+    "coding": ("Language optimization, coding loop, speed", 13, "#29B6F6"),
+    "robotics": ("Adafruit, Arduino, Raspberry Pi, general robotics", 7, "#EF5350"),
+    "algorithms": ("Selection, pathfinding, DP, estimation, concurrency", 8, "#7E57C2"),
     "claude-templates": ("Specialist catalog (usable in Cursor)", 850, "#FFD54F"),
 }
 
@@ -47,7 +50,7 @@ INCLUDED_PUBLIC = [
     "CAD specialty: SolidCraft (362) + SolidWorks Agent (358) skills, ~100 CAD rules, chief-engineer / mechanism / manufacturing / verification / builder agents",
     "Niche specialties: Fritzing, ERD MCP, Reverse Engineer Anything",
     "packs/domains/cad/ENGAGE.md + packs/harvested specialty README",
-    "Platform + AWS + Superpowers + UI/UX + Gamedev + Claude-templates catalog",
+    "Platform + AWS + Superpowers + UI/UX + Gamedev + Coding + Robotics + Algorithms + Claude-templates catalog",
     "Equip / sync / doctor / engineer-report tooling",
 ]
 
@@ -286,6 +289,9 @@ Non-Cursor tool maps live under <code>packs/runtimes/*/adapters/</code>.
   <span style="background:#AB47BC"></span> superpowers &nbsp;
   <span style="background:#EC407A"></span> ui-ux &nbsp;
   <span style="background:#66BB6A"></span> gamedev &nbsp;
+  <span style="background:#29B6F6"></span> coding &nbsp;
+  <span style="background:#EF5350"></span> robotics &nbsp;
+  <span style="background:#7E57C2"></span> algorithms &nbsp;
   <span style="background:#FFD54F"></span> claude-templates
 </p>
 
@@ -396,6 +402,9 @@ sequenceDiagram
   <div class="use-card"><h3 style="color:#EC407A">UI feature</h3>ui-ux ENGAGE → mobbin/figma skills</div>
   <div class="use-card"><h3 style="color:#FF9900">AWS change</h3>aws ENGAGE → iam/compute/serverless</div>
   <div class="use-card"><h3 style="color:#66BB6A">Gameplay</h3>gamedev ENGAGE → engine skill</div>
+  <div class="use-card"><h3 style="color:#29B6F6">Coding speed</h3>coding ENGAGE → loop-speed / language-*</div>
+  <div class="use-card"><h3 style="color:#EF5350">Robotics</h3>robotics ENGAGE → arduino / adafruit / pi</div>
+  <div class="use-card"><h3 style="color:#7E57C2">Algorithms</h3>algorithms ENGAGE → selection → one skill</div>
   <div class="use-card"><h3 style="color:#4FC3F7">Ship safely</h3>testing-test-before-complete + deployment-* + security-*</div>
 </div>
 

@@ -5,7 +5,7 @@ Portable agent harness: skills, rules, specialist agents, and auto-engage routin
 
 | | |
 |---|---|
-| Public skills | **~2330** (platform + domains + CAD niches + electronics / ERD / RE) |
+| Public skills | **~2358** (platform + domains + CAD niches + coding / robotics / algorithms + electronics / ERD / RE) |
 | CAD specialty alone | **720** SolidCraft + SolidWorks / Fusion methodology skills |
 | CAD rules | **~100** under `.cursor/rules/cad/` |
 | CAD specialist agents | chief-engineer, mechanism, manufacturing, verification, mesh reverse, builders |
@@ -24,7 +24,7 @@ You get:
 
 - **CAD methodology at scale**: SolidCraft, SolidWorks, and Fusion harnesses; mechanism / manufacturing / verification agents; print, vehicle, loft, mesh-reverse, assembly, and verify skill trees.
 - **Niche specialties**: Fritzing breadboard harness, ERD / schema diagram skills, Reverse Engineer Anything workflows.
-- **Platform + product domains**: security, git, testing, deploy; AWS; UI/UX; gamedev; Superpowers planning/TDD/debug; large specialist catalog (`claude-templates/`).
+- **Platform + product domains**: security, git, testing, deploy; AWS; UI/UX; gamedev; coding language optimization / loop / speed; robotics (Adafruit, Arduino, Pi); algorithms; Superpowers planning/TDD/debug; large specialist catalog (`claude-templates/`).
 - **Rules**: always-on guardrails, including a deep `.cursor/rules/cad/` tree.
 - **Auto-engage routing**: intent signals → open the matching `ENGAGE.md` or skill first, then act.
 - **All IDE / CLI live roots**: `.cursor`, `.claude`, `.codex`, Antigravity, Gemini, Devin, Hermes, Kimi, Muse, OpenCode, plus `packs/runtimes/`.
@@ -154,9 +154,12 @@ See `RUNTIMES.md`. Adapters under `packs/runtimes/*/adapters/` are for non-Curso
 | Superpowers | 15 | `packs/domains/superpowers/` | `packs/domains/superpowers/ENGAGE.md` |
 | UI/UX | 40 | `packs/domains/ui-ux/` | `packs/domains/ui-ux/ENGAGE.md` |
 | Gamedev | 578 | `packs/domains/gamedev/` | `packs/domains/gamedev/ENGAGE.md` |
+| Coding (lang + loop + speed) | 13 | `packs/domains/coding/` | `packs/domains/coding/ENGAGE.md` |
+| Robotics | 7 | `packs/domains/robotics/` | `packs/domains/robotics/ENGAGE.md` |
+| Algorithms | 8 | `packs/domains/algorithms/` | `packs/domains/algorithms/ENGAGE.md` |
 | Claude templates (catalog) | 850 | `packs/domains/claude-templates/` | `packs/domains/claude-templates/ENGAGE.md` |
 
-**Total: ~2330** public skills (plus CAD rules and specialist agents). Category detail: `packs/CATEGORIES.md`.
+**Total: ~2358** public skills (plus CAD rules and specialist agents). Category detail: `packs/CATEGORIES.md`.
 
 ### Domain brief
 
@@ -166,6 +169,9 @@ See `RUNTIMES.md`. Adapters under `packs/runtimes/*/adapters/` are for non-Curso
 - **Superpowers:** brainstorming, writing plans, TDD, systematic debugging, subagent-driven development.
 - **UI/UX:** landing and product UI, design systems, Mobbin/Figma/superdesign, accessibility and motion.
 - **Gamedev:** Unity, Unreal, Godot, Roblox, Phaser/Three.js, feel, VFX, systems design (vendor binaries omitted).
+- **Coding:** language optimization, agent coding loop / speed, stdlib-first, per-language tactics (`language-c` … `language-sql`). Pair with one Claude-templates `*-pro` skill when deep mastery is needed.
+- **Robotics:** generalized sense-plan-act; Arduino; Adafruit / CircuitPython; Raspberry Pi; PID; sensors/buses; actuators.
+- **Algorithms:** selection by constraints; sorting/searching; graph pathfinding (A*/Dijkstra/D*/RRT); DP; Kalman/EKF/UKF; concurrency scheduling; hashing/caching; numerical geometry.
 - **Claude templates catalog:** large specialized catalog. Load **one** skill after the category index.
 
 ### What is excluded (on purpose)
@@ -189,7 +195,7 @@ Reusable CAD **skills, rules, and agents** are included. Your local SolidWorks /
 .gemini/  .hermes-plugin/       .kimi-plugin/  .muse-plugin/  .opencode/
 packs/                          ← source of truth
   canonical/                    ← platform rules + skills
-  domains/                      ← cad, aws, ui-ux, gamedev, superpowers, claude-templates
+  domains/                      ← cad, aws, ui-ux, gamedev, coding, robotics, algorithms, superpowers, claude-templates
   harvested/                    ← SolidCraft, SolidWorks Agent, Fritzing, ERD, RE (specialty only)
   runtimes/                     ← adapters + Claude template archive
 mcp/                            ← MCP allow/deny guidance
@@ -217,6 +223,9 @@ docs/*-Engineer-Report.pdf
 | Ship UI / landing | `packs/domains/ui-ux/ENGAGE.md` |
 | AWS / CDK / IAM | `packs/domains/aws/ENGAGE.md` |
 | Gameplay / engine work | `packs/domains/gamedev/ENGAGE.md` |
+| Language optimization / coding loop / speed | `packs/domains/coding/ENGAGE.md` |
+| Arduino / Adafruit / Pi / robotics | `packs/domains/robotics/ENGAGE.md` |
+| Algorithm choice / pathfinding / filters | `packs/domains/algorithms/ENGAGE.md` |
 | Niche specialist procedure | `packs/domains/claude-templates/ENGAGE.md` → one category skill |
 | Ready to merge / deploy | testing-test-before-complete + deployment-* + security-* |
 

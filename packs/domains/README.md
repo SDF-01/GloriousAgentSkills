@@ -10,6 +10,9 @@ Specialized libraries ingested from `plugins-mirror`. Use these **by intent**, n
 | Superpowers | `superpowers/` | `superpowers/ENGAGE.md` | 15 |
 | AWS | `aws/` | `aws/ENGAGE.md` | 26 |
 | Claude templates (Cursor-ingested) | `claude-templates/` | `claude-templates/ENGAGE.md` | ~850 |
+| Coding (lang + loop + speed) | `coding/` | `coding/ENGAGE.md` | 13 |
+| Robotics | `robotics/` | `robotics/ENGAGE.md` | 7 |
+| Algorithms | `algorithms/` | `algorithms/ENGAGE.md` | 8 |
 
 ## Efficient engage
 

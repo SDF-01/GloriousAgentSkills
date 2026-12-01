@@ -2,7 +2,7 @@
   "title": "GloriousAgentSkills Engineer Report",
   "brand": "GloriousAgentSkills by SDF-01",
   "primary_runtime": "Cursor",
-  "public_skill_total": 2330,
+  "public_skill_total": 2358,
   "cad_skill_total": 720,
   "categories": {
     "cad-solidcraft": 362,
@@ -15,6 +15,9 @@
     "superpowers": 15,
     "ui-ux": 40,
     "gamedev": 578,
+    "coding": 13,
+    "robotics": 7,
+    "algorithms": 8,
     "claude-templates": 850
   },
   "runtimes": [
@@ -29,6 +32,6 @@
     "Muse",
     "OpenCode"
   ],
-  "html": "C:\\Users\\User\\Desktop\\Software Projects\\GloriousAgentSkills\\docs\\GloriousAgentSkills-Engineer-Report.html",
-  "pdf": "C:\\Users\\User\\Desktop\\Software Projects\\GloriousAgentSkills\\docs\\GloriousAgentSkills-Engineer-Report.pdf"
+  "html": "c:\\Users\\User\\Desktop\\Software Projects\\GloriousAgentSkills\\docs\\GloriousAgentSkills-Engineer-Report.html",
+  "pdf": "c:\\Users\\User\\Desktop\\Software Projects\\GloriousAgentSkills\\docs\\GloriousAgentSkills-Engineer-Report.pdf"
 }

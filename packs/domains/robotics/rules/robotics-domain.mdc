@@ -1,0 +1,13 @@
+---
+description: Route Adafruit, Arduino, Raspberry Pi, and robotics work to packs/domains/robotics
+alwaysApply: false
+---
+
+# Robotics domain
+
+When the task is about robots, Arduino, Adafruit/CircuitPython, Raspberry Pi GPIO, sensors, actuators, or PID:
+
+1. Read `packs/domains/robotics/ENGAGE.md`.
+2. Pick one board track: `arduino`, `adafruit`, or `raspberry-pi`.
+3. Add `robotics-sensors-buses`, `robotics-actuators`, or `robotics-control-pid` as needed.
+4. For planning/filters, also open `packs/domains/algorithms/ENGAGE.md`.
