@@ -1,0 +1,14 @@
+---
+description: A Fusion clevis is a fork, a tang in the slot, and a cross pin. A collar or a butted face is not that joint.
+alwaysApply: false
+---
+
+# Fusion joinery
+
+Read this only after the harness chooses Fusion. Open `fusion-joinery` after `fusion-section` and before any component script.
+
+A clevis is one fork, a tang in the slot, and a cross pin through both lugs and the tang. The slot is wider than the tang. Both diameters are written. A clearance-fit pin cannot overlap hole material. Only a declared press/contact interface may have reviewed interference. The tang does not enter the lugs. The lugs do not enter the post.
+
+A face that only touches is not a joint. A collar on a shaft is not a clevis. A pin the picture shows staying in the hole gets a head or a shoulder on the outer face. Do not invent a fastener the picture does not show. Do not split the fork into plates.
+
+Washers butted to the posts, and bars that end on a face, fail this check.

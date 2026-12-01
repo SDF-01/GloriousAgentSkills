@@ -1,0 +1,12 @@
+---
+description: A Fusion part is an active component, a fully constrained sketch, named parameters, and an as-built joint when it is already placed.
+alwaysApply: false
+---
+
+# Fusion workflow
+
+Read this before the first solid. Open `fusion-workflow`.
+
+Create the component and activate it. Sketch only inside it. Each user parameter has a comment that names the feature it drives. The sketch is fully constrained, including a lock to the origin. A blue sketch is unfinished. A sketch without that origin lock is unfinished.
+
+Name the timeline feature for its role. A component already at its finished pose gets an as-built joint. A joint that must move the part stays a revolute, a rigid joint, or a slider. The primary appearance goes on the component.

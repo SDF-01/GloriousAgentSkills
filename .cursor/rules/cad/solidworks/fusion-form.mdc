@@ -1,0 +1,10 @@
+---
+description: A Fusion Form body is modeled in the live session. Read this only after the harness chooses Fusion.
+alwaysApply: false
+---
+
+# Fusion form
+
+Read this only after the harness chooses Fusion. Open `fusion-form`.
+
+Create the Form feature in the open document. A TSM file the user supplied is the T-spline source. A photo is not a cage. Check the viewport screenshot before calling the form finished.

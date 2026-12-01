@@ -1,0 +1,12 @@
+---
+description: The Fusion solid uses the section the picture shows. A cylinder or a ring cannot replace a strap or a fork.
+alwaysApply: false
+---
+
+# Fusion section
+
+Read this only after the harness chooses Fusion. Open `fusion-section` before any component script.
+
+Name the section first. The default solid is that section. A flat link is a rectangular strap with a radiused eye. A fork is one U profile with two lugs and a slot. A shaft may be a cylinder, and a pictured head or shoulder is a second diameter on that shaft. A pictured kink is a bend in that section, or two sections and a joint. A barrel row is interleaved knuckles and a molded axle. A snap is a cantilever with a barb and a return. A lip, a rib, and a living-hinge web are those profiles.
+
+A cylinder is not a flat link. A ring is not a fork. A round pipe routed over the posts is not a kink. A box with a rod, a block latch, or a pile of plates is a failed section when the reference shows the real profile. Round bars and washers standing in for a pink strap and green forks fail even when the clearance numbers pass. Zero interference does not pass a wrong profile.

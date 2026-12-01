@@ -1,0 +1,16 @@
+---
+description: A Fusion 360 request starts at the Fusion harness and writes a function register before geometry.
+alwaysApply: false
+---
+
+# Fusion harness
+
+Read this only after the user says Fusion or Fusion 360. Open `fusion-harness`. Do not run `swa.cmd` or `f360.cmd`. Do not continue the SolidWorks loop.
+
+Write the section list in the job `description` before a catalog row: the profile of each feature, where it sits, and what it must not be replaced by. A stated size is a callout, a STEP measurement, or a number the user gave. A photo with no callout is one question. Write the function register before any script: action, load, interface, motion, material, and acceptance. Use docs/PROFESSIONAL_PRODUCT_DESIGN.md and the product design-quality plan. Apply a house style only when requested. A printed body keeps the reference edge. Open `fusion-workflow` before the first solid. When a reference or a product is attached, open the one `theory-`, `form-`, or `style-` skill whose solid change the section needs. A missing load is the one question when the part must hold, lift, clamp, hinge under load, or seal. A wing then opens `fusion-loft`.
+
+Then open `fusion-section`, `fusion-joinery`, and `fusion-mechanism`. Open `theory-load-path` for that loaded part. One catalog skill follows, and it has to be that section. A plate or a pin standing in for a barrel, a lip, a rib, or a snap is refused.
+
+Drive the named motion a small angle and return to the start pose. Run `fusion-capture` before `fusion-clearance`, and run `fusion-clearance` before the next component. Compare the screenshot to the section list. Zero interference does not pass a wrong profile. Stress, deflection, and a safety factor stay unmet until a study the user asked to solve has been solved.
+
+When a 3D scan or mesh (`.ply`, `.stl`, `.obj`, `.3mf`) is supplied for reverse engineering into a parametric part, open `fusion-mesh-read` to run deterministic datum alignment, plane/hole/slot fitting, and cross-section extraction before writing features, then open `fusion-mesh-reconstruct` and verify point-to-surface deviation against the aligned mesh.

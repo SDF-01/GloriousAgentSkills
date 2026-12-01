@@ -1,0 +1,12 @@
+---
+description: Fusion sweep, coil, hole, and pattern features are built from sizes the user stated. Read this only after the harness chooses Fusion.
+alwaysApply: false
+---
+
+# Fusion advanced geometry
+
+Read this only after the harness chooses Fusion. Open one skill: `fusion-sweep`, `fusion-coil`, `fusion-hole`, or `fusion-pattern`.
+
+Sweep, coil, hole, and pattern are legal Fusion features. One missing profile, path, pitch, turn count, diameter, depth, or spacing stops the build.
+
+A countersink or counterbore uses `holeFeatures`. Two circles do not stand in for that cone or that head recess. A tapped hole then opens `fusion-real-thread`.

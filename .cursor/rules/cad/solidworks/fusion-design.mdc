@@ -1,0 +1,12 @@
+---
+description: A Fusion 360 build runs in the open Fusion window through the Fusion MCP.
+alwaysApply: false
+---
+
+# Fusion design
+
+Read this only after the harness chooses Fusion. Open `fusion-design`. Do not run `swa.cmd` or `f360.cmd` for the same request.
+
+The server is `http://127.0.0.1:27182/mcp`. `fusion_mcp_execute` runs a Python script in the active document. `fusion_mcp_read` with `queryType` `screenshot` shows the viewport. If the server is off, stop. Do not build a stand-in box.
+
+Lengths in the job are millimeters. A missing length stays a question. Open `fusion-section`, `fusion-joinery`, and `fusion-mechanism` before geometry. The screenshot is one check. A part that floats or intersects still fails when the picture looks close. A simple stand-in section fails even when the clearance numbers pass. A rectangular box and a plane named Datum fails a linkage.

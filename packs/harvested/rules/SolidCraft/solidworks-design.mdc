@@ -1,0 +1,54 @@
+---
+description: Design SolidWorks parts by running the local SolidWorks Agent on this computer. When the harness chose Fusion, follow the Fusion section.
+alwaysApply: true
+---
+
+# SolidWorks design on this computer
+
+A Fusion request follows the Fusion section. The SolidWorks limits in this file do not describe that build.
+
+When the user asks to create, change, or mate a SolidWorks part or assembly, use the local C# automation in this repository. Build the model in the local SOLIDWORKS 2026 process. Do not use remote desktop.
+
+When the user attaches a picture, read it before any feature. Record the count, what touches what, the shared axis, left and right, role colors, notes, and which part moves. A pixel span is not a millimeter. A test scale does not excuse a different arrangement. After `run`, compare the open assembly to that list.
+
+## Workflow
+
+1. Add or edit a job file in `jobs/`.
+2. Validate it with `swa.cmd validate jobs/<file>.json`.
+3. Build native files with `swa.cmd run jobs/<file>.json`.
+4. If the run fails, read the command output and `output/<job>/build-report.json`, then change the job and run it again.
+
+## Job rules
+
+- Default units are millimeters. Write job values in those units. The program converts length to meters for the SOLIDWORKS API.
+- Put named sizes in `parameters`. Feature values can be numbers or expressions such as `plateWidth / 2 - holeInset`.
+- Parts can use `extrude`, `cut`, `revolve`, `fillet`, `chamfer`, `shell`, and `plane`.
+- List parts first. An assembly can reference those parts or an earlier assembly.
+- Plane names are `Front`, `Top`, and `Right`, or the name of a plane feature created in the part.
+- A Front plane sketch uses model X and Y. A blind extrude grows toward +Z.
+- Top plane extrudes grow toward +Y. Right plane extrudes grow toward +X.
+- Save native `.sldprt` and `.sldasm` files.
+- Keep SOLIDWORKS visible. `run` attaches to SOLIDWORKS 2026 on this PC or starts it.
+- For a face inside a subassembly, set `part` on the mate entity to the child part name.
+
+## Mate types
+
+`coincident`, `concentric`, `distance`, `parallel`, `perpendicular`, `tangent`, `angle`, and `lock`.
+
+Alignment is `aligned` or `antiAligned`. Do not use `closest` to let the solver pick a side.
+
+## Assembly pose
+
+A saved assembly is not a working mechanism. Part bounds do not locate assembly components. A created mate is not a solved pose.
+
+- Placement is the finished pose. Mates hold that pose. Name which side of the mate plane the solid occupies.
+- Mate the current component before adding the next one. A joint this runner cannot build as one solid (a fork, a cross, a U-slot, or engraved text) is named and stopped. It is not replaced by a pile of plates and pins in one assembly.
+- A first mechanism test is one fixed base and one hinge. Confirm that pose before adding another joint.
+- After `run`, look at the open assembly. If parts are clustered, flipped through the base, or missing a repeated instance, the build failed even when the report says success. Do not claim color, a free spin, a 90 degree cross, or an interference result from the report.
+- The runner fails the assembly when a component origin leaves its placed position by more than 1 mm, or the component rotates more than 90 degrees. The files stay open.
+
+## Fusion
+
+These steps are the Fusion build. The SolidWorks limits earlier in this file do not describe it.
+
+Create or change the part in the open Fusion document. The job file still holds millimeters, parameters, and the arrangement from the picture. Front, Top, and Right map to the XY, XZ, and YZ construction planes, growing toward +Z, +Y, and +X. A fork, a U, a slot, a polygon, and a multi-feature solid are built as those shapes. Ground one component, joint it, read the screenshot, and run the clearance script before the next component. Save the Fusion document only when the user asks.

@@ -1,0 +1,19 @@
+---
+description: A 3D scan or mesh file is inspected, aligned to a datum frame, measured, decomposed into features and sections, and reconstructed as a verified parametric BRep part.
+alwaysApply: false
+---
+
+# Fusion mesh reverse engineering
+
+Read this when the user supplies a 3D scan or mesh file (`.ply`, `.stl`, `.obj`, `.3mf`) and asks to inspect, measure, understand, or recreate it as a parametric CAD part. Open `fusion-mesh-read`, then `fusion-mesh-reconstruct`.
+
+Do not approximate a scan with an axis-aligned bounding box. Do not skip datum alignment or surface-deviation verification.
+
+## Six-stage discipline
+
+1. **Inspect**: Read the mesh header, vertex/triangle counts, surface area, normal health, manifold vs. open-shell status, non-manifold edges, and connected boundary loops using `tools/fusion_typed/mesh_reverse.py`.
+2. **Align**: Establish a deterministic right-handed datum coordinate system from the dominant functional surfaces (area-weighted normal clustering + RANSAC plane refinement for `+Z`, orthogonal side wall or secondary datum for `+Y`, and `+X = +Y x +Z`). Record the `4x4` rigid transform from scan coordinates to CAD datum coordinates.
+3. **Measure and decompose**: Extract analytical planes (normal, centroid height `zMm`, tilt angle `deg`, area `mm2`, and flatness `rmsMm`), interior boundary loops (fitted 3D plane, circle diameter/center or oriented slot width/length, and radial RMS), and ordered cross-section stations along the primary axis.
+4. **Classify scan artifacts**: Separate true geometric openings (interior closed boundary loops with coherent hole/slot geometry) from the outer scan perimeter and grazing-angle dropouts. If a single-sided scan leaves the backside or wall thickness unobserved, expose an explicit `shellThicknessMm` user parameter and record the assumption in `limitations`.
+5. **Hybrid parametric reconstruction**: Create named user parameters for the aligned OBB envelope, datum plane offsets and angles, cross-section station coordinates, shell thickness, and hole/slot dimensions. Build curved or stepped body contours from multi-station parametric section sketches (loft or extrude), cut analytical planar terraces and ramps, and cut circular holes and elongated slots on their measured datum planes.
+6. **Verify deviation**: Measure point-to-surface deviation between the aligned scan vertices and the reconstructed parametric BRep solid (`rmsDeviationMm`, `meanDeviationMm`, `medianDeviationMm`, `p95DeviationMm`, `maxDeviationMm`, `inlierRatioWithin2Mm`, and per-feature hole/plane residuals). Fail closed if any counted feature is missing or deviation exceeds the stated gate.

@@ -1,0 +1,12 @@
+---
+description: A Fusion thread is a modeled thread feature from the live thread library. Read this only after the harness chooses Fusion.
+alwaysApply: false
+---
+
+# Fusion thread
+
+Read this only after the harness chooses Fusion. Open `fusion-real-thread`.
+
+A real thread is `threadFeatures` with `isModeled` true. `ThreadDataQuery` must list the thread type, designation, and class before the feature is created. Pitch comes from that designation.
+
+Cosmetic mode (`isModeled` false) is used only when the user accepts a callout. External or internal is an explicit choice. A missing designation is one question.

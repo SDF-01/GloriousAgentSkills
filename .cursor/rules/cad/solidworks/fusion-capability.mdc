@@ -1,0 +1,16 @@
+---
+description: What the live Fusion 360 session can model. Read this only after the harness chooses Fusion.
+alwaysApply: false
+---
+
+# Fusion capability
+
+This rule applies only when the user asked for Fusion or Fusion 360. It does not limit a SolidWorks build.
+
+Modeling runs in the open Fusion document through `fusion_mcp_execute`. A sketch may be a polygon, a slot, or another closed profile. A part may have more than one feature. A sweep, a clevis, a bent link, and several joints are Fusion work. Model them as those parts. A simple stand-in section fails even when the clearance numbers pass.
+
+Front sketches use model X and Y and grow toward +Z. Top sketches use model X and Z and grow toward +Y. Right sketches use model Y and Z and grow toward +X. Fusion stores centimeters. The script converts millimeters.
+
+A Form body, a mesh, sheet metal, a drawing, a setup, a study, and a board each open the one workspace skill the catalog names. A missing size, file, tool, load, or rule name is one question.
+
+After each part, `fusion_mcp_read` takes a viewport screenshot. Compare that image to the picture before adding the next part. A screenshot alone does not pass a part that floats or intersects. A rectangular box and a plane named Datum is a failed linkage, even when a script reports success.

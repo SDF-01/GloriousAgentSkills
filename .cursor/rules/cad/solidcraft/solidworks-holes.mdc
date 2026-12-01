@@ -1,0 +1,24 @@
+---
+description: A hole in a job is a drilled circle. Thread callouts stay in the description. Countersink and counterbore cones are not faked. When the harness chose Fusion, follow the Fusion section.
+alwaysApply: true
+---
+
+# Holes
+
+A Fusion request follows the Fusion section. The SolidWorks limits in this file do not describe that build.
+
+A hole in a job is a circle. Hole Wizard, a cosmetic thread, and a helix are not created. The thread callout goes in the part description. The solid is the drill diameter.
+
+"M6 hole" is a question: clearance or tap. Clearance uses the ISO 273 normal series: M3 3.4, M4 4.5, M5 5.5, M6 6.6, M8 9, M10 11, M12 13.5, M16 17.5, M20 22.
+
+A tapped hole uses the metric coarse tap drill: M3 2.5, M4 3.3, M5 4.2, M6 5, M8 6.8, M10 8.5, M12 10.2.
+
+Reject M7, M9, and M11 unless the user gives a real specification.
+
+A countersink or counterbore cone is unsupported. Do not fake it with two circles.
+
+## Fusion
+
+These steps are the Fusion build. The SolidWorks limits earlier in this file do not describe it.
+
+The modeled cylinder is still the drill diameter. Clearance is the ISO 273 normal series. Tap is the metric coarse tap drill. Reject M7, M9, and M11 unless the user gives a real specification. A counterbore is a blind circle cut plus a through circle cut at the diameters the user gave. A countersink is a revolved cone at the angle and diameter the user gave. A thread on the part is a modeled thread. Set the thread feature so Modeled is on and the helix is cut into the solid. A cosmetic thread is not that thread. The cylinder for an external thread is the major diameter. The hole for an internal thread is the diameter that thread requires.

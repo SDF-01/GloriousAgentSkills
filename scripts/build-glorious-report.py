@@ -8,8 +8,13 @@ import subprocess
 import sys
 from pathlib import Path
 
-# Public distribution skill counts (excludes harvested / machine-local trees)
+# Public distribution skill counts
 PUBLIC_COUNTS = {
+    "cad-solidcraft": ("CAD · SolidCraft methodology", 362, "#22D3EE"),
+    "cad-solidworks": ("CAD · SolidWorks / Fusion methodology", 358, "#38BDF8"),
+    "electronics": ("Fritzing / electronics harness", 1, "#F59E0B"),
+    "erd": ("ERD / schema diagrams", 2, "#FBBF24"),
+    "reverse-engineering": ("Reverse Engineer Anything", 5, "#A78BFA"),
     "platform": ("Platform standards", 93, "#4FC3F7"),
     "aws": ("AWS / Bedrock / CDK", 26, "#FF9900"),
     "superpowers": ("Brainstorm, plans, TDD, debug", 15, "#AB47BC"),
@@ -39,19 +44,21 @@ CLAUDE_TEMPLATE_CATEGORIES = [
 INCLUDED_PUBLIC = [
     "Full harness folder layout: packs/, scripts/, mcp/, training/, reference/, plugins-mirror/",
     "All IDE/CLI live roots: .cursor, .claude, .codex, Antigravity, Gemini, Devin, Hermes, Kimi, Muse, OpenCode",
-    "packs/runtimes/ adapters and Claude template archive",
-    "1602 public skills across six categories (vendor binaries omitted; skill trees materialized)",
+    "CAD specialty: SolidCraft (362) + SolidWorks Agent (358) skills, ~100 CAD rules, chief-engineer / mechanism / manufacturing / verification / builder agents",
+    "Niche specialties: Fritzing, ERD MCP, Reverse Engineer Anything",
+    "packs/domains/cad/ENGAGE.md + packs/harvested specialty README",
+    "Platform + AWS + Superpowers + UI/UX + Gamedev + Claude-templates catalog",
     "Equip / sync / doctor / engineer-report tooling",
 ]
 
 EXCLUDED_PUBLIC = [
-    "Harvested per-project packs (Repotia, AFOQT, ATAK, Plane Seat, etc.)",
-    "CAD / SolidWorks / Fusion / SolidCraft machine runners and local MCP paths",
-    ".cursor/rules/projects and personal _user-global / _harvested rule trees",
+    "Personal app harvested packs (Repotia, AFOQT, ATAK, Plane Seat, Bill Tracker, PACAF, …)",
+    "Host-only CAD runners (swa.cmd, private COM paths) and private MCP URLs",
+    ".cursor/rules/projects and personal _user-global / personal _harvested app trees",
     "Training simulators tied to personal course content",
-    "Rules or skills with host-specific paths, credentials, or desktop navigation",
     "Engawa / Habblaud office automation (local-only)",
-    "Domain vendor/ trees (large third-party dumps)",
+    "Domain vendor/ trees (large third-party dumps; skill markdown is materialized)",
+    "Secrets, credentials, production keys",
 ]
 
 RUNTIMES = [
@@ -74,6 +81,9 @@ def total_public_skills() -> int:
 
 def html_report(title: str, brand: str) -> str:
     total = total_public_skills()
+    cad_total = (
+        PUBLIC_COUNTS["cad-solidcraft"][1] + PUBLIC_COUNTS["cad-solidworks"][1]
+    )
     rows = "\n".join(
         f"""<tr>
   <td><span class="badge" style="background:{color}22;border-color:{color};color:{color}">{cat}</span></td>
@@ -112,7 +122,6 @@ def html_report(title: str, brand: str) -> str:
     --muted: #9aa0b4;
     --line: #2a2a38;
   }}
-  /* Full-bleed black: Chrome print defaults leave white page margins unless @page is zeroed. */
   @page {{
     margin: 0;
     size: letter;
@@ -144,7 +153,7 @@ def html_report(title: str, brand: str) -> str:
   h2 {{ font-size: 14pt; margin-top: 28px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }}
   .subtitle {{ color: var(--muted); margin-bottom: 24px; }}
   .hero {{
-    background: linear-gradient(135deg, #0d1a2e, #0a0a0f 55%, #12101c);
+    background: linear-gradient(135deg, #0d1a2e, #0a0a0f 55%, #0c1f24);
     border: 1px solid var(--line);
     border-radius: 12px;
     padding: 24px 28px;
@@ -208,6 +217,14 @@ def html_report(title: str, brand: str) -> str:
     padding: 12px 14px;
   }}
   .use-card h3 {{ font-size: 11pt; margin-bottom: 6px; }}
+  .callout {{
+    background: #0c1f24;
+    border: 1px solid #164e63;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 16px 0;
+    color: #a5f3fc;
+  }}
   @media print {{
     html, body, .page {{
       background: #0a0a0f !important;
@@ -215,29 +232,36 @@ def html_report(title: str, brand: str) -> str:
       print-color-adjust: exact;
     }}
     .page {{ padding: 28px 32px 40px; min-height: auto; }}
-    .diagram, .use-card, .hero, table {{ break-inside: avoid; }}
+    .diagram, .use-card, .hero, table, .callout {{ break-inside: avoid; }}
   }}
 </style>
 </head>
 <body>
 <div class="page">
 <div class="hero">
-  <div class="pill">Primary runtime · Cursor</div>
+  <div class="pill">Primary runtime · Cursor · CAD specialties included</div>
   <h1>{title}</h1>
-  <p class="subtitle">{brand} · Portable agent skills, rules, and routing for engineers</p>
+  <p class="subtitle">{brand} · Portable agent skills, rules, CAD methodology, and routing for engineers</p>
   <div class="metric"><b>{total:,}</b>public skills</div>
-  <div class="metric"><b>6</b>domain packs</div>
+  <div class="metric"><b>{cad_total}</b>CAD skills</div>
+  <div class="metric"><b>~100</b>CAD rules</div>
   <div class="metric"><b>10</b>runtimes mapped</div>
-  <div class="metric"><b>7</b>equip profiles</div>
+</div>
+
+<div class="callout">
+  <strong style="color:#e8e8ef">CAD is first-class in this public package.</strong>
+  SolidCraft (362) and SolidWorks Agent (358) methodology skills ship under
+  <code>packs/harvested/</code> and sync to <code>.cursor/skills/cad/</code>.
+  Host runners and private MCP URLs stay off-repo; your local SolidCraft / SolidWorks / Fusion install does the builds.
+  Open <code>packs/domains/cad/ENGAGE.md</code> first for any CAD request.
 </div>
 
 <h2>What this system provides</h2>
 <p><strong style="color:#e8e8ef">Cursor is the primary development engine.</strong>
 This public package ships the <strong style="color:#e8e8ef">full harness folder layout</strong>
-(the same shape as the private Agent Dev Ops control plane), minus personal-only content.
-Source of truth lives under <code>packs/</code>. Cursor skills under <code>.cursor/skills/</code>
-are generated after clone via <code>sync-cursor-live.ps1 -SkipHarvested</code>.
-This package is a git library, not a hosted web app.</p>
+minus personal app packs. Source of truth: <code>packs/</code>.
+After clone run <code>sync-cursor-live.ps1</code> <strong style="color:#e8e8ef">without</strong>
+<code>-SkipHarvested</code> so CAD and niches land under <code>.cursor/skills/</code>.</p>
 <ul>{incl}</ul>
 <p style="color:#e8e8ef;margin-top:16px"><strong>Excluded on purpose (personal / machine-local)</strong></p>
 <ul>{excl}</ul>
@@ -247,18 +271,22 @@ This package is a git library, not a hosted web app.</p>
   <tr><th>Runtime</th><th>Live folder(s)</th><th>Role</th></tr>
   {runtime_rows}
 </table>
-<p>Shared skill markdown in <code>packs/canonical/</code> and <code>packs/domains/</code> is Cursor-compatible.
-Non-Cursor tool maps (when present) live under <code>packs/runtimes/*/adapters/</code> and are not Cursor tool instructions.
-The folder name <code>claude-templates/</code> is a specialist catalog category usable from Cursor; it does not make Claude the primary engine.</p>
+<p>Shared skill markdown in <code>packs/</code> is Cursor-compatible.
+Non-Cursor tool maps live under <code>packs/runtimes/*/adapters/</code>.
+<code>claude-templates/</code> is a specialist catalog category usable from Cursor.</p>
 
 <h2>Color legend (categories)</h2>
 <p class="legend">
+  <span style="background:#22D3EE"></span> cad-solidcraft &nbsp;
+  <span style="background:#38BDF8"></span> cad-solidworks &nbsp;
+  <span style="background:#F59E0B"></span> electronics &nbsp;
+  <span style="background:#A78BFA"></span> reverse-engineering &nbsp;
   <span style="background:#4FC3F7"></span> platform &nbsp;
   <span style="background:#FF9900"></span> aws &nbsp;
   <span style="background:#AB47BC"></span> superpowers &nbsp;
   <span style="background:#EC407A"></span> ui-ux &nbsp;
   <span style="background:#66BB6A"></span> gamedev &nbsp;
-  <span style="background:#FFD54F"></span> claude-templates catalog
+  <span style="background:#FFD54F"></span> claude-templates
 </p>
 
 <h2>Public distribution map</h2>
@@ -266,6 +294,14 @@ The folder name <code>claude-templates/</code> is a specialist catalog category 
   <tr><th>Category</th><th>Use when</th><th>Skills</th><th>Path</th></tr>
   {rows}
 </table>
+
+<h2>CAD tracks</h2>
+<div class="use-grid">
+  <div class="use-card"><h3 style="color:#22D3EE">SolidCraft</h3>Parametric solids via SolidCraft MCP / app. Skills under <code>cad/solidcraft</code>; <code>fusion-*</code> → <code>cad/fusion</code>.</div>
+  <div class="use-card"><h3 style="color:#38BDF8">SolidWorks</h3>Native job methodology + verify / vehicle / print. Live under <code>cad/solidworks</code>. Host runner not in git.</div>
+  <div class="use-card"><h3 style="color:#67E8F9">Fusion 360</h3>Open <code>fusion-harness</code> when Fusion MCP is on. One track per request.</div>
+  <div class="use-card"><h3 style="color:#A5F3FC">Agents</h3>chief-engineer, mechanism-architect, manufacturing-engineer, verification-engineer, cad-builder-*, reverse-engineering-specialist.</div>
+</div>
 
 <h2>Architecture</h2>
 <div class="diagram">
@@ -283,7 +319,7 @@ flowchart TB
     RULE[Targeted rules]
   end
   subgraph act [Implement in Cursor]
-    W[Code + verify]
+    W[Code or CAD + verify]
   end
   U --> R --> E --> S
   R --> RULE
@@ -297,17 +333,19 @@ flowchart TB
 <pre class="mermaid">
 flowchart LR
   subgraph packs [packs source of truth]
-    C[canonical rules and skills]
-    D[domains aws ui-ux gamedev superpowers catalog]
+    C[canonical]
+    D[domains incl cad ENGAGE]
+    H[harvested SolidCraft SolidWorks Fritzing ERD RE]
   end
   subgraph live [Generated Cursor layer]
-    CS[.cursor/skills by category]
-    CR[.cursor/rules]
+    CS[.cursor/skills cad electronics data RE]
+    CR[.cursor/rules incl cad]
     CA[.cursor/agents]
   end
   SYNC[sync-cursor-live.ps1]
   C --> SYNC
   D --> SYNC
+  H --> SYNC
   SYNC --> CS
   SYNC --> CR
   SYNC --> CA
@@ -321,7 +359,8 @@ sequenceDiagram
   participant Dev as Engineer
   participant GA as GloriousAgentSkills clone
   participant App as Target app repo
-  Dev->>GA: sync-cursor-live.ps1 -SkipHarvested
+  Dev->>GA: sync-cursor-live.ps1
+  Note over Dev,GA: No SkipHarvested if you need CAD
   Dev->>GA: install-into-repo.ps1 -Profile standard
   GA->>App: Copy thin .cursor slice
   Dev->>App: Open in Cursor and build
@@ -332,15 +371,17 @@ sequenceDiagram
 <table>
   <tr><th>Profile</th><th>Copies</th><th>When</th></tr>
   <tr><td><code>minimal</code></td><td>Pointer rule only</td><td>Manual skill picks</td></tr>
-  <tr><td><code>standard</code></td><td>Platform hygiene + security + git + testing rules/skills</td><td>Most repos</td></tr>
-  <tr><td><code>frontend</code></td><td>standard + UI/UX skills + ui-ux-domain rule</td><td>Web UI work</td></tr>
+  <tr><td><code>standard</code></td><td>Platform hygiene + security + git + testing</td><td>Most repos</td></tr>
+  <tr><td><code>frontend</code></td><td>standard + UI/UX</td><td>Web UI work</td></tr>
   <tr><td><code>fullstack</code></td><td>frontend + API contract skills</td><td>Full stack apps</td></tr>
-  <tr><td><code>gamedev</code></td><td>Starter game skills + gamedev specialist agent</td><td>Game projects</td></tr>
-  <tr><td><code>aws</code></td><td>AWS starter skills + aws specialist agent</td><td>Cloud / IaC</td></tr>
+  <tr><td><code>gamedev</code></td><td>Starter game skills + gamedev agent</td><td>Game projects</td></tr>
+  <tr><td><code>aws</code></td><td>AWS starter skills + aws agent</td><td>Cloud / IaC</td></tr>
 </table>
+<p>For dense CAD work, keep this package open (or equip with CAD extras) so
+<code>.cursor/skills/cad/</code> and <code>.cursor/rules/cad/</code> are present.</p>
 
 <h2>Specialist catalog top categories</h2>
-<p>Open <code>packs/domains/claude-templates/ENGAGE.md</code> from Cursor, pick a category index, load one skill only.</p>
+<p>Open <code>packs/domains/claude-templates/ENGAGE.md</code>, pick a category index, load one skill only.</p>
 <table>
   <tr><th>Category</th><th>Skills</th><th>Path</th></tr>
   {ct_rows}
@@ -348,20 +389,22 @@ sequenceDiagram
 
 <h2>Typical engineer workflows (Cursor)</h2>
 <div class="use-grid">
-  <div class="use-card"><h3 style="color:#AB47BC">Plan then build</h3>superpowers: brainstorming → writing-plans → test-driven-development</div>
-  <div class="use-card"><h3 style="color:#EC407A">UI feature</h3>ui-ux ENGAGE → mobbin/figma skills → frontend-* rules</div>
-  <div class="use-card"><h3 style="color:#FF9900">AWS change</h3>aws ENGAGE → iam/compute/serverless skill row → deploy rules</div>
-  <div class="use-card"><h3 style="color:#66BB6A">Gameplay</h3>gamedev ENGAGE → engine-specific skill (Unity/Godot/…)</div>
-  <div class="use-card"><h3 style="color:#FFD54F">Specialist catalog</h3>claude-templates ENGAGE → one SKILL.md</div>
+  <div class="use-card"><h3 style="color:#22D3EE">CAD part / assembly</h3>cad ENGAGE → one catalog skill → measure / screenshot / verify</div>
+  <div class="use-card"><h3 style="color:#A78BFA">Mesh reverse / RE</h3>reverse-engineering-specialist or Reverse Engineer Anything skills</div>
+  <div class="use-card"><h3 style="color:#F59E0B">Breadboard / ERD</h3>Fritzing or ERD MCP harvested skills</div>
+  <div class="use-card"><h3 style="color:#AB47BC">Plan then build</h3>superpowers: brainstorming → writing-plans → TDD</div>
+  <div class="use-card"><h3 style="color:#EC407A">UI feature</h3>ui-ux ENGAGE → mobbin/figma skills</div>
+  <div class="use-card"><h3 style="color:#FF9900">AWS change</h3>aws ENGAGE → iam/compute/serverless</div>
+  <div class="use-card"><h3 style="color:#66BB6A">Gameplay</h3>gamedev ENGAGE → engine skill</div>
   <div class="use-card"><h3 style="color:#4FC3F7">Ship safely</h3>testing-test-before-complete + deployment-* + security-*</div>
 </div>
 
 <h2>Quick commands</h2>
 <ol>
   <li>Clone this repo next to your projects.</li>
-  <li><code>powershell -File .\\scripts\\sync-cursor-live.ps1 -SkipHarvested</code></li>
+  <li><code>powershell -File .\\scripts\\sync-cursor-live.ps1</code> (no <code>-SkipHarvested</code>)</li>
   <li><code>powershell -File .\\scripts\\install-into-repo.ps1 -RepoPath &lt;app&gt; -Profile standard</code></li>
-  <li>Open the <strong style="color:#e8e8ef">app repo in Cursor</strong>. Use @ skills or auto-engage rules.</li>
+  <li>Open the <strong style="color:#e8e8ef">app repo in Cursor</strong> (or this package for CAD). Use @ skills or auto-engage.</li>
 </ol>
 </div>
 
@@ -450,6 +493,8 @@ def main() -> int:
         "brand": args.brand,
         "primary_runtime": "Cursor",
         "public_skill_total": total_public_skills(),
+        "cad_skill_total": PUBLIC_COUNTS["cad-solidcraft"][1]
+        + PUBLIC_COUNTS["cad-solidworks"][1],
         "categories": {k: v[1] for k, v in PUBLIC_COUNTS.items()},
         "runtimes": [r[0] for r in RUNTIMES],
         "html": str(html_path),

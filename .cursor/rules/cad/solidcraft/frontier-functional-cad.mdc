@@ -1,0 +1,15 @@
+---
+description: Functional CAD gate: typed design graph, matched shape, independent verification before any functional claim.
+alwaysApply: false
+---
+
+# Frontier functional CAD
+
+New functional work runs through `frontier-harness` on a schema v2 design graph (`jobs/<name>.design.json`).
+
+- No geometry until `swa.cmd design validate` passes with no errors and no questions.
+- The solid must be the object the user counted. A generic plate, pin, or box standing in for a fork, hinge, snap, seal, gear, or airfoil is a failed design, even when it builds.
+- Every functional claim maps to an assertion in the verification plan or is reported unverified.
+- Build one component, inspect it, measure interference and motion, then add the next.
+- Repair is bounded to three targeted attempts per failed gate, run through `swa.cmd design repair`.
+- Stress, deflection, downforce, and safety factor stay unmet until a study the user asked to solve has been solved and read.

@@ -1,0 +1,22 @@
+---
+description: A wing is a loft of closed sections the user supplied. Live design is swa.cmd run, which leaves SolidWorks open. When the harness chose Fusion, follow the Fusion section.
+alwaysApply: true
+---
+
+# Loft
+
+A Fusion request follows the Fusion section. The SolidWorks limits in this file do not describe that build.
+
+A wing, a spoiler, or a blade is a `loft` of two or more closed sections. A rectangle or a closed polygon is a section. A photo is not a section. One missing section is one question.
+
+The part name is `Loft` until the sections are an airfoil the user supplied. Do not invent an airfoil table. Do not name a single extrude Wing.
+
+Guide curves, a thin surface, and an open curve are not this feature. Name that gap. A STEP body is the path only after the user accepts it.
+
+Live design means `swa.cmd run`. That command opens SolidWorks, shows each feature, and leaves the file open.
+
+## Fusion
+
+These steps are the Fusion build. The SolidWorks limits earlier in this file do not describe it.
+
+A wing, spoiler, or blade is a Fusion loft of two or more closed sections the user supplied. One sketch per station, then `loftFeatures`. The component is named `Loft` until those sections are an airfoil the user supplied. A guide curve is added only when the user supplied it. A missing section is one question. The live session shows each section. The check is the screenshot.

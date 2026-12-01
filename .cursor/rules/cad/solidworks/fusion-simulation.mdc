@@ -1,0 +1,10 @@
+---
+description: A Fusion simulation study is written in the live session and is not solved.
+alwaysApply: false
+---
+
+# Fusion simulation
+
+Read this only after the harness chooses Fusion. Open `fusion-simulation`.
+
+A study needs a type, a material name, one constraint, and one load whose magnitude is in the job. The live session writes the study. It does not solve and it does not report stress.

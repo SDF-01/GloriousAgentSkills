@@ -1,0 +1,12 @@
+---
+description: A Fusion mesh is an imported file or a body already in the session. Read this only after the harness chooses Fusion.
+alwaysApply: false
+---
+
+# Fusion mesh
+
+Read this only after the harness chooses Fusion. Open `fusion-mesh` when the user wants to import, repair, reduce, or remesh a mesh body directly.
+
+Import the PLY, STL, OBJ, or 3MF file the user named, or convert a body that is already in the document. Repair, reduce, and remesh wait for a target the user stated. A triangle box does not stand in for a different part.
+
+When the user asks to inspect, measure, understand, or recreate a mesh or 3D scan as an exact parametric BRep part, open `fusion-mesh-reverse`, `fusion-mesh-read`, and `fusion-mesh-reconstruct` instead of leaving the part as a mesh body.

@@ -1,0 +1,24 @@
+---
+description: A part is built only when it is a real object from the request. A simple solid does not take the name of a shape the runner cannot make. When the harness chose Fusion, follow the Fusion section.
+alwaysApply: true
+---
+
+# Object model
+
+A Fusion request follows the Fusion section. The SolidWorks limits in this file do not describe that build.
+
+Before a part is added to the job, it needs all of these. If one fails, leave the part out and name the gap.
+
+- The user or the picture counted it. An extra ear, pin, or block added so a joint looks busier is not a part.
+- The solid is that object. A rectangle is a plate, bar, or block. A circle extrude is a pin or a shaft. Neither is a yoke, housing, gear, fork, or cross. Do not put the real name on the simple solid.
+- It has one function: what it is, what it touches, and what it must not pass through. A part with no contact and no function is left out.
+- It occupies its own space. Clearance pins must not overlap hole material. Only an explicitly specified press interface can receive a reviewed interference waiver. A shaft through a plate, or two solids in the same volume, is a failed object.
+- The open model shows that object in that place. A cluster on one edge is not two posts and two shafts.
+
+A substitute is a different object. It can be built only after the user accepts it, and the part name stays the substitute name (`Ear`, `Block`), not the missing object (`Yoke`, `Spider`).
+
+## Fusion
+
+These steps are the Fusion build. The SolidWorks limits earlier in this file do not describe it.
+
+The pictured object is the solid. A fork is a U profile in one component. A link is the strap the picture shows. A pin is a cylinder. Count, contact, and keep-out still decide whether the component is created. Clearance-fit pins do not overlap hole material; declare both diameters and the intended fit. A substitute name is for a substitute the user accepted on the SolidWorks path. Fusion builds the object the user counted.

@@ -1,0 +1,14 @@
+---
+description: After each Fusion component, measure the seat gap and the interference volume. A float or a forbidden overlap is undone and the build stops.
+alwaysApply: false
+---
+
+# Fusion clearance
+
+Read this only after the harness chooses Fusion and a component was just added. Open `fusion-clearance`.
+
+One component is one script. The next script is read-only. `measureMinimumDistance` reports the gap to the named seat in centimeters. `createInterferenceInput` and `analyzeInterference` report overlap. A shared face is not overlap. The only allowed overlap is the named pin and the part that owns its hole.
+
+A gap at a face seat is floating. Any other overlap is a failed object. Pink bars through green collars, and posts or collars in the same volume as the plate or the pins, fail this check. `fusion_mcp_update` undoes that component. Do not add the next part.
+
+A joint is not contact. A screenshot does not override the gap or the volume.

@@ -1,0 +1,20 @@
+---
+description: FDM clearances, walls, and print joints apply only when the user said the part is 3D printed. When the harness chose Fusion, follow the Fusion section.
+alwaysApply: true
+---
+
+# Print
+
+A Fusion request follows the Fusion section. The SolidWorks limits in this file do not describe that build.
+
+These rules apply only when the user said the part is 3D printed.
+
+Overhangs steeper than 45 degrees from vertical need support or a redesign. Sliding fit is 0.3 mm to 0.5 mm. Press fit is 0.1 mm to 0.2 mm interference. Wall thickness is perimeters times the nozzle the user stated. Do not invent a nozzle. Touched edges are R0.5 to R1. An insertion edge gets a chamfer.
+
+A living hinge, snap, dovetail, or print-in-place joint is a note. A thin extrude is not that joint. A pin hinge is built only after the user accepts the separate pin.
+
+## Fusion
+
+These steps are the Fusion build. The SolidWorks limits earlier in this file do not describe it.
+
+The same FDM numbers apply: overhangs steeper than 45 degrees from vertical, sliding clearance 0.3 mm to 0.5 mm, press 0.1 mm to 0.2 mm, wall as perimeters times the stated nozzle, touched edges R0.5 to R1, and a chamfer on an insertion edge. Store them as user parameters. A living hinge, snap, dovetail, or print-in-place joint is built from the print skill that defines it. A thin extrude does not stand in for that joint. A pin hinge is a separate pin component after the user accepts the pin.

@@ -1,0 +1,26 @@
+---
+description: Name the action, the masses, and the interfaces before any feature is written. When the harness chose Fusion, follow the Fusion section.
+alwaysApply: true
+---
+
+# Design theory
+
+A Fusion request follows the Fusion section. The SolidWorks limits in this file do not describe that build.
+
+This rule is for the whole model. Holes are one interface inside it. Follow this order before a feature is written.
+
+- Name the action. A solid with no action is left out. The description lists each kept part and the action it serves.
+- Name the masses. Primary, secondary, and tertiary. Each mass is one solid, or the one base extrude of that part. A second lump is a new part.
+- Place the contents and the load before the shell. Purchased outlines, hole patterns, and keep-outs are parameters. The plate or housing references them. Do not draw the shell and hope the parts fit.
+- Each interface is a face, an axis, or a shared parameter. A fastener locates a part or carries load, not both, unless the user required both. Three contacts define a plane. Extra contacts are named or left out.
+- A seam the eye should read is two parts. It is not a sketch line on one solid.
+- Thickness is a parameter that names its load. Do not thicken a region that has no load and no stated visual reason.
+- A part that could be installed backwards gets an offset hole, a shoulder, or a left-right pair. A note is not that constraint.
+- A repeated role reuses one part file. A unique role is a different part. Do not copy the feature list into a second file with new numbers.
+- If the user has not picked a silhouette, describe the choices and stop. Build the one they pick.
+
+## Fusion
+
+These steps are the Fusion build. The SolidWorks limits earlier in this file do not describe it.
+
+Name the action, the masses, and the interfaces before the script. Each mass is one component. Purchased outlines and keep-outs are user parameters the sketch references. A seam the eye should read is two components. A repeated role reuses one component definition. An undecided silhouette stays a question.

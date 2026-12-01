@@ -1,0 +1,10 @@
+---
+description: Executable capability and measured evidence contract for all engineering CAD work.
+alwaysApply: true
+---
+
+Follow the root `AGENTS.md` engineering contract and `registry/cad-capabilities.json`.
+Legacy skills are references, not tested runtime capabilities. For capability and acceptance, this contract supersedes legacy claims about pin overlaps, one-feature geometry substitutes and successful intent-only operations.
+No clearance-fit pin may overlap hole material. Missing evidence fails closed.
+Use `intent.limitations` for every known scope restriction; hashes identify exact files, not collector authenticity.
+The imported clevis is a historical baseline. Current development is Fusion only: use its native assembly helpers, product contract and live archive-reopen acceptance, with the limitations in `registry/cad-capabilities.json`.

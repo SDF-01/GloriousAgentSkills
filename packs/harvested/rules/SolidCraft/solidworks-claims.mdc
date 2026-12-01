@@ -1,0 +1,22 @@
+---
+description: A saved build report is not proof that the open model matches the picture. When the harness chose Fusion, follow the Fusion section.
+alwaysApply: true
+---
+
+# The report is not the picture
+
+A Fusion request follows the Fusion section. The SolidWorks limits in this file do not describe that build.
+
+Every geometric claim is stated, derived, assumed, missing, or unsupported. A missing size is one question. A test scale the user allowed is assumed, and it still has to keep the pictured count, contacts, and left-right layout.
+
+`Success` means the files saved and the pose check did not fail. Part bounds are the part file only. Assemblies have no bounds. `Parameters` in the report are a copy of the job.
+
+A created mate is not a solved pose, a degree of freedom, or an interference result. Color, a free spin, and a 90 degree cross are unmet until the open model shows them.
+
+After `run`, compare the open assembly with the arrangement written from the picture. A cluster on one edge, a part through the base, or a missing repeated part is unmet even when the report says success.
+
+## Fusion
+
+These steps are the Fusion build. The SolidWorks limits earlier in this file do not describe it.
+
+A script that returns without an exception is not a match. The screenshot and the clearance numbers are the evidence. Every claim is stated, derived, assumed, or missing. Color, a free spin, and a measured angle are unmet until the open document shows them. Drive the joint a small angle and return it to the start pose when the claim is motion. A cluster, a part through its neighbor, or a missing repeated component is unmet.

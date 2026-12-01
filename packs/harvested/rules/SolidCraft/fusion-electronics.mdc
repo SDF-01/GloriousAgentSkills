@@ -1,0 +1,10 @@
+---
+description: A Fusion electronics board is read from the open electronics document.
+alwaysApply: false
+---
+
+# Fusion electronics
+
+Read this only after the harness chooses Fusion. Open `fusion-electronics`.
+
+Use `fusion_mcp_electronics_read` on the open electronics document. Do not invent a netlist, a component, or a trace. Without that document, stop.

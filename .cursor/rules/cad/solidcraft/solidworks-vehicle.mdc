@@ -1,0 +1,54 @@
+---
+description: Reverse engineering and Formula 1 style vehicle geometry start from a stated frame and a layout. A photo is not a wing, and a pin is not a wishbone. When the harness chose Fusion, follow the Fusion section.
+alwaysApply: true
+---
+
+# Vehicle geometry
+
+A Fusion request follows the Fusion section. The SolidWorks limits in this file do not describe that build.
+
+A car, a Formula 1 style part, or a reverse-engineered vehicle follows this order. Open `reverse-vehicle` first, then the one skill the part needs. Do not read the other vehicle skills.
+
+## Frame
+
+Write the frame in the job description before a feature:
+
+- Origin: ground, car centerline, front axle.
+- Car forward is model +Z. Car right is model +X. Car up is model +Y.
+- The Front plane is the front axle. The Top plane is the ground. The Right plane is the centerline.
+
+If the user names a different origin or axis, use that frame and write the mapping. Do not mix a Z-down vehicle standard into these SolidWorks axes.
+
+## Scale and claims
+
+A photo, a render, or a screenshot of a scan is not a millimeter. One known length in that reference is the only scale. Without it, ask. A pixel span is not a size.
+
+Each hard point is stated, derived, assumed, or missing. One missing hard point is one question. Camber, toe, caster, and kingpin inclination are angles the user states. A picture does not provide them.
+
+A regulation size is used only when the user states the year and the number. Do not supply a span, a height, or a volume from memory. Do not copy a team's bodywork or livery.
+
+## Order
+
+1. Layout: `wheelbase`, `frontTrack`, `rearTrack`, `frontRideHeight`, `rearRideHeight`. Planes mark the rear axle and the two ride heights.
+2. One corner. The tire envelope comes first: stated diameter and width. Hard points are X, Y, and Z in the car frame. Build one link, then look.
+3. Aero and body only after that layout exists.
+
+The first vehicle model is the layout. The first corner mechanism is one fixed chassis reference and one link. Do not build the whole car in one job.
+
+## Names
+
+A circle extrude is a pin, a shaft, or a link. A rectangle is a plate or a planform. Do not name those Wing, Wishbone, Upright, Floor, Diffuser, or Monocoque.
+
+A wing whose sections are closed profiles is a native loft. A wishbone, upright, floor, diffuser, bargeboard, or monocoque, and a wing this loft cannot build, is a STEP body after the user accepts it. Sections are profiles the user dimensioned. Do not invent an airfoil table. Do not extrude the photo silhouette.
+
+Left is the negation of right on model X only when the user says the car is symmetric. A photo of one side does not create the other side.
+
+The job expression language has no square root. Two hard points do not produce a link length. Ask for the length.
+
+Panel gaps use one `shutGap` from `school-automotive`. That gap is not the surface.
+
+## Fusion
+
+These steps are the Fusion build. The SolidWorks limits earlier in this file do not describe it.
+
+The frame is unchanged: ground, centerline, and front axle. Forward is +Z, right is +X, up is +Y. Offset planes mark the rear axle and the ride heights. Build one corner as one grounded reference and one link, using the section the picture shows and the length the user stated. A Fusion wing is `fusion-loft` plus the detail register. A skin that loft rejects is `fusion-surface` after the user accepts it. A wishbone, upright, or monocoque stays out until the user gives its section. Left is the negation of right on X only when the user says the car is symmetric.

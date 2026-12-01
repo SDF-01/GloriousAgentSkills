@@ -1,16 +1,17 @@
 # Agent instructions (GloriousAgentSkills)
 
 **Primary runtime: Cursor.**  
-You are working with the **GloriousAgentSkills** public pack. Source of truth is `packs/`. The live Cursor tree is `.cursor/` (generate with `scripts/sync-cursor-live.ps1 -SkipHarvested`).
+You are working with the **GloriousAgentSkills** public pack. Source of truth is `packs/`. The live Cursor tree is `.cursor/` (generate with `scripts/sync-cursor-live.ps1` so specialty CAD harvested packs sync into `.cursor/skills/cad/`).
 
 ## Priorities
 
 1. Prefer Cursor workflows: `.cursor/rules`, `@` skills, `/equip`, and auto-engage routing.
 2. Prefer `packs/canonical/` for cross-cutting standards (security, git, testing, deployment).
-3. Open `packs/domains/<domain>/ENGAGE.md` when the task matches a domain (UI, gamedev, AWS, superpowers, claude-templates catalog).
-4. Use `scripts/install-into-repo.ps1` to copy a thin slice into an app repo. Do not copy the entire library into every project.
-5. Do not invent secrets, production deploy targets, or machine-local paths.
-6. Run applicable tests before claiming work is complete.
+3. Open `packs/domains/<domain>/ENGAGE.md` when the task matches a domain (CAD, UI, gamedev, AWS, superpowers, claude-templates catalog).
+4. For CAD: open `packs/domains/cad/ENGAGE.md` first, then one skill from SolidCraft or SolidWorks Agent. Do not invent host runners or MCP URLs.
+5. Use `scripts/install-into-repo.ps1` to copy a thin slice into an app repo. Do not copy the entire library into every project.
+6. Do not invent secrets, production deploy targets, or machine-local paths.
+7. Run applicable tests before claiming work is complete.
 
 ## Runtimes
 
@@ -32,6 +33,8 @@ Full map: `RUNTIMES.md`. Adapters under `packs/runtimes/*/adapters/` are for non
 |---|---|
 | Platform rules and skills | `packs/canonical/` |
 | Domain playbooks | `packs/domains/*/ENGAGE.md` |
+| CAD methodology | `packs/domains/cad/ENGAGE.md`, `packs/harvested/skills/{SolidCraft,SolidWorks Agent}/`, `.cursor/rules/cad/` |
+| Fritzing / ERD / RE | `packs/harvested/skills/{Fritzing,ERD MCP,Reverse Engineer Anything}/` |
 | Live Cursor tree (after sync) | `.cursor/skills/`, `.cursor/rules/` |
 | Category counts | `packs/CATEGORIES.md` |
 | Equip command | `.cursor/commands/equip.md` |
@@ -43,4 +46,4 @@ Full map: `RUNTIMES.md`. Adapters under `packs/runtimes/*/adapters/` are for non
 
 ## Output expectations
 
-Small diffs, honest verification, and clear reporting when checks are skipped or fail.
+Small diffs, honest verification, and clear reporting when checks are skipped or fail. For CAD, measure and screenshots beat report-only claims.

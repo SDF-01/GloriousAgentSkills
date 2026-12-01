@@ -1,0 +1,10 @@
+---
+description: A Fusion drawing is one sheet and one base view created in the live session.
+alwaysApply: false
+---
+
+# Fusion drawing
+
+Read this only after the harness chooses Fusion. Open `fusion-drawing`.
+
+The part exists first. Create one sheet and one base view. The standard is ISO or ASME only when the user names it. Do not invent a title block or a tolerance.

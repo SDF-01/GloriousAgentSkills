@@ -1,0 +1,22 @@
+---
+description: A STEP body is built only after the user accepts it, with the installed constructors and a named native stand-in. When the harness chose Fusion, follow the Fusion section.
+alwaysApply: true
+---
+
+# Imported parts
+
+A Fusion request follows the Fusion section. The SolidWorks limits in this file do not describe that build.
+
+This track starts only after the user accepts a STEP body. The script lives in `tools/cad/scripts/` and runs with `tools/cad/.venv`. Do not use `uvx`. Do not invent a constructor.
+
+Threads and fasteners use `simple=True` unless the user asked to see the helix. Spur gears need module, tooth count, pressure angle, and thickness. Do not assume 20 degrees. Center distance for two spur gears is `module * (teethA + teethB) / 2`. There is no bevel, planetary, cycloid, ring, rack, or spring class in the installed packages.
+
+Numbers are millimeters, except pipe and flange NPS, which are size names.
+
+The STEP path goes in the job description. `swa.cmd` does not open it. The native file, if any, is a named stand-in, not the gear or the thread.
+
+## Fusion
+
+These steps are the Fusion build. The SolidWorks limits earlier in this file do not describe it.
+
+Import a STEP body only after the user accepts it. Use the open design's import manager and name the component as that body. Threads and fasteners use a cosmetic thread unless the user asked for the helix. Spur gears need module, tooth count, pressure angle, and thickness. Center distance is `module * (teethA + teethB) / 2`. A missing constructor stays missing. The job description records the file path.

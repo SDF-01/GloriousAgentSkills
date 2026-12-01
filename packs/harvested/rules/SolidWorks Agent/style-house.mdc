@@ -1,0 +1,15 @@
+---
+description: Optional house style; apply only when explicitly requested and compatible with the product brief.
+alwaysApply: false
+---
+
+# House style
+
+Apply this optional schema only when requested. Otherwise use docs/PROFESSIONAL_PRODUCT_DESIGN.md and the product brief. A named look replaces this schema. It does not stack on top of it.
+
+- Finish: machined primary metal, darker recess on the secondary faces. Alloy and the three appearance names stay missing until the user states them. Then assign primary, recess, and one accent face.
+- Edge: one chamfer family. A fillet on every edge is not this look. Sharp is allowed only where the description says sharp.
+- Fastener: one exposed size, on a datum grid. The count is the count the user or the picture gave.
+- Reveal: one `revealWidth` where two parts meet. On a wing this is `shutGap`, not the aero `slotGap`.
+- Accent: one channel. Width, depth, and the one face. A second channel, engraved text, a knurl, a pattern, or a copied prop is refused.
+- Mass: the primary solid stays quiet. The accent sits on one tertiary part.

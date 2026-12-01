@@ -1,0 +1,34 @@
+---
+description: Which skill group answers a construction question. Open one file. Do not read the group. When the harness chose Fusion, follow the Fusion section.
+alwaysApply: true
+---
+
+# Skill map
+
+A Fusion request follows the Fusion section. The SolidWorks limits in this file do not describe that build.
+
+The harness already chose the route. This map says which one file to open when a construction question needs a specialist. Do not read the rest of that prefix.
+
+- Native plate, shaft, pin, collar, bracket, or hinge: the one `parametric-` or `solid-` row the catalog names.
+- A shape the runner rejects, after the user accepts a STEP body: `solidworks-realistic-cad` and that one `realistic-` row.
+- More than one part: `solidworks-assemblies`, then `asm-tree`, `asm-skeleton`, `asm-sequence`, the one joint skill, and `asm-check`.
+- A failed claim named by `verify-report`: that one `verify-` file. Do not read the other verify skills first.
+- The user said 3D printed: `print-process` and the one print joint. Use the FDM numbers in `mechanical-design-principles`. Do not copy them into the print skill.
+- The user named a look: one `school-` or `style-` skill. No named look means `style-house`.
+- The user asked for a brief, a concept, or a stage review: one `theory-`, `form-`, or `flow-` skill. When a reference or a product is attached, open the one `theory-`, `form-`, or `style-` skill whose solid change the section needs. A part that must hold, lift, clamp, hinge under load, or seal also opens `theory-load-path`.
+- The user asked for one product part such as a fascia, foot, or grille: the one `pro-` row.
+- A drawing or schematic: `blueprint-types` or `mechanical-schematic`. Do not extrude the title block or the symbol art.
+- A car, a Formula 1 style part, or a reverse-engineered vehicle: `reverse-vehicle`, then `vehicle-layout`. A corner opens `vehicle-corner`. A wing with closed sections opens `wing-loft`. A Fusion wing opens `fusion-loft` and the detail register. `vehicle-aero` is for a surface that loft rejects, and only after the user accepts a STEP body. A Fusion skin opens `fusion-surface`.
+- A 3D scan or mesh (`.ply`, `.stl`, `.obj`, `.3mf`) to inspect, measure, and recreate as a parametric part: `fusion-mesh-reverse`, then `fusion-mesh-read` and `fusion-mesh-reconstruct`. Verify with `fusion-capture` and mesh-to-BRep deviation metrology.
+
+`cad-construction` and `design-intent` are the long form of the construction rule. Open `cad-construction` when the job has more than one part or more than one driving size. Do not open both on a single plate.
+
+Design theory names the solids, visual form proportions and finishes them, and holes, imported parts, print, looks, and modeling judgment apply after that.
+
+A Fusion request starts at `fusion-harness`. Write the section list before the catalog row. A loaded part also opens `theory-load-path`. A reference or a product also opens the one theory, form, or style skill that section needs. One catalog skill after that, and it has to be that section. Do not open those files for a SolidWorks request. Do not open the rest of that group. Do not run `f360.cmd` or `swa.cmd`.
+
+If no row matches, say which card is missing. Do not invent a standard table, a material, a fit, or a fastener size to fill the gap.
+
+## Fusion
+
+A Fusion request starts at `fusion-harness`. Write the section list before the catalog row. A loaded part also opens `theory-load-path`. A reference or a product also opens the one theory, form, or style skill that section needs. One catalog skill after that, and it has to be that section. Do not run `swa.cmd` or `f360.cmd`.

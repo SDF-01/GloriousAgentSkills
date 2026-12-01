@@ -1,0 +1,10 @@
+---
+description: A Fusion manufacturing setup is created in the live session from named operation, stock, and tool.
+alwaysApply: false
+---
+
+# Fusion manufacture
+
+Read this only after the harness chooses Fusion. Open `fusion-manufacture`.
+
+A setup needs the operation type, the stock size, and the tool name. Feeds, speeds, and stepover stay questions. Create the setup in the open document.

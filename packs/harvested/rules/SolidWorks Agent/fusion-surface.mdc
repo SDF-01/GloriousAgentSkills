@@ -1,0 +1,10 @@
+---
+description: A Fusion surface is a loft the user accepted as a skin, then a thicken at a thickness they named.
+alwaysApply: false
+---
+
+# Fusion surface
+
+Read this only after the harness chooses Fusion and the user accepts a skin the solid loft cannot build. Open `fusion-surface`.
+
+A patch or a boundary starts from sections the user dimensioned. Thicken uses a thickness they name. One missing section or thickness is one question. A floor, a diffuser, or a nose is that part. A wing element stays a solid loft.

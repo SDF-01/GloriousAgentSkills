@@ -1,0 +1,12 @@
+---
+description: A Fusion component is one named solid on a named seat. Clearance interfaces must not intersect material.
+alwaysApply: false
+---
+
+# Fusion solids
+
+Read this only after the harness chooses Fusion and the model has more than one component. Open `fusion-solids`.
+
+Before the component script, name the solid, the face or axis it sits on, and the solids it must not enter. A cylinder is a pin, a post, or a bar. A post on the base is one body with the base. A second component through the plate is a failed object.
+
+Clearance pins must not overlap hole material. Only an explicitly specified press interface can receive a reviewed interference waiver. Pink bars through green collars, and posts or collars in the same volume as the plate or the pins, are a failed linkage.

@@ -1,0 +1,12 @@
+---
+description: A Fusion T-spline is a Form cage the user supplied or a primitive the live API exposes. Read this only after the harness chooses Fusion.
+alwaysApply: false
+---
+
+# Fusion T-spline
+
+Read this only after the harness chooses Fusion. Open `fusion-tspline`. A file the user already supplied as TSM also matches `fusion-form`.
+
+A T-spline is a Form cage. A photo is not a cage. Create the cage from that TSM file, or from a primitive and face counts only when the live `TSplineBodies` object exposes that call. If it does not, stop and ask for a TSM file.
+
+Edit only the operation the user named, and only when that method is on the live body. Convert the cage to a solid only when the user asks. Read a viewport screenshot before calling the form finished.

@@ -1,0 +1,44 @@
+---
+description: Map SolidWorks/Fusion harness skills onto SolidCraft MCP for this project. Always apply in SolidCraft workspace.
+alwaysApply: true
+---
+
+# SolidCraft backend adapter
+
+This repo uses **SolidCraft MCP** (`user-solidcraft` / `user-solidcraft-live`), not SolidWorks (`swa.cmd`) and not Fusion (`fusion_mcp_*` / port 27182) unless the user explicitly opens those tools.
+
+## When a copied skill says Fusion or SolidWorks
+
+Keep the skill’s **engineering decisions** (sizes, joints, DFM, verification claims). Replace the runner:
+
+| Skill / rule says | Do this instead |
+|---|---|
+| `swa.cmd`, `solidworks-design`, recipes.md | Model with SolidCraft `batch` / `execute` / `parameters.add` |
+| `fusion_mcp_execute`, Python `adsk.*` | Same: SolidCraft engine commands |
+| `fusion_mcp_read` screenshot | `screenshot` with `source: "model"` |
+| Interference / clearance scripts | `measure`, `inspect_design`, `expect` on `batch`/`execute` |
+| One part file = one body | One SolidCraft body per printable part; assemble with `solid.move` |
+| Ground skeleton + one joint | Place frame parts first; verify one joint before patterning copies |
+
+## SolidCraft live preference
+
+Prefer `user-solidcraft-live` when the desktop app is on `--control 7878` so the user can watch. Fall back to `user-solidcraft` (headless) if live is down.
+
+## Project design process (required order)
+
+1. **Requirements / brief** (`requirements-analyst`, `flow-brief-gate`, `theory-brief`)
+2. **Mechanism** (`mechanism-architect`: load path, DOF, fasteners, fits)
+3. **Manufacturing** (`manufacturing-engineer`, `print-*`, bed size)
+4. **Form** (`industrial-design-critic`, `school-durable-play` when toy)
+5. **Build one printable part**, measure, screenshot, then next
+6. **Verify** (`verification-engineer` claims: envelope, stack fit, magnet pocket, print split)
+7. **Chief engineer** owns stop/ask/release; do not waive failed gates
+
+## This product (Minecraft block)
+
+- Backend: SolidCraft parametric solids
+- Process: FDM print (PLA/PETG)
+- Toy language: `school-durable-play` (ask play radius and min gap; do not invent child-safety numbers)
+- Frame: separate solids (`asm-frame` intent): corners + rails + fasteners
+- Panel attach: magnets as purchased hardware (`print-insert` style callout: pocket + Ø8×2 magnet, no fake threads)
+- Do not treat a single tab or a one-piece 216 mm cube frame as finished engineering

@@ -1,0 +1,30 @@
+---
+description: The job runner is the limit for native SOLIDWORKS geometry, tracks, and sessions. When the harness chose Fusion, follow the Fusion section.
+alwaysApply: true
+---
+
+# The runner is the limit
+
+A Fusion request follows the Fusion section. The SolidWorks limits in this file do not describe that build.
+
+A native part is one rectangle, one circle, a rectangle with holes, one 360 degree revolve that stays off the axis, or a loft through two or more closed sections. Front extrudes toward +Z. Top extrudes toward +Y. Right extrudes toward +X.
+
+Sweep, an extruded polygon, slot, sheet metal, weldment, Hole Wizard thread, drawing, fork, cross, U-slot, and engraved text are not job features. Name the gap and stop. Do not replace them with a pile of plates and pins.
+
+One request uses one track.
+
+- `native` is `jobs/*.json` and `swa.cmd`.
+- `imported` is a script under `tools/cad/scripts/` with the installed build123d environment, and only after the user accepts a STEP body.
+- `brief` is text.
+
+Do not present a STEP file as a feature tree.
+
+FDM clearances apply only when the user said the part is 3D printed.
+
+One SOLIDWORKS process. Do not open a part that is already open. Do not start another process when attach fails.
+
+## Fusion
+
+These steps are the Fusion build. The SolidWorks limits earlier in this file do not describe it.
+
+A Fusion part may be a polygon, a slot, a U, a sweep, a loft of closed sections, a multi-feature solid, or several jointed components. Model each of those as the object the picture shows. The SolidWorks substitute is a plate stack. The Fusion part is the single solid the picture shows. The tracks are the live Fusion session, a STEP import after the user accepts it, and a text brief. One Fusion process means the open document. If attach to the MCP server fails, stop.

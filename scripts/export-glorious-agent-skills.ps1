@@ -1,6 +1,7 @@
 ﻿# Export GloriousAgentSkills: full Agent Dev Ops harness minus personal/host-only content.
-# Ships the same folder layout (runtimes, packs, scripts, mcp, training, …).
-# Excludes: packs/harvested, per-project Cursor rules, CAD machine packs, Engawa,
+# Ships the same folder layout (runtimes, packs, scripts, mcp, training, ...).
+# Includes reusable CAD / Fritzing / ERD / reverse-engineering specialty packs.
+# Excludes: personal app harvested packs, per-project Cursor rules, Engawa,
 # domain vendor trees (skills are materialized), secrets, and node_modules.
 [CmdletBinding()]
 param(
@@ -15,7 +16,51 @@ if ([string]::IsNullOrWhiteSpace($OutDir)) {
   $OutDir = Join-Path (Split-Path -Parent $Root) 'GloriousAgentSkills'
 }
 
-# Directory names never copied at any depth.
+# Reusable specialty methodology (not personal app packs).
+$SpecialtySkillProjects = @(
+  'SolidCraft',
+  'SolidWorks Agent',
+  'Fritzing',
+  'ERD MCP',
+  'Reverse Engineer Anything'
+)
+$SpecialtyRuleProjects = @(
+  'SolidCraft',
+  'SolidWorks Agent'
+)
+$SpecialtyAgentProjects = @(
+  'SolidCraft',
+  'SolidWorks Agent'
+)
+
+# Personal app agent filename prefixes to strip from .cursor/agents after copy.
+$PersonalAgentPrefixPatterns = @(
+  '^AFOQT-',
+  '^Bill-Tracker-',
+  '^Bishop-',
+  '^DevAssist-',
+  '^Plane-Seat-',
+  '^Project-AK-',
+  '^Repotia-',
+  '^ATAK',
+  '^PACAF',
+  '^TOEIC-',
+  '^Agent-Master-',
+  '^ArTO-',
+  '^projects-afoqt-',
+  '^projects-plane-seat-',
+  '^projects-bill-tracker-',
+  '^projects-bishop-',
+  '^projects-devassist-',
+  '^projects-project-ak-',
+  '^projects-repotia-',
+  '^projects-pacaf',
+  '^projects-atak',
+  '^projects-toeic-',
+  '^projects-agent-master-'
+)
+
+# Directory names never copied at any depth (specialty harvested is copied explicitly).
 $ExcludeDirNamesAlways = @(
   '.git',
   'node_modules',
@@ -26,10 +71,9 @@ $ExcludeDirNamesAlways = @(
   'vendor'      # large third-party dumps; skill content is materialized from junctions
 )
 
-# Only skip these under .cursor/rules (personal / machine-local Cursor rules).
+# Only skip these under .cursor/rules (personal Cursor rules). CAD rules ship.
 $ExcludeCursorRulesDirs = @(
-  'projects',   # per-app rules
-  'cad'         # SolidWorks/Fusion/SolidCraft live rules
+  'projects'   # per-app rules
 )
 
 # Top-level items never copied from the harness root.
@@ -111,6 +155,22 @@ function Copy-TreeMaterialize([string]$From, [string]$To) {
   }
 }
 
+function Copy-SpecialtyProjects([string]$Kind, [string[]]$Names) {
+  $srcRoot = Join-Path $Root "packs\harvested\$Kind"
+  $dstRoot = Join-Path $OutDir "packs\harvested\$Kind"
+  if (-not (Test-Path -LiteralPath $srcRoot)) { return }
+  Ensure-Dir $dstRoot
+  foreach ($name in $Names) {
+    $src = Join-Path $srcRoot $name
+    if (-not (Test-Path -LiteralPath $src)) {
+      Write-Warning "Specialty missing: packs/harvested/$Kind/$name"
+      continue
+    }
+    Write-Host "  specialty $Kind/$name" -ForegroundColor DarkCyan
+    Copy-TreeMaterialize $src (Join-Path $dstRoot $name)
+  }
+}
+
 if (Test-Path -LiteralPath $OutDir) {
   if (-not $Force) {
     throw "OutDir exists: $OutDir. Pass -Force to refresh."
@@ -153,6 +213,28 @@ Get-ChildItem -LiteralPath $domainsSrc -Force -ErrorAction SilentlyContinue | Fo
   Copy-TreeMaterialize $_.FullName (Join-Path $domainsOut $_.Name)
 }
 
+# Specialty methodology packs (CAD, Fritzing, ERD, reverse engineering).
+Write-Host "Copying specialty harvested packs..." -ForegroundColor Cyan
+Copy-SpecialtyProjects 'skills' $SpecialtySkillProjects
+Copy-SpecialtyProjects 'rules' $SpecialtyRuleProjects
+Copy-SpecialtyProjects 'agents' $SpecialtyAgentProjects
+$harvReadme = @'
+# Specialty harvested packs (public)
+
+These are reusable methodology packs, not personal app configs.
+
+| Project | Role |
+|---|---|
+| `SolidCraft` | Parametric CAD methodology (SolidCraft + Fusion harness skills) |
+| `SolidWorks Agent` | SolidWorks / Fusion design harness, verify, vehicle, print |
+| `Fritzing` | Breadboard / electronics harness |
+| `ERD MCP` | Entity-relationship diagram design |
+| `Reverse Engineer Anything` | Binary / artifact reverse-engineering workflow |
+
+After clone, run `scripts/sync-cursor-live.ps1` **without** `-SkipHarvested` so CAD lands under `.cursor/skills/cad/`.
+'@
+Set-Content -LiteralPath (Join-Path $OutDir 'packs\harvested\README.md') -Value $harvReadme -Encoding UTF8
+
 # packs root docs (overwrite CATEGORIES with public text later)
 foreach ($f in @('README.md', 'CATEGORIES.md')) {
   $src = Join-Path $Root "packs\$f"
@@ -164,10 +246,11 @@ foreach ($f in @('README.md', 'CATEGORIES.md')) {
 $publicCategories = @'
 # GloriousAgentSkills categories (public)
 
-Source of truth: `packs/`. After clone, generate the live Cursor skill tree:
+Source of truth: `packs/`. After clone, generate the live Cursor skill tree
+(**include specialties**; do not pass `-SkipHarvested`):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\sync-cursor-live.ps1 -SkipHarvested
+powershell -ExecutionPolicy Bypass -File .\scripts\sync-cursor-live.ps1
 ```
 
 | Category | Role |
@@ -178,16 +261,25 @@ powershell -ExecutionPolicy Bypass -File .\scripts\sync-cursor-live.ps1 -SkipHar
 | `ui-ux/` | UI/UX domain (vendor binaries omitted; skills materialized) |
 | `gamedev/` | Gamedev domain (vendor binaries omitted; skills materialized) |
 | `claude-templates/` | Specialist catalog (usable from Cursor) |
+| `cad/` | SolidCraft + SolidWorks + Fusion methodology (from specialty harvested) |
+| `electronics/` | Fritzing breadboard harness |
+| `data/` | ERD / schema diagram skills |
+| `reverse-engineering/` | Reverse Engineer Anything workflow |
 
-Also shipped: `packs/runtimes/` (adapters + Claude template archive), all IDE live roots (`.cursor`, `.claude`, `.codex`, …), `scripts/`, `mcp/`, `training/`, `reference/`, `plugins-mirror/`.
+Also shipped: `packs/runtimes/`, `packs/harvested/` (specialty only), all IDE live roots, `scripts/`, `mcp/`, `training/`, `reference/`, `plugins-mirror/`.
 
-Excluded on purpose: `packs/harvested/` (per-project), CAD machine runners, `.cursor/rules/projects`, Engawa/Habblaud, domain `vendor/` trees, secrets.
+Excluded on purpose: personal app packs (AFOQT, Plane Seat, Bill Tracker, ATAK, PACAF, etc.), machine-local CAD runners / MCP host paths, `.cursor/rules/projects`, Engawa/Habblaud, domain `vendor/` trees, secrets.
 '@
 Set-Content -LiteralPath (Join-Path $packsOut 'CATEGORIES.md') -Value $publicCategories -Encoding UTF8
 
 # --- top-level library / docs folders ---
 foreach ($dir in @('mcp', 'training', 'reference', 'plugins-mirror', 'scripts')) {
   Copy-TreeMaterialize (Join-Path $Root $dir) (Join-Path $OutDir $dir)
+}
+# Personal project notes under training (not public).
+$trainingProjectDocs = Join-Path $OutDir 'training\project-docs'
+if (Test-Path -LiteralPath $trainingProjectDocs) {
+  Remove-Item -LiteralPath $trainingProjectDocs -Recurse -Force
 }
 
 # Public install entrypoint name (keep private script too).
@@ -242,17 +334,45 @@ if (Test-Path -LiteralPath $tplEquip) {
   Ensure-Dir (Join-Path $cursorOut 'commands')
   Copy-Item -LiteralPath $tplEquip -Destination (Join-Path $cursorOut 'commands\equip.md') -Force
 }
-# Drop any personal leftovers that slipped past name filters.
+# Drop personal leftovers. Keep .cursor/rules/cad (specialty CAD methodology).
 foreach ($dead in @(
   (Join-Path $cursorOut 'rules\projects'),
   (Join-Path $cursorOut 'rules\_harvested'),
   (Join-Path $cursorOut 'rules\_user-global'),
-  (Join-Path $cursorOut 'rules\cad'),
-  (Join-Path $cursorOut 'skills\_harvested'),
-  (Join-Path $cursorOut 'skills\cad')
+  (Join-Path $cursorOut 'skills\_harvested')
 )) {
   if (Test-Path -LiteralPath $dead) {
     Remove-Item -LiteralPath $dead -Recurse -Force
+  }
+}
+
+# Strip personal app agents; keep CAD specialists and generic platform agents.
+$agentsOut = Join-Path $cursorOut 'agents'
+$PersonalAgentProjectDirs = @(
+  'afoqt', 'agent-master', 'bill-tracker', 'bishop', 'devassist',
+  'plane-seat', 'project-ak', 'repotia', 'pacaf_deathclock', 'ataktaktaktak',
+  'toeic', 'arto'
+)
+if (Test-Path -LiteralPath $agentsOut) {
+  Get-ChildItem -LiteralPath $agentsOut -File -ErrorAction SilentlyContinue | ForEach-Object {
+    foreach ($pat in $PersonalAgentPrefixPatterns) {
+      if ($_.Name -match $pat) {
+        Remove-Item -LiteralPath $_.FullName -Force
+        break
+      }
+    }
+  }
+  # Sync may materialize personal agents under agents/projects/<app>/
+  $agentsProjects = Join-Path $agentsOut 'projects'
+  if (Test-Path -LiteralPath $agentsProjects) {
+    Get-ChildItem -LiteralPath $agentsProjects -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+      if ($PersonalAgentProjectDirs -contains $_.Name.ToLowerInvariant()) {
+        Remove-Item -LiteralPath $_.FullName -Recurse -Force
+      }
+    }
+    if (-not (Get-ChildItem -LiteralPath $agentsProjects -Recurse -File -ErrorAction SilentlyContinue)) {
+      Remove-Item -LiteralPath $agentsProjects -Recurse -Force
+    }
   }
 }
 
@@ -271,9 +391,10 @@ Public portable agent harness by SDF-01. **Primary runtime: Cursor.**
 
 | Path | Role |
 |---|---|
-| `packs/` | Source of truth (canonical + domains + runtimes) |
+| `packs/` | Source of truth (canonical + domains + specialty harvested + runtimes) |
+| `packs/harvested/` | CAD / Fritzing / ERD / reverse-engineering methodology |
 | `.cursor/` | Cursor live rules/agents/commands (run sync for skills) |
-| `.claude/`, `.codex/`, … | Secondary IDE / CLI live entrypoints |
+| `.claude/`, `.codex/`, ... | Secondary IDE / CLI live entrypoints |
 | `scripts/` | sync, equip, doctor, report |
 | `mcp/GUIDANCE.md` | MCP allow/deny policy |
 | `training/` | Auto-engage and inventory notes |
@@ -283,11 +404,13 @@ Public portable agent harness by SDF-01. **Primary runtime: Cursor.**
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\doctor.ps1
-powershell -ExecutionPolicy Bypass -File .\scripts\sync-cursor-live.ps1 -SkipHarvested
+powershell -ExecutionPolicy Bypass -File .\scripts\sync-cursor-live.ps1
 powershell -ExecutionPolicy Bypass -File .\scripts\install-into-repo.ps1 -RepoPath "C:\path\to\app" -Profile standard
 ```
 
-Open the **app repo** in Cursor after equip. Read `README.md` and `RUNTIMES.md` for the full briefing.
+Do **not** pass `-SkipHarvested` if you want CAD skills under `.cursor/skills/cad/`.
+
+Open the **app repo** in Cursor after equip. Read `README.md` and `packs/domains/cad/ENGAGE.md` for CAD work.
 '@
 Set-Content -LiteralPath (Join-Path $OutDir 'START_HERE.md') -Value $startHere -Encoding UTF8
 
@@ -323,7 +446,9 @@ function Get-DirCount([string]$p) {
 Write-Host ""
 Write-Host "Export complete: $OutDir" -ForegroundColor Green
 Write-Host ("  packs/domains children: {0}" -f (Get-DirCount (Join-Path $OutDir 'packs\domains')))
+Write-Host ("  packs/harvested skills: {0}" -f (Get-DirCount (Join-Path $OutDir 'packs\harvested\skills')))
 Write-Host ("  packs/runtimes:         {0}" -f (Get-DirCount (Join-Path $OutDir 'packs\runtimes')))
+Write-Host ("  .cursor/rules/cad:      {0}" -f (Test-Path (Join-Path $OutDir '.cursor\rules\cad')))
 Write-Host ("  scripts:                {0}" -f (Get-DirCount (Join-Path $OutDir 'scripts')))
 Write-Host ("  runtime roots present:  {0}" -f (($runtimeDirs | Where-Object { Test-Path (Join-Path $OutDir $_) }).Count))
-Write-Host "  (personal harvested/CAD/projects excluded; vendor skipped; skills materialized)" -ForegroundColor DarkGray
+Write-Host "  (specialty CAD included; personal apps / Engawa / vendor excluded)" -ForegroundColor DarkGray

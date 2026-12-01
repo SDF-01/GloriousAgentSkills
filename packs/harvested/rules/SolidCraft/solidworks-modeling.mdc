@@ -1,0 +1,33 @@
+---
+description: Modeling standards for SOLIDWORKS design jobs. Applies while editing job files. When the harness chose Fusion, follow the Fusion section.
+globs: jobs/**/*.json
+alwaysApply: false
+---
+
+# SolidWorks modeling standards
+
+A Fusion request follows the Fusion section. The SolidWorks limits in this file do not describe that build.
+
+Write geometry in `jobs/*.json`. Build it with `swa.cmd validate` and `swa.cmd run`.
+
+- Units stay in the job unit. The default is millimeters. Do not convert parameters to meters.
+- Driving sizes live in `parameters`. Features reference those names. A derived position is an expression, not a second copy of the number.
+- Do not invent a missing dimension, material, fit, fastener, datum, or GD&T frame. Ask once.
+- Justify each extra part. Keep one part when the builder can make the shape as one rectangle, one circle, or one revolved rectangle.
+- FDM clearances, snap-fits, and overhang rules apply only when the user said the part is 3D printed.
+- Feature order is base solid, then same-plane through holes, then shell, then fillets and chamfers.
+- An extrude is one rectangle, one circle, or a rectangle with circular holes. A through cut on that plane is folded into the extrude.
+- A revolve is one 360 degree rectangle that stays on one side of its axis.
+- Front sketches use model X and Y and extrude toward +Z. Top extrudes toward +Y. Right extrudes toward +X.
+- One component in an assembly is fixed. Mate that component before adding the next one. `lock` does not replace a missing coincident or concentric mate.
+- Placement is the finished pose. Use `aligned` or `antiAligned`. Do not use `closest`.
+- A saved mate is not a solved pose. Part bounds do not locate assembly components. Look at the open assembly before calling the mechanism done.
+- Do not replace a fork, cross, U-slot, or engraved text with a pile of plates and pins. Name that shape and stop. A first mechanism test is one fixed base and one hinge.
+- Hole Wizard threads, sheet metal, weldments, sweep, loft, and drawings are not job features. Say so instead of substituting different geometry.
+- A validate pass is not a finished model. Read `output/<job>/build-report.json` after `run`.
+
+## Fusion
+
+These steps are the Fusion build. The SolidWorks limits earlier in this file do not describe it.
+
+Write the job in millimeters, then build it with the Fusion section of the part skill. A polygon, a slot, a U, and a second feature on the same body are legal. One component is grounded. Joint the current component before the next. The finished model is the screenshot plus the clearance script, not a validate pass.

@@ -1,0 +1,16 @@
+---
+description: A Fusion wing is a loft of closed sections the user supplied, plus every counted detail. Read this only for a Fusion build.
+alwaysApply: false
+---
+
+# Fusion loft
+
+Read this only after the harness chooses Fusion. Open `fusion-loft`.
+
+A wing, a spoiler, or a blade is a loft of two or more closed sections. A photo is not a section. One missing section is one question. The component is named `Loft` until the user names the airfoil. Do not invent an airfoil table.
+
+Write the planform register before the loft: `span`, `rootChord`, `tipChord`, `tipSweep`, `tipRise`, `tipTwist`, `incidence`, `mountingHeight`. Sweep and rise are millimeter offsets. Twist or sweep asks for a mid station.
+
+Write the detail register before the second solid. Build every counted flap, slot, endplate, gurney, vane, and pylon. A missing counted feature fails the wing.
+
+A guide rail is modeled only when the user supplied that curve. After the loft, chord and thickness at each station must match the table within the named station tolerance from the requirement.

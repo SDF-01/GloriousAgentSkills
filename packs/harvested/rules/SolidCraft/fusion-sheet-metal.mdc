@@ -1,0 +1,10 @@
+---
+description: Fusion sheet metal is modeled in the live session from a named rule and profiles.
+alwaysApply: false
+---
+
+# Fusion sheet metal
+
+Read this only after the harness chooses Fusion. Open `fusion-sheet-metal`.
+
+Ask for thickness, the sheet-metal rule name, and the bend order. Do not invent a K-factor. Create the flange in the open document, then check the viewport screenshot.

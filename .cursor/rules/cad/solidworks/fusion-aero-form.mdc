@@ -1,0 +1,18 @@
+---
+description: A Fusion wing is unfinished until the silhouettes, the control line, the radius family, and the mass hierarchy match the detail register.
+alwaysApply: false
+---
+
+# Fusion aero form
+
+Open this before the first flap. `fusion-loft` builds the solids. This file decides whether they read as a wing.
+
+Write the side, front, and top silhouettes, then check them on the screenshot. The side view is the airfoil stack. The front view is the span, the endplates, and the mounting height. The top view is the planform. A shape that only reads in iso fails.
+
+The leading edge is the control line. Flap leading edges share `overlap` and `slotGap`. Those offsets stay constant along the span unless a second parameter says they vary.
+
+One radius family. A leading radius and a trailing thickness are stated. Sharp only where the description says sharp. A fillet on every edge is not detail.
+
+Primary mass is the main element. Flaps are secondary and stay thinner. Endplates, vanes, gurneys, and pylons are tertiary. The house style finishes those details. It does not add a second wing feature.
+
+The body stays quiet. Detail sits on this wing. No livery, no copied bodywork, no second focal feature.

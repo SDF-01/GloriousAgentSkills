@@ -1,0 +1,10 @@
+---
+description: Mirror a Fusion part across the centerline only after the user says it is symmetric.
+alwaysApply: false
+---
+
+# Fusion mirror
+
+Read this only after the user says the part is symmetric. Open `fusion-mirror`.
+
+Mirror the finished source across `yZConstructionPlane`. The source stays one component. A picture of one side does not create the other side. A second copy with new numbers is not this mirror.

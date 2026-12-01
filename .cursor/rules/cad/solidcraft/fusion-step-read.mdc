@@ -1,0 +1,12 @@
+---
+description: A STEP assembly of plates and holes is read for envelopes, diameters, cone angles, and instance transforms before any rebuild.
+alwaysApply: false
+---
+
+# Fusion STEP read
+
+Read this when the user supplies a STEP assembly of plates and holes. Open `fusion-step-read`. Run it with `tools/cad/.venv`. Do not use `uvx`. `swa.cmd` does not open the file.
+
+The report lists each unique solid, grouped diameters, and cone angles. A diameter under 1 mm is a question, not a drilled hole. A 45 degree cone is a countersink only on a shared cylinder axis. A rotated copy is a placement. A mirror is used only when the transform is a reflection.
+
+Then extrude the plate, open `fusion-hole`, open `fusion-pattern` for a repeated drill, place the second copy, and open `fusion-capture`.

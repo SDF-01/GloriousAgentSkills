@@ -1,0 +1,10 @@
+---
+description: A Fusion assembly is grounded, then jointed one joint at a time, and checked with a screenshot.
+alwaysApply: false
+---
+
+# Fusion assembly
+
+Read this only after the harness chooses Fusion. Open `fusion-assembly`.
+
+Ground the base. Add one joint. Read the viewport screenshot. Add the next part only after that image matches and `fusion-clearance` passes. Open `fusion-section`, `fusion-joinery`, and `fusion-mechanism` before the first component. A clevis and a bent link are modeled as those parts. A rectangular box is not this assembly.

@@ -1,0 +1,10 @@
+---
+description: A Fusion profile is dimensioned to user parameters. Chord and thickness reference rootChord, tipChord, or the station thickness.
+alwaysApply: false
+---
+
+# Fusion sketch
+
+Read this when a Fusion profile is created. Open `fusion-sketch`.
+
+Add coincident, tangent, equal, horizontal, and vertical constraints where the curves share them. Each driving size is a sketch dimension whose expression is a user parameter. A wing root uses `rootChord`. A tip uses `tipChord`. Thickness uses that station's thickness parameter. A free point with no dimension is unfinished.

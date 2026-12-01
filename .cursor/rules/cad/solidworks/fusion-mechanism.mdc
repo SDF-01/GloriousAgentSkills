@@ -1,0 +1,14 @@
+---
+description: Name the Fusion motion before the solids. The parts the picture shows swinging must move when that motion is driven.
+alwaysApply: false
+---
+
+# Fusion mechanism
+
+Read this only after the harness chooses Fusion. Open `fusion-mechanism` after `fusion-joinery` and before any component script.
+
+Name the grounded part, the part the arrow or the user said moves, and the axis. Two grounded axes and one rigid bar between them do not turn. A kink with its own block is an intermediate joint.
+
+After the joints exist, drive that motion a small angle. The revolute uses `createByNonPlanarFace` and `ZAxisJointDirection` on the cylinder. The driven center stays on the axis. Every part the picture shows swinging must change position. Then return to the start pose.
+
+A pin that spins inside a stack while the link stays put fails. The right pin turning 20 degrees while the pink link did not move is that failure.

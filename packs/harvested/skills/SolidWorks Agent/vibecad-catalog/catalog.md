@@ -1,0 +1,576 @@
+# Vibe CAD situation catalog
+
+Each row is a design situation. Track is `native`, `imported`, or `brief`. Status `written` means a skill or card in this repository covers it. Status `planned` means the row is backlog: use the nearest written card and say this card is not written yet.
+
+Geometry samples for native parts stay in `solidworks-design/recipes.md`. Fastener diameters stay in `solidworks-holes`.
+
+## Design intent and translation
+
+- driving parameter | native | written | design-intent
+- expression instead of a copied number | native | written | design-intent
+- symmetry about the origin | native | written | design-intent
+- feature rebuild order | native | written | design-intent
+- fully defined profile | native | written | design-intent
+- named features | native | written | design-intent
+- fixed skeleton component | native | written | design-intent
+- size variant without a configuration | native | written | design-intent
+- prose or image to a feature tree | native | written | prompt-to-parametric
+- claim register | native | written | prompt-to-parametric
+- photo with no scale | brief | written | prompt-to-parametric/image-reading.md
+- component tree and parameter tiers | native | written | cad-construction
+- function before geometry | native | written | mechanical-design-principles
+- configuration | native | planned | design-intent states unsupported
+- design table | native | planned | design-intent states unsupported
+- equation manager beyond field expressions | native | planned | design-intent
+- layout sketch shared by many parts | native | planned | design-intent skeleton section
+- derived sketch | native | planned | no derived-sketch feature
+- sketch relation: horizontal, vertical, equal, collinear | native | planned | profiles are fields, not relation objects
+- dynamic reference visualization | brief | planned | report parent and child feature names instead
+
+## Native parts
+
+- clearance plate | native | written | part-families/clearance-plate.md
+- cover | native | written | part-families/cover.md
+- pin | native | written | part-families/pin.md
+- spacer | native | written | part-families/spacer.md
+- collar | native | written | part-families/collar.md
+- shoulder stack | native | written | part-families/shoulder-stack.md
+- link with hubs | native | written | part-families/link.md
+- pulley blank | native | written | part-families/pulley.md
+- open box | native | written | part-families/open-box.md
+- L bracket as mated plates | native | written | part-families/l-bracket.md
+- U channel as mated plates | native | written | part-families/u-channel.md
+- gusset as its own plate | native | written | parametric-gusset
+- standoff | native | written | parametric-standoff
+- solid shim | native | written | parametric-shim
+- dowel | native | written | parametric-dowel
+- axle | native | written | parametric-shaft
+- disk or puck | native | planned | pulley card without a groove
+- washer face | native | planned | collar or disk; no coined feature
+- orifice plate | native | written | parametric-orifice-plate
+- riser block | native | written | parametric-riser
+- clamp bar | native | planned | named gap; a bar the picture shows, not a clearance plate
+- strap | native | planned | named gap; the strap section in the picture, not a clearance plate
+- guard plate | native | planned | named gap unless the picture is the cover card
+- nameplate blank | native | planned | named gap; engraved text is unsupported, and a clearance plate is not a nameplate
+- sensor mount | native | written | parametric-sensor-mount
+- motor mount plate | native | written | parametric-motor-mount
+- tool plate | native | written | parametric-tool-plate
+- base block | native | written | parametric-base-block
+- end cap | native | written | parametric-end-cap
+- rectangular handle block | native | planned | named gap; a swept handle is imported, and a clearance plate is not a handle
+- idler roller blank | native | planned | named gap; a pin card is not a roller
+- coupling hub blank | native | written | parametric-coupling-hub
+- simple cam blank | native | planned | disk; a cam flank is imported
+- enclosure half | native | written | parametric-enclosure
+- battery tray | native | planned | named gap unless the picture is the open-box shell
+- datum plate | native | planned | named gap; a datum is a plane or a plate the user asked for, not a silent clearance plate
+- inspection tab | native | planned | named gap; an extra rectangle is not added unless the user counted that tab
+- flange disk with a bolt circle | native | written | parametric-flange-disk
+- pillow block blank | native | planned | hole on the thickness face is unsupported
+- clevis | native | written | parametric-clevis
+- shaft with one diameter | native | written | parametric-shaft
+- tube | native | written | parametric-tube
+- bushing | native | written | parametric-bushing
+- sleeve | native | written | parametric-tube
+
+## Features the runner rebuilds
+
+- rectangle extrude | native | written | solidworks-features
+- circle extrude | native | written | solidworks-features
+- hub circle with boss | native | written | solidworks-features
+- through circle cut on the extrude plane | native | written | solidworks-features
+- 360 degree revolved rectangle | native | written | solidworks-features
+- fillet | native | written | solidworks-features
+- chamfer | native | written | solidworks-features
+- shell | native | written | solidworks-features
+- reference plane | native | written | solidworks-features
+- sketch plane and profile fields | native | written | solidworks-sketch
+- four hole corner pattern | native | written | solidworks-holes
+- ISO 273 normal clearance | native | written | solidworks-holes
+- metric coarse tap drill | native | written | solidworks-holes
+
+## Assemblies
+
+- one fixed skeleton | native | written | solidworks-assemblies
+- coincident stack | native | written | solidworks-assemblies
+- concentric pin in a hole | native | written | solidworks-assemblies
+- distance mate | native | written | solidworks-assemblies
+- parallel and perpendicular mates | native | written | solidworks-assemblies
+- tangent mate | native | written | solidworks-assemblies
+- angle mate | native | written | solidworks-assemblies
+- lock after real mates | native | written | solidworks-assemblies
+- subassembly face needs part | native | written | solidworks-assemblies
+- bolt pattern shared by two plates | native | written | solid-bolt-pattern-pair
+- floating fastener joint | native | written | parametric-floating-fastener
+- fixed fastener joint | native | written | parametric-fixed-fastener
+- hinge | native | written | parametric-hinge
+- three datum faces locating a part | native | written | parametric-datum-frame
+- roller on a track | native | planned | tangent plus a travel limit the user names
+- coupling halves | native | written | parametric-coupling-hub
+- left and right pair | native | written | parametric-left-right
+- welded frame as mated members | native | planned | only after the user accepts no cut list
+- gear mesh center distance | imported | written | solid-gear-pair
+- locating pin plus a slot | native | planned | slot profile is rejected
+
+## Fits the user must name
+
+- close clearance hole | native | written | parametric-fits
+- loose clearance hole | native | written | parametric-fits
+- press fit | native | written | parametric-fits
+- sliding fit | native | written | parametric-fits
+- ISO 286 hole basis | native | written | parametric-fits
+- thread class | brief | planned | callout text only
+- dowel fit | native | written | parametric-fits
+- FDM sliding clearance | native | written | print-clearance
+- FDM press clearance | native | written | print-clearance
+
+## Imported bodies
+
+- ISO metric external thread | imported | written | realistic-iso-thread
+- ISO metric internal thread | imported | written | realistic-iso-thread
+- socket head cap screw | imported | written | realistic-socket-cap-screw
+- hex head bolt | imported | written | realistic-hex-head-screw
+- hex nut | imported | written | realistic-hex-nut
+- plain washer | imported | written | realistic-plain-washer
+- set screw | imported | written | realistic-set-screw
+- shoulder screw | imported | written | realistic-shoulder-screw
+- countersunk screw | imported | written | realistic-countersunk-screw
+- spur gear | imported | written | realistic-spur-gear
+- helical gear | imported | written | realistic-helical-gear
+- worm gear | imported | written | realistic-worm-gear
+- bevel gear | imported | planned | gggears is not installed
+- planetary gear | imported | planned | gggears is not installed
+- cycloid gear | imported | planned | gggears is not installed
+- ring gear | imported | planned | gggears is not installed
+- gear rack | imported | planned | gggears is not installed
+- straight pipe | imported | written | realistic-pipe
+- pipe elbow | imported | planned | sweep; realistic-cad
+- weld neck flange | imported | written | realistic-weld-neck-flange
+- slip-on flange | imported | written | realistic-slip-on-flange
+- blind flange | imported | written | realistic-blind-flange
+- deep groove ball bearing | imported | written | realistic-deep-groove-bearing
+- tapered roller bearing | imported | written | realistic-tapered-roller-bearing
+- o-ring | imported | written | realistic-o-ring
+- retaining ring | imported | written | realistic-retaining-ring
+- shaft key | imported | written | realistic-shaft-key
+- sprocket | imported | written | realistic-sprocket
+- grooved pulley | imported | written | realistic-grooved-pulley
+- compression spring | imported | written | realistic-compression-spring
+- swept handle | imported | written | realistic-swept-handle
+- lofted duct transition | imported | written | realistic-loft-transition
+- bottle thread | imported | planned | bd_warehouse thread data
+- leadscrew | imported | planned | helix
+- ball screw nut | imported | planned | ask the user for the series
+- linear rail | imported | planned | ask the user for the series
+- T-slot extrusion | imported | planned | bd_warehouse open builds data
+- cam with a flank | imported | planned | realistic-cad
+- impeller | imported | planned | realistic-cad
+- knurl | imported | planned | no knurl feature; ask before a texture fake
+- embossed text | imported | planned | unsupported as a native extrude
+
+## Refused until the user accepts a substitute
+
+- slot or obround hole | native | planned | do not emit shape slot
+- hex or polygon profile | native | planned | do not emit shape polygon
+- blind hole | native | planned | through circle only if accepted
+- counterbore | native | planned | through circle only if accepted
+- countersink | native | planned | through circle only if accepted
+- hole on a side face | native | planned | folded cuts use the extrude plane
+- revolved cut | native | planned | revolve cut is rejected
+- partial revolve | native | planned | angle must be 360
+- second extrude unioned in one part | native | written | solid-one-body
+- sheet-metal flat pattern | brief | written | solidworks-sheet-metal
+- weldment cut list | brief | written | solidworks-weldments
+- Hole Wizard cosmetic thread | brief | written | solidworks-holes callout plus drill diameter
+
+## Blueprints
+
+- choose a drawing type | brief | written | blueprint-types
+- monodetail drawing | brief | written | blueprint-types
+- multidetail drawing | brief | written | blueprint-types
+- assembly drawing | brief | written | blueprint-types
+- inseparable assembly drawing | brief | written | blueprint-types
+- installation drawing | brief | written | blueprint-types
+- arrangement drawing | brief | written | blueprint-types
+- GD&T read and true position check | brief | written | solidworks-drawings
+- hole table | brief | written | solidworks-drawings
+- BOM of parts that exist | brief | written | solidworks-drawings
+- first or third angle projection | brief | written | solidworks-drawings
+- altered item drawing | brief | planned | blueprint-types control section
+- selected item drawing | brief | planned | blueprint-types control section
+- modification drawing | brief | planned | blueprint-types control section
+- procurement control drawing | brief | planned | ask for the specification
+- vendor item control drawing | brief | planned | ask for the specification
+- source control drawing | brief | planned | ask for the specification
+- contour definition drawing | brief | planned | ask for the coordinate table
+- tube bend drawing | brief | planned | tabular bend data; no swept solid unless imported
+- matched set drawing | brief | planned | ask which parts ship together
+- kit drawing | brief | planned | BOM only for named items
+- undimensioned drawing | brief | planned | say which sizes are omitted on purpose
+- design parameters drawing | brief | planned | the job parameters are the list
+- section view requirement | brief | planned | solidworks-drawings
+- detail view | brief | planned | solidworks-drawings
+- auxiliary view | brief | planned | ask the viewing direction
+- broken view | brief | planned | the model stays full length
+- revision block | brief | planned | only revisions the user stated
+- title block fields | brief | planned | only fields the user stated
+- general tolerance note | brief | planned | ask the class
+- weld symbol | brief | planned | record the symbol; no weld bead solid
+- surface texture symbol | brief | planned | record the value the user stated
+- balloon | brief | planned | numbers match the BOM
+- parts list | brief | written | solidworks-drawings BOM
+- flatness | brief | planned | do not invent the tolerance
+- perpendicularity | brief | planned | do not invent the tolerance
+- profile of a surface | brief | planned | do not invent the tolerance
+- runout | brief | planned | do not invent the tolerance
+- datum target | brief | planned | ask for the target
+- position bonus and virtual condition | brief | written | solidworks-drawings
+
+## Schematics
+
+- mechanical schematic | brief | written | mechanical-schematic
+- hydraulic schematic | brief | written | mechanical-schematic
+- pneumatic schematic | brief | written | mechanical-schematic
+- process flow diagram | brief | planned | components and streams only
+- P&ID | brief | planned | ask for line numbers and instruments
+- electrical schematic | brief | planned | documentation only; not a SolidWorks part
+- single line diagram | brief | planned | documentation only
+- wiring diagram | brief | planned | documentation only
+- interconnection diagram | brief | planned | documentation only
+- wiring harness drawing | brief | planned | documentation only
+- cable assembly drawing | brief | planned | documentation only
+- logic diagram | brief | planned | documentation only
+- functional block diagram | brief | planned | blocks and signals the user named
+- printed board drawing set | brief | planned | out of scope for the job runner
+
+## Manufacturing checks
+
+- parameter audit before DFM | native | written | solidworks-dfm
+- hole stays inside the plate | native | written | solidworks-dfm
+- fillet under half the wall | native | written | solidworks-dfm
+- machined aluminum wall advisory | native | written | solidworks-dfm
+- cutter radius for an internal corner | native | written | solidworks-dfm
+- drill depth versus diameter | native | planned | unverified unless the user gives both
+- spotface | native | planned | unsupported blind feature
+- tap depth | brief | planned | callout only
+- bend radius | brief | written | solidworks-sheet-metal
+- bend relief | brief | written | solidworks-sheet-metal
+- K-factor | brief | written | solidworks-sheet-metal
+- draft angle | brief | planned | molding is unverified
+- uniform molded wall | brief | planned | unverified
+- weld access | brief | planned | solidworks-weldments
+- ISO 2768 medium for a welded frame | brief | written | solidworks-weldments
+- stock envelope | native | planned | ask the stock size
+- grain or rolling direction | brief | planned | ask
+- anodize growth | brief | planned | ask the build-up
+- powder coat growth | brief | planned | ask the build-up
+- heat treat distortion | brief | planned | unverified
+- grind undercut | native | planned | unsupported groove
+- thread relief | native | planned | unsupported groove
+- center drill | native | planned | unsupported
+- ream allowance | native | planned | ask the ream diameter
+- surface finish value | brief | planned | record only a stated value
+- burr and edge break | native | written | chamfer when the distance is stated
+- FDM overhang | native | written | print-overhang
+- printed wall as perimeters times nozzle | native | written | print-wall
+
+## Solids that work together
+
+- one closed solid per part | native | written | solid-one-body
+- feature owned by its part | native | written | solid-feature-owner
+- sketch origin as datum | native | written | solid-origin
+- mate finished faces | native | written | solid-mate-face
+- coaxial pin and bore | native | written | solid-coaxial
+- clearance gap between faces | native | written | solid-clearance-gap
+- stack of separate solids | native | written | solid-stack
+- shoulder solids butted | native | written | solid-shoulder-stop
+- pin solid and hole owner | native | written | solid-pin-and-hole
+- hinge set of three solids | native | written | solid-hinge-set
+- fastener grip from stack | native | written | solid-fastener-grip
+- cover solid on an open box | native | written | solid-cover-and-box
+- L corner as two solids | native | written | solid-bracket-corner
+- gusset touches two faces | native | written | solid-gusset-contact
+- clevis tang and pin | native | written | solid-clevis-pin
+- shaft solid and hub solid | native | written | solid-shaft-hub
+- bearing seats on two solids | native | written | solid-bearing-seats
+- flange joint | native | written | solid-flange-joint
+- spacer length is the gap | native | written | solid-spacer-between
+- enclosure box lid and posts | native | written | solid-enclosure-fit
+- left and right as two solids | native | written | solid-left-right-solids
+- overlap check before run | native | written | solid-no-overlap
+- interface list | native | written | solid-interface-list
+
+## Print, style, theory, and composition
+
+- printed process is FDM, SLA, or SLS | native | written | print-process
+- bed face of a printed body | native | written | print-bed-face
+- layer direction of a printed body | native | written | print-layer-axis
+- printed hole that must stay round | native | written | print-hole-axis
+- printed overhang | native | written | print-overhang
+- printed bridge span | native | written | print-bridge
+- printed wall thickness | native | written | print-wall
+- printed sliding or press clearance | native | written | print-clearance
+- printed pin joint | native | written | print-pin-joint
+- printed bolted joint | native | written | print-bolt-joint
+- split a print into bodies | native | written | print-split
+- printed box and lid | native | written | print-lid
+- stack of printed plates | native | written | print-stack
+- printed shoulder stop | native | written | print-shoulder
+- heat-set insert or captive nut hole | native | written | print-insert
+- printed snap fit | brief | written | print-snap; Fusion builds the cantilever, SolidWorks records intent
+- printed living hinge | brief | written | print-living-hinge; Fusion builds the web, SolidWorks records intent
+- print in place hinge | brief | written | print-in-place; Fusion builds the barrel row, SolidWorks records intent
+- printed dovetail | brief | written | print-dovetail
+- support on a printed face | brief | written | print-support
+- warp or brim on a printed plate | brief | written | print-warp
+- print order and last joint | native | written | print-order
+- printed parts overlap check | native | written | print-overlap-check
+- STL or slice export | brief | written | print-slice-file
+- concept sentence before features | brief | written | style-concept
+- one driving idea per part | native | written | style-one-idea
+- industrial exposed-fastener look | native | written | style-industrial
+- house style, machined finish and one tech accent | native | written | style-house
+- machined look | native | written | style-machined
+- consumer product look | native | written | style-consumer
+- printed functional look | native | written | style-printed
+- realism of datums fasteners and thickness | native | written | style-realism
+- overall envelope before detail | native | written | style-proportion
+- origin before decoration | native | written | style-datum
+- one fastener size | native | written | style-fastener
+- sharp edge or stated break | native | written | style-edge
+- holes on a shared pitch | native | written | style-hole-grid
+- aligned edges and hole rows | native | written | style-alignment
+- recognizable silhouette | native | written | style-silhouette
+- which solid looks heavy | native | written | style-visual-weight
+- reason for a thickness | native | written | style-thickness
+- remove a feature that does nothing | native | written | style-remove
+- symmetric or reasoned asymmetric sides | native | written | style-symmetry
+- purchased part pattern before the plate | native | written | style-purchased-first
+- first part that comes off | native | written | style-service
+- named material and optional color | native | written | style-material
+- reference image for arrangement | brief | written | style-reference
+- function of a feature before it exists | native | written | style-function
+- style review before run | brief | written | style-review
+- user place and success before a solid | brief | written | theory-brief
+- first main and last user action | brief | written | theory-scenario
+- outside follows the parts inside | native | written | theory-form-function
+- form shows hold open or turn | native | written | theory-affordance
+- gap edge or color marks an action | native | written | theory-signifier
+- control sits with the motion it causes | native | written | theory-mapping
+- wrong assembly does not fit | native | written | theory-constraint
+- what confirms a joint closed | brief | written | theory-feedback
+- look matches the process | native | written | theory-honesty
+- remove parts until the scenario breaks | native | written | theory-reduction
+- one primary volume | native | written | theory-hierarchy
+- visible seam is a real part split | native | written | theory-part-break
+- color material and finish | native | written | theory-cmf
+- grip reach or viewing height | native | written | theory-ergonomics
+- one hand or two hands | native | written | theory-hand
+- pinch sharp edge or tip risk | native | written | theory-safety
+- range of hands or postures | native | written | theory-inclusive
+- repair without a hidden glue joint | native | written | theory-repair
+- repeated part versus unique part | native | written | theory-module
+- shared fastener edge and pitch across products | native | written | theory-family
+- what the object should be read as | brief | written | theory-semantic
+- first look, use, and what it says | brief | written | theory-emotion
+- thickness follows the load | native | written | theory-load-path
+- joint visible or covered | native | written | theory-joint-role
+- Bauhaus geometric construction | native | written | school-bauhaus
+- quiet reduced product language | native | written | school-rams
+- light Scandinavian product language | native | written | school-scandinavian
+- few parts and clear gaps | native | written | school-japanese
+- brutalist thick exposed construction | native | written | school-brutalist
+- long axis and rounded ends | native | written | school-streamline
+- boxes cylinders and circles only | native | written | school-geometric
+- organic freeform body | imported | written | school-organic
+- rugged thicker walls and proud fasteners | native | written | school-rugged
+- precision datum chamfer and hole grid | native | written | school-precision
+- clinical smooth enclosure | native | written | school-medical
+- laboratory stable base | native | written | school-laboratory
+- workshop visible structure | native | written | school-workshop
+- electronics frame and shell | native | written | school-electronics
+- automotive shut line gap | native | written | school-automotive
+- plinth body and top | native | written | school-architectural
+- low snag field equipment | native | written | school-field
+- quiet luxury even gaps | native | written | school-quiet-luxury
+- large radii and no small pinch gaps | native | written | school-durable-play
+- instrument symmetry and silhouette | native | written | school-instrument
+- one family of sizes | native | written | art-unity
+- one deliberate contrast | native | written | art-contrast
+- symmetric or asymmetric balance | native | written | art-balance
+- repeated pitch | native | written | art-rhythm
+- one focal feature | native | written | art-emphasis
+- user-chosen module or ratio | native | written | art-proportion
+- scale against a hand or a room | native | written | art-scale
+- solid and opening both read | native | written | art-figure-ground
+- related parts sit closer | native | written | art-proximity
+- same job shares thickness edge and fastener | native | written | art-similarity
+- edges and axes continue across parts | native | written | art-continuity
+- gap still reads as one object | native | written | art-closure
+- primary axis of the product | native | written | art-axis
+- large volumes before detail | native | written | art-massing
+- form by stacked blocks | native | written | art-addition
+- form cut from one blank | native | written | art-subtraction
+- transition between two sizes | native | written | art-transition
+- one corner treatment | native | written | art-corner
+- shadow gap between two parts | native | written | art-shadow-gap
+- faces that catch light | native | written | art-light
+- one color one role | native | written | art-color-role
+- repeat only when the job repeats | native | written | art-repetition-limit
+- section explains the object | brief | written | art-section
+- composition critique before run | brief | written | art-critique
+
+## Product parts, workflows, checks, and assemblies
+
+- `align` is `aligned`, `antiAligned`, or `closest` | native | written | asm-align
+- An `angle` mate uses the angle the user stated | native | written | asm-angle
+- Before release, load `verify-mates` and `asm-dof` | native | written | asm-check
+- Seat face on face | native | written | asm-coincident
+- Mate cylinder to cylinder | native | written | asm-concentric
+- The lid is a component on the box, not a second extrude | native | written | asm-cover
+- `parallel` or `perpendicular` only when the faces must stay that way and coincident or distance does not already say it | native | written | asm-direction
+- The gap or stack spacing is a `distance` mate whose value is a parameter | native | written | asm-distance
+- From the mate list, name the motion that is still free | native | written | asm-dof
+- The screw, each clamped part, the washer, and the nut are separate components | native | written | asm-fastener
+- Frame members are separate solids mated at the joints | native | written | asm-frame
+- Two gears are spaced by a distance mate at the center distance from `solid-gear-pair` | native | written | asm-gear
+- Two hubs and one pin | native | written | asm-hinge
+- Every `instance` name is unique in that assembly | native | written | asm-instance
+- `lock` freezes the pose the earlier mates produced | native | written | asm-lock
+- The pin is concentric to each hole and coincident to the seat face | native | written | asm-pin
+- `x`, `y`, `z` and `rotX`, `rotY`, `rotZ` put the part near its pose | native | written | asm-placement
+- A repeated fastener or foot is another instance of the same part | native | written | asm-repeat
+- Mate the current component before inserting the next one | native | written | asm-sequence
+- One component is `fixed` | native | written | asm-skeleton
+- Plates or collars along one axis, bottom to top, each seated on the previous | native | written | asm-stack
+- Inserting an assembly uses `assembly` on the component | native | written | asm-subassembly
+- A tangent mate needs the two faces named | native | written | asm-tangent
+- List every part before any assembly | native | written | asm-tree
+- Before review, list gap, edge, fastener size, and alignment | native | written | flow-aesthetic-qa
+- The order parts go together, which is the reverse of `style-service` when the user is repairing | native | written | flow-assembly-order
+- Massing waits until `theory-brief` and `theory-scenario` are written | native | written | flow-brief-gate
+- When the runner cannot make the shape, name the gap and stop | brief | written | flow-capability-gap
+- A size edit records the parameter, the old role, and why it changed | native | written | flow-change
+- Score intent, ergonomics, architecture, geometry, motion, manufacturing, service, and safety as separate lines | brief | written | flow-channel-review
+- One list of material, finish, and color per part, from `theory-cmf` | brief | written | flow-cmf-sheet
+- Same geometry, a different color only when the user names the RGB values | native | written | flow-colorway
+- Write intent, confirmed inputs, unknowns, invariants, and acceptance checks before features | brief | written | flow-contract
+- Each accepted substitute and each default goes in the job description | brief | written | flow-decision-log
+- Holes, edges, and fasteners wait until the mass gate has passed | native | written | flow-detail-gate
+- Every edge uses the one treatment from `style-edge` | native | written | flow-edge-audit
+- A saved file is not done | brief | written | flow-evidence
+- An exploded view is a note of pull direction and order | brief | written | flow-explode-note
+- One fastener size, and a note for how the heads are clocked if the user cares | native | written | flow-fastener-audit
+- Every reveal uses one `gapWidth` unless a second gap has a reason | native | written | flow-gap-audit
+- Name the front face and the silhouette the user should see | brief | written | flow-hero
+- Load `solid-interface-list` before detail edits | native | written | flow-interface-freeze
+- A keep-out is a user-stated box in the description | brief | written | flow-keepout
+- Mark each part made or purchased | native | written | flow-make-buy
+- Detail waits until `art-massing` is accepted | native | written | flow-mass-gate
+- One component fixed, every mate named, leftover motion stated | native | written | flow-mate-audit
+- Parting line and draft are notes | brief | written | flow-mold-note
+- Record closed, open, and one mid pose as positions the user states | brief | written | flow-motion-state
+- Part names match the role (`fascia`, `foot`, `lens`) | native | written | flow-naming
+- List unanswered sizes | brief | written | flow-open-questions
+- Every driving size is a parameter or an expression | native | written | flow-parameters
+- The job is finished only after `swa | native | written | flow-release
+- A render or reference image supplies arrangement only | brief | written | flow-render-boundary
+- Record brief, mass, detail, review, or release | brief | written | flow-stage
+- A second version is a second job file | native | written | flow-variant
+- Say what the front, side, and top read as | brief | written | flow-view-check
+- Check front, back, left, right, top, and bottom | brief | written | form-360
+- Name the one line that should run through the product | brief | written | form-control-line
+- The body stays quiet | brief | written | form-detail-density
+- Write the chosen direction in the job description and stop adding features that break it | brief | written | form-dna
+- Name the primary, secondary, and tertiary masses | brief | written | form-primary
+- One radius, used only where the user wants a round | brief | written | form-radius-family
+- Mark every seam before splitting parts | brief | written | form-seam-map
+- Describe three different silhouettes at the same envelope | brief | written | form-three
+- Smaller plate mated on a face | native | written | pro-badge
+- Rectangular opening made by four bar parts | native | written | pro-bezel-frame
+- Round frame, one disk with a bore, around a circular opening | native | written | pro-bezel-ring
+- Short cylinder in a clearance hole | native | written | pro-button
+- One circle hole, plus a collar grommet only if the user asks for the grommet | native | written | pro-cable-exit
+- Side plate mated to the body | native | written | pro-cheek
+- Cover solid on an opening, using `solid-cover-and-box` | native | written | pro-door
+- Front plate whose control holes are circles the user sizes | native | written | pro-fascia
+- One foot solid, repeated | native | written | pro-foot
+- Plate with a circle pattern on one pitch | native | written | pro-grille
+- Plate standing in front of a mechanism, mated at its edges, holes only if they are circles | native | written | pro-guard
+- Straight bar or cylinder as its own part | native | written | pro-handle-bar
+- Plate plus a pin | native | written | pro-kickstand
+- Cylinder on a shaft, with a clearance or the fit the user names | native | written | pro-knob
+- A flat region on an existing face, sized by the user, with no geometry added for ink or engraving | native | written | pro-label-zone
+- Clear disk or plate that sits in that opening | native | written | pro-lens
+- Cylinder through a hole, its own solid | native | written | pro-light-pipe
+- Thin blank plate | native | written | pro-nameplate
+- Plate in front of the fascia, its own solid | native | written | pro-palm-rest
+- Short cylinder that hides a fastener head | native | written | pro-screw-cap
+- Base plate and upright as two solids | native | written | pro-stand
+- One small circle for a lamp or LED | native | written | pro-status-hole
+- Collar around a circular feature | native | written | pro-trim-ring
+- Two solids and two named materials, stacked or separated by `art-shadow-gap` | native | written | pro-two-tone
+- Every assumed value names the default and the user allowance | brief | written | verify-assumed
+- Read the claim register in the job description | brief | written | verify-claims
+- Part count, hole count, and mate count match the prompt | brief | written | verify-counts
+- Every derived size is an expression of stated names | brief | written | verify-derived
+- Every part and assembly the prompt named appears in `Documents` with status `saved` and a real path | brief | written | verify-documents
+- The parameter named as the edit handle still drives the feature the prompt cared about | brief | written | verify-edit-handle
+- For each part, size on an axis is max minus min from the six `Bounds` values, in `BoundsUnit` | brief | written | verify-envelope
+- `Errors` is empty and `Success` is true | brief | written | verify-errors
+- List features and parts the prompt did not request | brief | written | verify-extra
+- Image claims check counts, symmetry, and feature presence | brief | written | verify-image
+- Each material the user named is in that part's description | brief | written | verify-materials
+- Each joint in the prompt is a mate in the job, one component is `fixed`, and leftover motion is written from the mate list | brief | written | verify-mates
+- A missing claim is absent from `parameters` | brief | written | verify-missing
+- The job `parameters` match the stated numbers | brief | written | verify-parameters
+- Split the user prompt into claims | brief | written | verify-prompt-diff
+- Write the table of claims and the four counts | brief | written | verify-report
+- Every stated number is one parameter, and that parameter equals the number the user gave | brief | written | verify-stated
+- Each accepted substitute is named, and the feature tree shows that substitute rather than the rejected shape | brief | written | verify-substitute
+- The job `units` and the report `Units` are both `mm` | brief | written | verify-units
+- An unsupported claim has no stand-in feature unless the description records that the user accepted the substitute | brief | written | verify-unsupported
+
+## Fusion 360
+
+When the user names Fusion, open `fusion-harness` first. A native, imported, or brief row still applies after the function register. The rows below are the workspace skills.
+
+- Fusion harness for a functioning part | fusion | written | fusion-harness
+- Fusion parametric workflow before the first solid | fusion | written | fusion-workflow
+- One Fusion part from a design job | fusion | written | fusion-design
+- Fusion wing from closed sections | fusion | written | fusion-loft
+- Fusion multi-element wing with the detail register | fusion | written | fusion-loft
+- Fusion Form body from a TSM file | fusion | written | fusion-form
+- Fusion mesh from a file or a body in the session | fusion | written | fusion-mesh
+- Fusion patch, boundary, or thicken | fusion | written | fusion-surface
+- Fusion sheet metal flange from a named rule | fusion | written | fusion-sheet-metal
+- Fusion assembly, one joint at a time, checked by screenshot | fusion | written | fusion-assembly
+- Fusion component seat and interference after each part | fusion | written | fusion-clearance
+- Fusion capture of body count, volume, and bounding box | fusion | written | fusion-capture
+- Fusion sketch dimensions on user parameters | fusion | written | fusion-sketch
+- Fusion mirror across the centerline when the user says symmetric | fusion | written | fusion-mirror
+- STEP assembly of plates and holes, read before rebuild | fusion | written | fusion-step-read
+- Fusion section, joinery, and mechanism before geometry | fusion | written | fusion-section
+- Fusion drawing sheet and base view | fusion | written | fusion-drawing
+- Fusion manufacturing setup | fusion | written | fusion-manufacture
+- Fusion simulation study with a stated load | fusion | written | fusion-simulation
+- Fusion electronics board from a file | fusion | written | fusion-electronics
+- Fusion modeled ISO thread | fusion | written | fusion-real-thread
+- Fusion hex nut with a modeled internal thread | fusion | written | fusion-real-nut
+- Fusion sweep of a closed profile along a path | fusion | written | fusion-sweep
+- Fusion coil or helix from pitch and turns | fusion | written | fusion-coil
+- Fusion hole, counterbore, countersink, or tapped hole | fusion | written | fusion-hole
+- Fusion rectangular or circular pattern | fusion | written | fusion-pattern
+- Fusion T-spline cage | fusion | written | fusion-tspline
+
+## Vehicle geometry
+
+- Reverse engineer a car from a photo or drawing | brief | written | reverse-vehicle
+- Wheelbase, tracks, and ride heights | native | written | vehicle-layout
+- One suspension corner and one link | native | written | vehicle-corner
+- Wing or spoiler from closed sections | native | written | wing-loft
+- Floor, diffuser, or body shape the native loft rejects | imported | written | vehicle-aero
+- Wishbone, upright, or monocoque as a native solid | native | planned | vehicle-corner names the gap
+- Airfoil coordinates from a table the user pasted | fusion | written | fusion-loft
+- Regulation span or height from memory | brief | planned | solidworks-vehicle refuses an unstated number

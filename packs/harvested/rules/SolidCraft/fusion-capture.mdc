@@ -1,0 +1,8 @@
+---
+description: Inspect occurrence-aware Fusion geometry against named requirements and tolerances.
+alwaysApply: false
+---
+
+# Fusion capture
+
+Open `fusion-capture` after construction and before `fusion-clearance`. Use the maintained native inspector, full occurrence paths and assembly-context bounds. Compare count, geometry and feature-state availability with the contract. Missing evidence fails its claim. Tolerances come from requirements. Identify and repair the failed dependency; timeline markers are not rollback and blanket undo can affect unrelated work. Reopened artifact metrology is required for acceptance.

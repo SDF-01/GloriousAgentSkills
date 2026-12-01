@@ -1,0 +1,49 @@
+---
+description: How a settled concept becomes a design job. Parameters, one solid per part, feature order, and one fixed skeleton. When the harness chose Fusion, follow the Fusion section.
+alwaysApply: true
+---
+
+# Design construction
+
+A Fusion request follows the Fusion section. The SolidWorks limits in this file do not describe that build.
+
+The job file is the construction plan. Do not add a second plan document unless the user asks for one. Write unresolved items in the job `description`.
+
+## Parts
+
+Prefer the fewest parts this runner can make. One part is one closed solid: one extrude or one 360 degree revolve. A second lump is a new part. A hole belongs to the part it passes through. Parts meet on faces, axes, and shared parameters. They do not cut through each other.
+
+An L, a slot, a fork, or a stepped shaft is more than one part, or it is unsupported. Say which. List a fastener only when the user named the size and the count.
+
+## Parameters
+
+`parameters` holds numbers. Feature fields hold names or expressions. The expression language is `+`, `-`, `*`, `/`, parentheses, and parameter names.
+
+- Primary: a size the user set, such as `plateWidth`.
+- Derived: an expression on the feature, such as `plateWidth / 2 - holeInsetX`. Do not store that result as a second number.
+- Fit: `pinDiameter` and `pinHoleDiameter` stay separate.
+
+One size has one parameter. Shared holes use the same name on every part. Allowed literals are `0` at the origin, `360` on a full revolve, and `centered`. A centered rectangle uses `centered: true`. It does not also store a corner that restates the center.
+
+## Sequence
+
+Inside each part, in this order:
+
+1. Base extrude or 360 degree revolve, usually named `Body`.
+2. Same-plane through holes, folded into that extrude. Keep the hole name in the job, such as `PinHole`.
+3. Shell, then fillet, then chamfer.
+4. Plane features that mates use, after the size they offset from.
+
+Name features for the role. `Boss-Extrude1` is not a name. Fillets wait until the solid and the holes exist.
+
+In an assembly, one component is `fixed`. That is the skeleton. Place the next component at its finished pose, mate it, then add another. `lock` does not replace a missing coincident or concentric mate.
+
+## Edit handle
+
+When you report the model, name which parameter changes which feature, and which feature is the parent. A second size is another parameter and another `swa.cmd run`. This job has no configurations and no design table.
+
+## Fusion
+
+These steps are the Fusion build. The SolidWorks limits earlier in this file do not describe it.
+
+Parameters stay numbers in the job and become Fusion user parameters in centimeters. Feature expressions stay on the feature. One pictured object is one component. A hole belongs to the component it passes through. Feature order is base profile, holes, shell, fillet, chamfer, then construction planes used by joints. Ground one occurrence. Place the next at its finished pose, add one joint, and check before another. The edit handle names which user parameter moves which timeline feature.

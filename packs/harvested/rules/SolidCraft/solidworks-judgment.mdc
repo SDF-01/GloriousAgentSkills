@@ -1,0 +1,26 @@
+---
+description: Model for change. One feature does one job, the origin is the datum, and a mate count is not a solved pose. When the harness chose Fusion, follow the Fusion section.
+alwaysApply: true
+---
+
+# Senior judgment
+
+A Fusion request follows the Fusion section. The SolidWorks limits in this file do not describe that build.
+
+Write the change first. One sentence in the job description: which parameter moves which edges, and which edges stay put.
+
+One feature does one job. A plate sketch is the plate. Holes are named cuts. A joint is not hidden inside the base sketch.
+
+The origin is the datum. A symmetric part is centered. Say which side grows when the size changes.
+
+Feature order stays base, then holes, then shell, then fillet and chamfer. Nothing later hangs off a round or a chamfer.
+
+Mate planes and axes before faces. Mate the current part and read its pose before inserting the next. A part that only looks close is not constrained.
+
+Do not invent a shop feature, a fastener, a fit, or a second part to make the model look finished. Name the missing object and stop.
+
+## Fusion
+
+These steps are the Fusion build. The SolidWorks limits earlier in this file do not describe it.
+
+Write which user parameter moves which edges. One timeline feature does one job. The component origin is the datum. A symmetric sketch is centered. Order stays base, holes, shell, fillet, chamfer. Joint the current occurrence and read the screenshot before the next. A missing object stays a question.

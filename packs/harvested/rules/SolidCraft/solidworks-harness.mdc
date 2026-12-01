@@ -1,0 +1,29 @@
+---
+description: The design harness picks which skills are read. It wins over a catalog stack. When the harness chose Fusion, follow the Fusion section.
+alwaysApply: true
+---
+
+# The harness picks the files
+
+A Fusion request follows the Fusion section. The SolidWorks limits in this file do not describe that build.
+
+Start at `design-harness`. Read one catalog row, then that one skill file.
+
+SolidWorks is the default. `swa.cmd` is its builder. If the user says Fusion or Fusion 360, open `fusion-harness` and stop. Do not run `swa.cmd` or `f360.cmd` for that request. SolidWorks feature limits do not describe the Fusion build. Fusion feature limits do not describe the SolidWorks build. If the Fusion MCP server is off, stop.
+
+- A check of an existing job reads `verify-report` only.
+- One part reads `prompt-to-parametric`, one catalog row, and `solidworks-design`.
+- An assembly adds `solidworks-assemblies`, `asm-tree`, `asm-skeleton`, `asm-sequence`, one joint skill, and `asm-check`.
+- `print-` skills load only when the user said 3D printed, or when the reference section is a snap, a living hinge, or a print-in-place barrel row. One `school-` or `style-` skill loads only when the user named a look. No named look means `style-house`. House style does not replace a reference section. When a reference or a product is attached, open the one `theory-`, `form-`, or `style-` skill whose solid change the section needs. A brief, a concept, or a stage review still loads one of those skills. A part that must hold, lift, clamp, hinge under load, or seal also opens `theory-load-path`. Leave the rest of that group closed.
+- Do not load `design-intent`, sketch, features, holes, drawings, and DFM on every job. Open one of those only when the catalog row names it.
+- A first mechanism is one fixed base and one hinge. Confirm the open pose before a second joint.
+- A Fusion request opens `fusion-harness` and stops. The function register and the house-style schema are written before any script.
+- A car, a Formula 1 style part, or a reverse-engineered vehicle reads `reverse-vehicle`, then `vehicle-layout`. Open `vehicle-corner` for a corner, or `wing-loft` for a wing with closed sections. Open `vehicle-aero` only when that loft rejects the shape and the user accepts a STEP body. The first corner is one link.
+
+This classification is the order. Write the section list before the catalog row. Do not walk the rest of theory, school, art, style, and print before the part that builds. `theory-load-path` is the exception for a loaded part. The one theory, form, or style skill the section needs is the other exception when a reference or a product is attached.
+
+Write the job with the construction rule: one solid per part, named parameters, feature order, and one fixed skeleton. Apply the object rule before adding a part: the user or the picture counted it, the solid is that object, and it does not pass through its neighbor. Write the function register in the job `description` before features. Action: what moves, what stays, and what must not pass through another solid. Load: magnitude, direction, and the faces that carry it. A missing load is the one question when the part must hold, lift, clamp, hinge under load, or seal. Interface: each contact locates a part or carries load. Both only when the user required both. Motion: grounded part, moving part, and axis. Material: named or missing. Do not supply a modulus, a yield strength, or a safety factor from memory. Acceptance: motion returns to the start pose, clearance-fit pins do not overlap hole material, and every thick region names its load. Stress, deflection, and a safety factor stay unmet until a study the user asked to solve has been solved. When a construction question needs a specialist, open the one file in the skill map. Do not read the rest of that group.
+
+## Fusion
+
+A Fusion request opens `fusion-harness` and stops. The SolidWorks limits earlier in this file do not describe that build.

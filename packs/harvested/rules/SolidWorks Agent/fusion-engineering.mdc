@@ -1,0 +1,14 @@
+---
+description: Current project scope is Fusion native engineering assemblies and integrated industrial design.
+alwaysApply: true
+---
+
+Fusion 360 is the only active development target. Follow root `AGENTS.md`, `docs/FUSION_ENGINEERING_RESEARCH.md`, and `fusion-harness`.
+
+- Use the Fusion product contract and preflight for functional product design. Do not drop its industrial-design fields into an older schema that cannot preserve them.
+- Define use scenario, concept, package skeleton, form/control sections, seams, interfaces and manufacturing split together. No automatic machined-metal house style or decorative accent.
+- Inspect document intent and parametric mode. Preserve user data and document history.
+- Native driving requires actual joint creation, measured intended-occurrence transforms, ground stability, travel and home restoration. A changed angle variable or manually transformed STEP body is not native joint verification.
+- Require sourced fits/materials/process rules, retention, functional datum/inspection plans, assembly/service access and planned evidence. Missing inputs block detailed design; concept assumptions must remain explicit.
+- Native API acceptance probes do not establish a physically functional retained product. The current probe and its limitations are recorded in the capability manifest.
+- No SolidWorks commands or COM development in this scope. Existing code is historical and should remain dormant.

@@ -1,0 +1,12 @@
+---
+description: A Fusion hex nut is a hex prism and a modeled internal thread. Read this only after the harness chooses Fusion.
+alwaysApply: false
+---
+
+# Fusion fastener
+
+Read this only after the harness chooses Fusion. Open `fusion-real-nut` for a hex nut and `fusion-real-thread` for the mating screw thread.
+
+A hex nut is a hex prism plus a modeled internal thread. Across-flats `s` and thickness `m` come from the installed `hex_nut_parameters.csv` row for that size, or from the user when the row is missing. The mating screw uses the same designation.
+
+`iso4032` is the default only when the user said hex nut. `iso4033` and `iso4035` are used only when the user names them. A round extrude does not satisfy this rule.

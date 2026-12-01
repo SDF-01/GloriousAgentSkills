@@ -1,0 +1,27 @@
+---
+description: A rectangle or cylinder is unfinished until silhouette, proportion, alignment, edge, and weight are stated. When the harness chose Fusion, follow the Fusion section.
+alwaysApply: true
+---
+
+# Visual form
+
+A Fusion request follows the Fusion section. The SolidWorks limits in this file do not describe that build.
+
+A rectangle or a cylinder is legal. It is unfinished until the eye can read it. Do not add a loft, a slot, or ornament to fake that reading.
+
+After the masses are named and before holes:
+
+- Write the silhouette in the description: the outline from the main side, built as one extrude or as mated plates.
+- Write the envelope the user gave. Later sizes are expressions of that envelope when they should stay tied to it. Unrelated millimeters on every part are a failed proportion.
+- Name one control line. Aligned edges and hole rows use that shared parameter.
+- State the edge: sharp, one fillet radius, or one chamfer. Sharp is allowed when it is written. A default round is not.
+- Name the heavy solid and why it is heavy. The other solids stay thinner. Name one focal feature. Do not add a second focus.
+- Parts that should separate visually get `gapWidth`. Do not sketch a dark line on one face.
+- Check the six views. A face that does not serve the silhouette is removed or becomes its own part.
+- A job that is only a pile of sharp boxes, with no silhouette, no shared line, and no edge decision, is not ready to run.
+
+## Fusion
+
+These steps are the Fusion build. The SolidWorks limits earlier in this file do not describe it.
+
+Write the silhouette, the envelope, one control line, and the edge decision before holes. In Fusion the silhouette is the closed sketch. A slot or a polygon is used when the picture shows it. It is not added to decorate a box. `gapWidth` separates components. The screenshot is checked against the six views.
