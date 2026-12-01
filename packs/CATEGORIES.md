@@ -1,22 +1,20 @@
 ﻿# GloriousAgentSkills categories (public)
 
-Source of truth: `packs/`. Generate live Cursor trees with `scripts/sync-cursor-live.ps1 -SkipHarvested`.
-
-| Category | Skills |
-|---|---:|
-| `platform/` | 93 |
-| `aws/` | 26 |
-| `superpowers/` | 15 |
-| `ui-ux/` | 40 |
-| `gamedev/` | 578 |
-| `claude-templates/` | 850 |
-
-Total: **1602** skills in the public distribution.
-
-Excluded on purpose: harvested per-project packs, CAD/SolidWorks/Fusion runners, domain `vendor/` trees, training simulators, Engawa/Habblaud, and any host-specific navigation rules.
-
-Run sync after clone:
+Source of truth: `packs/`. After clone, generate the live Cursor skill tree:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\sync-cursor-live.ps1 -SkipHarvested
 ```
+
+| Category | Role |
+|---|---|
+| `platform/` | Canonical engineering standards |
+| `aws/` | AWS domain |
+| `superpowers/` | Planning / TDD / debug workflows |
+| `ui-ux/` | UI/UX domain (vendor binaries omitted; skills materialized) |
+| `gamedev/` | Gamedev domain (vendor binaries omitted; skills materialized) |
+| `claude-templates/` | Specialist catalog (usable from Cursor) |
+
+Also shipped: `packs/runtimes/` (adapters + Claude template archive), all IDE live roots (`.cursor`, `.claude`, `.codex`, …), `scripts/`, `mcp/`, `training/`, `reference/`, `plugins-mirror/`.
+
+Excluded on purpose: `packs/harvested/` (per-project), CAD machine runners, `.cursor/rules/projects`, Engawa/Habblaud, domain `vendor/` trees, secrets.

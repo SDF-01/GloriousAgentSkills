@@ -36,9 +36,18 @@ CLAUDE_TEMPLATE_CATEGORIES = [
     ("utilities", 11),
 ]
 
+INCLUDED_PUBLIC = [
+    "Full harness folder layout: packs/, scripts/, mcp/, training/, reference/, plugins-mirror/",
+    "All IDE/CLI live roots: .cursor, .claude, .codex, Antigravity, Gemini, Devin, Hermes, Kimi, Muse, OpenCode",
+    "packs/runtimes/ adapters and Claude template archive",
+    "1602 public skills across six categories (vendor binaries omitted; skill trees materialized)",
+    "Equip / sync / doctor / engineer-report tooling",
+]
+
 EXCLUDED_PUBLIC = [
-    "Harvester project packs (Repotia, AFOQT, ATAK, Plane Seat, etc.)",
+    "Harvested per-project packs (Repotia, AFOQT, ATAK, Plane Seat, etc.)",
     "CAD / SolidWorks / Fusion / SolidCraft machine runners and local MCP paths",
+    ".cursor/rules/projects and personal _user-global / _harvested rule trees",
     "Training simulators tied to personal course content",
     "Rules or skills with host-specific paths, credentials, or desktop navigation",
     "Engawa / Habblaud office automation (local-only)",
@@ -87,6 +96,7 @@ def html_report(title: str, brand: str) -> str:
         for i, (name, folder, note) in enumerate(RUNTIMES)
     )
 
+    incl = "\n".join(f"<li>{x}</li>" for x in INCLUDED_PUBLIC)
     excl = "\n".join(f"<li>{x}</li>" for x in EXCLUDED_PUBLIC)
 
     return f"""<!DOCTYPE html>
@@ -223,12 +233,14 @@ def html_report(title: str, brand: str) -> str:
 
 <h2>What this system provides</h2>
 <p><strong style="color:#e8e8ef">Cursor is the primary development engine.</strong>
-Portable agent instructions: <strong style="color:#e8e8ef">skills</strong> (procedures),
-<strong style="color:#e8e8ef">rules</strong> (always-on guardrails),
-<strong style="color:#e8e8ef">agents</strong> (specialist personas), and
-<strong style="color:#e8e8ef">auto-engage routing</strong> (intent → open the right ENGAGE.md or skill first).
-Source of truth lives under <code>packs/</code>. The Cursor live tree under <code>.cursor/</code> is generated, not hand-edited.
+This public package ships the <strong style="color:#e8e8ef">full harness folder layout</strong>
+(the same shape as the private Agent Dev Ops control plane), minus personal-only content.
+Source of truth lives under <code>packs/</code>. Cursor skills under <code>.cursor/skills/</code>
+are generated after clone via <code>sync-cursor-live.ps1 -SkipHarvested</code>.
 This package is a git library, not a hosted web app.</p>
+<ul>{incl}</ul>
+<p style="color:#e8e8ef;margin-top:16px"><strong>Excluded on purpose (personal / machine-local)</strong></p>
+<ul>{excl}</ul>
 
 <h2>Supported runtimes (IDEs / agent CLIs)</h2>
 <table>
@@ -343,9 +355,6 @@ sequenceDiagram
   <div class="use-card"><h3 style="color:#FFD54F">Specialist catalog</h3>claude-templates ENGAGE → one SKILL.md</div>
   <div class="use-card"><h3 style="color:#4FC3F7">Ship safely</h3>testing-test-before-complete + deployment-* + security-*</div>
 </div>
-
-<h2>Excluded from public GloriousAgentSkills</h2>
-<ul>{excl}</ul>
 
 <h2>Quick commands</h2>
 <ol>

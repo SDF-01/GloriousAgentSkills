@@ -1,0 +1,19 @@
+{
+  "name": "agent-dev-ops",
+  "version": "1.0.0",
+  "description": "Agent Dev Ops master harness for Kimi Code.",
+  "author": {
+    "name": "Software Projects"
+  },
+  "keywords": ["devops", "skills", "agents", "kimi"],
+  "skills": "./skills/",
+  "sessionStart": {
+    "skill": "using-superpowers"
+  },
+  "interface": {
+    "displayName": "Agent Dev Ops",
+    "shortDescription": "Master harness packs and domain routing for Kimi Code",
+    "developerName": "Software Projects",
+    "capabilities": ["Interactive", "Read", "Write"]
+  }
+}

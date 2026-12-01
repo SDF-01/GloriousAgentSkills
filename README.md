@@ -15,13 +15,17 @@ This repository is a public, portable agent harness: skills, rules, specialist a
 
 ## What this is
 
-GloriousAgentSkills is not a SaaS product and not a Vercel app. It is a **git library** of agent instructions:
+GloriousAgentSkills is not a SaaS product and not a Vercel app. It is the **full public harness layout**: the same folder shape as the private Agent Dev Ops control plane, minus personal-only packs and machine-local runners.
+
+You get:
 
 - **Skills** (`SKILL.md`): step-by-step procedures the agent should open and follow for a task.
 - **Rules** (`.mdc`): always-on guardrails (security, git hygiene, testing before complete, content style).
 - **Agents**: specialist personas (UI, AWS, gamedev, etc.) when your runtime supports them.
 - **Auto-engage routing**: intent signals → open the matching `ENGAGE.md` or skill first, then act.
-- **Thin equip**: copy a profile slice into an app repo instead of dumping the entire library.
+- **All IDE / CLI live roots**: `.cursor`, `.claude`, `.codex`, Antigravity, Gemini, Devin, Hermes, Kimi, Muse, OpenCode, plus `packs/runtimes/`.
+- **Operator tooling**: `scripts/` (sync, equip, doctor, report), `mcp/GUIDANCE.md`, `training/`, `reference/`, `plugins-mirror/`.
+- **Thin equip**: copy a profile slice into an app repo instead of dumping the entire library into every app.
 
 Open this repo (or an equipped app) in **Cursor** and work normally. The agent reads `.cursor/rules`, discovers skills, and follows routing.
 
@@ -133,18 +137,25 @@ See also `RUNTIMES.md` in this package (copied from the harness) for the live-en
 ## Architecture (brief)
 
 ```text
-packs/                          ← edit here (source of truth)
+.agents/  .antigravity-plugin/  .claude/  .claude-plugin/
+.codex/   .codex-plugin/        .cursor/  .devin-plugin/
+.gemini/  .hermes-plugin/       .kimi-plugin/  .muse-plugin/  .opencode/
+packs/                          ← source of truth
   canonical/                    ← platform rules + skills
-  domains/
-    aws|ui-ux|gamedev|...
-      ENGAGE.md                 ← open first for that domain
-scripts/
-  sync-cursor-live.ps1          ← packs → .cursor (Cursor primary)
-  install-into-repo.ps1         ← thin equip into an app
-.cursor/                        ← generated Cursor live tree
-AGENTS.md                       ← Codex / multi-agent handoff
-RUNTIMES.md                     ← all IDE / CLI live folders
+  domains/                      ← aws, ui-ux, gamedev, superpowers, claude-templates, …
+  runtimes/                     ← adapters + Claude template archive
+mcp/                            ← MCP allow/deny guidance
+scripts/                        ← sync, equip, doctor, report, export
+skills/                         ← Antigravity / cross-runtime skill surface
+training/  reference/  plugins-mirror/
+AGENTS.md  RUNTIMES.md  START_HERE.md
 docs/*-Engineer-Report.pdf      ← printable briefing
+```
+
+After clone, materialize Cursor skills:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\sync-cursor-live.ps1 -SkipHarvested
 ```
 
 **Auto-engage flow:** user intent → `auto-engage-routing.mdc` → domain `ENGAGE.md` → one `SKILL.md` + targeted rules → implement and verify.

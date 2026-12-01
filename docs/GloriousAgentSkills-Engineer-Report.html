@@ -132,12 +132,24 @@
 
 <h2>What this system provides</h2>
 <p><strong style="color:#e8e8ef">Cursor is the primary development engine.</strong>
-Portable agent instructions: <strong style="color:#e8e8ef">skills</strong> (procedures),
-<strong style="color:#e8e8ef">rules</strong> (always-on guardrails),
-<strong style="color:#e8e8ef">agents</strong> (specialist personas), and
-<strong style="color:#e8e8ef">auto-engage routing</strong> (intent → open the right ENGAGE.md or skill first).
-Source of truth lives under <code>packs/</code>. The Cursor live tree under <code>.cursor/</code> is generated, not hand-edited.
+This public package ships the <strong style="color:#e8e8ef">full harness folder layout</strong>
+(the same shape as the private Agent Dev Ops control plane), minus personal-only content.
+Source of truth lives under <code>packs/</code>. Cursor skills under <code>.cursor/skills/</code>
+are generated after clone via <code>sync-cursor-live.ps1 -SkipHarvested</code>.
 This package is a git library, not a hosted web app.</p>
+<ul><li>Full harness folder layout: packs/, scripts/, mcp/, training/, reference/, plugins-mirror/</li>
+<li>All IDE/CLI live roots: .cursor, .claude, .codex, Antigravity, Gemini, Devin, Hermes, Kimi, Muse, OpenCode</li>
+<li>packs/runtimes/ adapters and Claude template archive</li>
+<li>1602 public skills across six categories (vendor binaries omitted; skill trees materialized)</li>
+<li>Equip / sync / doctor / engineer-report tooling</li></ul>
+<p style="color:#e8e8ef;margin-top:16px"><strong>Excluded on purpose (personal / machine-local)</strong></p>
+<ul><li>Harvested per-project packs (Repotia, AFOQT, ATAK, Plane Seat, etc.)</li>
+<li>CAD / SolidWorks / Fusion / SolidCraft machine runners and local MCP paths</li>
+<li>.cursor/rules/projects and personal _user-global / _harvested rule trees</li>
+<li>Training simulators tied to personal course content</li>
+<li>Rules or skills with host-specific paths, credentials, or desktop navigation</li>
+<li>Engawa / Habblaud office automation (local-only)</li>
+<li>Domain vendor/ trees (large third-party dumps)</li></ul>
 
 <h2>Supported runtimes (IDEs / agent CLIs)</h2>
 <table>
@@ -310,14 +322,6 @@ sequenceDiagram
   <div class="use-card"><h3 style="color:#FFD54F">Specialist catalog</h3>claude-templates ENGAGE → one SKILL.md</div>
   <div class="use-card"><h3 style="color:#4FC3F7">Ship safely</h3>testing-test-before-complete + deployment-* + security-*</div>
 </div>
-
-<h2>Excluded from public GloriousAgentSkills</h2>
-<ul><li>Harvester project packs (Repotia, AFOQT, ATAK, Plane Seat, etc.)</li>
-<li>CAD / SolidWorks / Fusion / SolidCraft machine runners and local MCP paths</li>
-<li>Training simulators tied to personal course content</li>
-<li>Rules or skills with host-specific paths, credentials, or desktop navigation</li>
-<li>Engawa / Habblaud office automation (local-only)</li>
-<li>Domain vendor/ trees (large third-party dumps)</li></ul>
 
 <h2>Quick commands</h2>
 <ol>

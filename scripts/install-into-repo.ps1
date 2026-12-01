@@ -1,8 +1,10 @@
-# Thin-install GloriousAgentSkills into a target Git/app repo (public distribution).
+# Thin-install curated Agent Dev Ops packs into a target Git/app repo.
+# Defaults to the current directory when -RepoPath is omitted (easy /equip trigger).
+# -ExtraSkills: comma-separated skill folder names beyond the profile set (/equip-inspect).
 [CmdletBinding()]
 param(
   [string]$RepoPath = '',
-  [ValidateSet('minimal', 'standard', 'frontend', 'fullstack', 'gamedev', 'aws')]
+  [ValidateSet('minimal', 'standard', 'frontend', 'fullstack', 'gamedev', 'aws', 'cad')]
   [string]$Profile = 'standard',
   [string]$ExtraSkills = '',
   [switch]$Force
@@ -21,7 +23,7 @@ if (-not (Test-Path -LiteralPath $RepoPath)) {
 $RepoPath = (Resolve-Path -LiteralPath $RepoPath).Path
 
 if ($RepoPath -eq $Root) {
-  throw "Refusing to install into the GloriousAgentSkills pack itself ($RepoPath)."
+  throw "Refusing to install into the harness itself ($RepoPath)."
 }
 
 function Copy-FileSafe([string]$From, [string]$To) {
@@ -72,14 +74,14 @@ Write-Host "Installing profile='$Profile' into $RepoPath" -ForegroundColor Cyan
 
 $pointer = @"
 ---
-description: Rules/skills installed from GloriousAgentSkills
+description: Rules/skills installed from Agent Dev Ops master harness
 alwaysApply: true
 ---
 
-This project's agent config was installed from GloriousAgentSkills.
-Update the pack in your clone, then re-run scripts/install-into-repo.ps1.
+This project's agent config was installed from Agent Dev Ops.
+Prefer updating the master harness, then re-running install-into-repo.ps1.
 "@
-$pointerPath = Join-Path $RepoPath '.cursor\rules\from-glorious-agent-skills.mdc'
+$pointerPath = Join-Path $RepoPath '.cursor\rules\from-agent-dev-ops.mdc'
 if ((Test-Path -LiteralPath $pointerPath) -and -not $Force) {
   Write-Host "skip exists $pointerPath" -ForegroundColor DarkYellow
 } else {
@@ -94,7 +96,6 @@ $uiSkills = Join-Path $Root 'packs\domains\ui-ux\skills'
 $gameSkills = Join-Path $Root 'packs\domains\gamedev\skills'
 $awsSkills = Join-Path $Root 'packs\domains\aws\skills'
 $spSkills = Join-Path $Root 'packs\domains\superpowers\skills'
-$claudeSkills = Join-Path $Root 'packs\domains\claude-templates\skills'
 
 $standardSkills = @(
   'global-task-completion-checklist',
@@ -118,6 +119,7 @@ $fullstackSkills = @(
   'backend-error-handling-standard',
   'fullstack-environment-config-standard'
 )
+# Representative gamedev starter set (not all 355)
 $gamedevSkills = @(
   'godot-gdscript',
   'godot-2d-movement',
@@ -160,6 +162,37 @@ switch ($Profile) {
     $agent = Join-Path $Root 'packs\domains\aws\agents\aws-specialist.md'
     Copy-FileSafe $agent (Join-Path $RepoPath '.cursor\agents\aws-specialist.md') | Out-Null
   }
+  'cad' {
+    Copy-NamedSkills $standardSkills @($canonicalSkills)
+    $cadBridge = @"
+---
+description: CAD work should use Agent Dev Ops CAD skill categories
+alwaysApply: true
+---
+
+For SolidCraft / SolidWorks / Fusion work, open skills under Agent Dev Ops:
+- ``.cursor/skills/cad/solidcraft/``
+- ``.cursor/skills/cad/solidworks/``
+- ``.cursor/skills/cad/fusion/``
+
+Harness root: ``$Root``
+Do not copy the full CAD skill trees into this app.
+"@
+    $cadRulePath = Join-Path $RepoPath '.cursor\rules\cad-domain.mdc'
+    $cadRuleDir = Split-Path -Parent $cadRulePath
+    if (-not (Test-Path -LiteralPath $cadRuleDir)) { New-Item -ItemType Directory -Force -Path $cadRuleDir | Out-Null }
+    if ((Test-Path -LiteralPath $cadRulePath) -and -not $Force) {
+      Write-Host "skip exists $cadRulePath" -ForegroundColor DarkYellow
+    } else {
+      Set-Content -LiteralPath $cadRulePath -Value $cadBridge -Encoding UTF8
+      Write-Host "write $cadRulePath" -ForegroundColor Green
+    }
+    # Prefer SolidCraft chief-engineer agent if present
+    $chief = Join-Path $Root 'packs\harvested\agents\SolidCraft\chief-engineer.md'
+    if (Test-Path -LiteralPath $chief) {
+      Copy-FileSafe $chief (Join-Path $RepoPath '.cursor\agents\chief-engineer.md') | Out-Null
+    }
+  }
 }
 
 if ($Profile -eq 'frontend' -or $Profile -eq 'fullstack') {
@@ -169,6 +202,7 @@ if ($Profile -eq 'frontend' -or $Profile -eq 'fullstack') {
   Copy-FileSafe $agent (Join-Path $RepoPath '.cursor\agents\ui-ux-specialist.md') | Out-Null
 }
 
+# Optional extras from /equip-inspect (thin add-ons on top of the profile)
 $extraList = @()
 if (-not [string]::IsNullOrWhiteSpace($ExtraSkills)) {
   $extraList = $ExtraSkills.Split(',') |
@@ -184,14 +218,15 @@ if ($extraList.Count -gt 0) {
     $gameSkills,
     $awsSkills,
     $spSkills,
-    $claudeSkills
+    (Join-Path $Root 'packs\domains\claude-templates\skills'),
+    (Join-Path $Root '.cursor\skills')
   )
   Copy-NamedSkills $extraList $extraRoots
 }
 
-# Canonical always-apply rules (public pack only; no harvested trees)
-$canonicalRules = Join-Path $Root 'packs\canonical\rules'
-if (($Profile -ne 'minimal') -and (Test-Path -LiteralPath $canonicalRules)) {
+# High-value always-apply rules from user-global harvest
+$userGlobal = Join-Path $Root 'packs\harvested\rules\_user-global'
+if (($Profile -ne 'minimal') -and (Test-Path -LiteralPath $userGlobal)) {
   $ruleNames = @(
     'task-completion-checklist.mdc',
     'no-destructive-commands.mdc',
@@ -199,20 +234,12 @@ if (($Profile -ne 'minimal') -and (Test-Path -LiteralPath $canonicalRules)) {
     'project-structure-awareness.mdc',
     'git-hygiene.mdc'
   )
-  Get-ChildItem -LiteralPath $canonicalRules -Recurse -File -Filter *.mdc -ErrorAction SilentlyContinue |
+  Get-ChildItem -LiteralPath $userGlobal -Recurse -File -Filter *.mdc -ErrorAction SilentlyContinue |
     Where-Object { $ruleNames -contains $_.Name } |
     ForEach-Object {
       Copy-FileSafe $_.FullName (Join-Path $RepoPath ".cursor\rules\$($_.Name)") | Out-Null
     }
 }
 
-# Ship auto-engage routing into target repos on non-minimal profiles
-if ($Profile -ne 'minimal') {
-  $engage = Join-Path $Root '.cursor\rules\auto-engage-routing.mdc'
-  if (Test-Path -LiteralPath $engage) {
-    Copy-FileSafe $engage (Join-Path $RepoPath '.cursor\rules\auto-engage-routing.mdc') | Out-Null
-  }
-}
-
 Write-Host "Done. Review $RepoPath\.cursor then reload the Cursor window if the target is open." -ForegroundColor Cyan
-Write-Host "Full catalogs: packs/domains/*/ENGAGE.md in your GloriousAgentSkills clone." -ForegroundColor DarkGray
+Write-Host "Full domain catalogs stay in Agent Dev Ops packs/domains/*/ENGAGE.md" -ForegroundColor DarkGray

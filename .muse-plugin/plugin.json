@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "name": "agent-dev-ops",
+  "displayName": "Agent Dev Ops",
+  "version": "1.0.0",
+  "description": "Master harness for Muse: platform packs and domain ENGAGE indexes.",
+  "compat": {
+    "source": "native",
+    "manifestDir": ".muse-plugin"
+  },
+  "capabilities": {
+    "skills": [
+      { "id": "using-superpowers", "path": "skills/using-superpowers/SKILL.md" },
+      { "id": "brainstorming", "path": "skills/brainstorming/SKILL.md" },
+      { "id": "writing-plans", "path": "skills/writing-plans/SKILL.md" },
+      { "id": "systematic-debugging", "path": "skills/systematic-debugging/SKILL.md" },
+      { "id": "ui-ux-pro-max", "path": "skills/ui-ux-pro-max/SKILL.md" }
+    ]
+  }
+}

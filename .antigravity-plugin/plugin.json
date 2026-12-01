@@ -1,0 +1,25 @@
+{
+  "name": "agent-dev-ops",
+  "displayName": "Agent Dev Ops",
+  "version": "1.0.0",
+  "description": "Master DevOps agent harness: platform packs plus gamedev, UI/UX, Superpowers, and AWS domains. Open packs/domains/*/ENGAGE.md by intent.",
+  "suggestedPrompts": [
+    "Read packs/domains/README.md and route this task to the right domain ENGAGE.md",
+    "Equip another Software Projects repo with a thin install profile",
+    "Brainstorm and write a plan using Superpowers skills"
+  ],
+  "category": "Developer Tools",
+  "keywords": [
+    "devops",
+    "skills",
+    "agents",
+    "gamedev",
+    "aws",
+    "ui-ux",
+    "superpowers"
+  ],
+  "author": {
+    "name": "Software Projects"
+  },
+  "license": "UNLICENSED"
+}

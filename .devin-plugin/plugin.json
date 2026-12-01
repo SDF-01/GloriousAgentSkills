@@ -1,0 +1,9 @@
+{
+  "name": "agent-dev-ops",
+  "version": "1.0.0",
+  "description": "Agent Dev Ops master harness for Devin: shared packs and domain ENGAGE indexes.",
+  "author": {
+    "name": "Software Projects"
+  },
+  "keywords": ["devops", "skills", "agents", "devin"]
+}

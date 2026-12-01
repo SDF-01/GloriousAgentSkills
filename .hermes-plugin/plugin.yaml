@@ -1,0 +1,5 @@
+name: agent-dev-ops
+version: 1.0.0
+description: Agent Dev Ops master harness for Hermes Agent
+author: Software Projects
+provides_hooks: []

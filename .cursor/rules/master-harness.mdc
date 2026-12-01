@@ -1,0 +1,23 @@
+---
+description: Agent Dev Ops is the master harness for rules, skills, agents, MCP, and plugins
+alwaysApply: true
+---
+
+# Master harness mandate
+
+This repository is the **canonical** DevOps agent control plane for Software Projects.
+
+- Live runtimes: see `RUNTIMES.md` (`.cursor`, `.claude`, `.codex`, Antigravity, Devin, Hermes, Kimi, Muse, OpenCode, Gemini).
+- `.cursor/` must stay a **full categorized live mirror** of packs via `scripts/sync-cursor-live.ps1` (see `packs/CATEGORIES.md`). Do not thin it empty or flatten categories away.
+- Prefer `packs/canonical/` for platform work; `packs/domains/*/ENGAGE.md` for specialized work.
+- Claude template archive lives in `packs/runtimes/claude/templates/` (not under `reference/`).
+- Put new shared standards in `packs/canonical/`. Put domain plugin skills under `packs/domains/<domain>/`. Put project one-offs under `packs/harvested/<type>/<project>/`.
+- Before adding MCP, read `mcp/GUIDANCE.md`. No unverified servers.
+- UI tasks: `packs/domains/ui-ux/ENGAGE.md` then Mobbin/Figma/superdesign when available.
+- Gamedev: `packs/domains/gamedev/ENGAGE.md`.
+- Superpowers: `packs/domains/superpowers/ENGAGE.md`.
+- AWS: `packs/domains/aws/ENGAGE.md`.
+- To equip another repo, run `scripts/install-into-repo.ps1` rather than hand-copying trees.
+- Run `scripts/doctor.ps1` after structural changes.
+- Engawa/Habblaud: only on explicit `ENGAWA ON` / `ENGAWA OFF`.
+- No secrets in git. No production deploy/delete/push without explicit human approval.

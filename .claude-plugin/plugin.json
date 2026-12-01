@@ -1,0 +1,8 @@
+{
+  "name": "agent-dev-ops",
+  "version": "1.0.0",
+  "description": "Agent Dev Ops master harness for Claude Code: packs, domains, and thin install tooling.",
+  "author": {
+    "name": "Software Projects"
+  }
+}

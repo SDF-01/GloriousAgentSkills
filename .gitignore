@@ -2,4 +2,10 @@
 Thumbs.db
 __pycache__/
 *.pyc
+.env
+.env.*
+*.pem
+*.key
+node_modules/
+.habblaud/
 .cursor/skills/

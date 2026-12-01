@@ -1,0 +1,1046 @@
+{
+  "lastUpdated": "2026-07-10T04:23:10.392103+00:00Z",
+  "globalStats": {
+    "totalComponents": 2021,
+    "totalDownloads": 1353761,
+    "monthlyDownloads": 102807,
+    "weeklyDownloads": 18891,
+    "todayDownloads": 303,
+    "totalCountries": 190
+  },
+  "topCountries": [
+    {
+      "code": "US",
+      "name": "United States",
+      "flag": "🇺🇸",
+      "downloads": 197659,
+      "percentage": 14.6
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "flag": "🇧🇷",
+      "downloads": 86406,
+      "percentage": 6.4
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "flag": "🇰🇷",
+      "downloads": 54901,
+      "percentage": 4.1
+    },
+    {
+      "code": "ES",
+      "name": "Spain",
+      "flag": "🇪🇸",
+      "downloads": 51818,
+      "percentage": 3.8
+    },
+    {
+      "code": "TR",
+      "name": "Turkey",
+      "flag": "🇹🇷",
+      "downloads": 48072,
+      "percentage": 3.6
+    }
+  ],
+  "trending": {
+    "commands": [
+      {
+        "id": "command-generate-tests",
+        "name": "generate-tests",
+        "category": "testing",
+        "downloadsToday": 0,
+        "downloadsWeek": 133,
+        "downloadsMonth": 595,
+        "downloadsTotal": 10817
+      },
+      {
+        "id": "command-ultra-think",
+        "name": "ultra-think",
+        "category": "utilities",
+        "downloadsToday": 0,
+        "downloadsWeek": 60,
+        "downloadsMonth": 245,
+        "downloadsTotal": 7874
+      },
+      {
+        "id": "command-code-review",
+        "name": "code-review",
+        "category": "utilities",
+        "downloadsToday": 0,
+        "downloadsWeek": 45,
+        "downloadsMonth": 202,
+        "downloadsTotal": 5125
+      },
+      {
+        "id": "command-create-architecture-documentation",
+        "name": "create-architecture-documentation",
+        "category": "documentation",
+        "downloadsToday": 0,
+        "downloadsWeek": 38,
+        "downloadsMonth": 187,
+        "downloadsTotal": 5703
+      },
+      {
+        "id": "command-refactor-code",
+        "name": "refactor-code",
+        "category": "utilities",
+        "downloadsToday": 0,
+        "downloadsWeek": 32,
+        "downloadsMonth": 140,
+        "downloadsTotal": 4623
+      },
+      {
+        "id": "command-commit",
+        "name": "commit",
+        "category": "git-workflow",
+        "downloadsToday": 0,
+        "downloadsWeek": 27,
+        "downloadsMonth": 118,
+        "downloadsTotal": 4289
+      },
+      {
+        "id": "command-architecture-review",
+        "name": "architecture-review",
+        "category": "team",
+        "downloadsToday": 0,
+        "downloadsWeek": 27,
+        "downloadsMonth": 113,
+        "downloadsTotal": 3163
+      },
+      {
+        "id": "command-security-audit",
+        "name": "security-audit",
+        "category": "security",
+        "downloadsToday": 0,
+        "downloadsWeek": 26,
+        "downloadsMonth": 111,
+        "downloadsTotal": 1220
+      },
+      {
+        "id": "command-update-docs",
+        "name": "update-docs",
+        "category": "documentation",
+        "downloadsToday": 0,
+        "downloadsWeek": 23,
+        "downloadsMonth": 114,
+        "downloadsTotal": 3580
+      },
+      {
+        "id": "command-generate-api-documentation",
+        "name": "generate-api-documentation",
+        "category": "documentation",
+        "downloadsToday": 0,
+        "downloadsWeek": 19,
+        "downloadsMonth": 74,
+        "downloadsTotal": 1670
+      }
+    ],
+    "agents": [
+      {
+        "id": "agent-frontend-developer",
+        "name": "frontend-developer",
+        "category": "development-team",
+        "downloadsToday": 8,
+        "downloadsWeek": 444,
+        "downloadsMonth": 2127,
+        "downloadsTotal": 35581
+      },
+      {
+        "id": "agent-ui-ux-designer",
+        "name": "ui-ux-designer",
+        "category": "development-team",
+        "downloadsToday": 8,
+        "downloadsWeek": 314,
+        "downloadsMonth": 1497,
+        "downloadsTotal": 23582
+      },
+      {
+        "id": "agent-code-reviewer",
+        "name": "code-reviewer",
+        "category": "development-tools",
+        "downloadsToday": 4,
+        "downloadsWeek": 263,
+        "downloadsMonth": 1468,
+        "downloadsTotal": 27462
+      },
+      {
+        "id": "agent-backend-architect",
+        "name": "backend-architect",
+        "category": "development-team",
+        "downloadsToday": 3,
+        "downloadsWeek": 222,
+        "downloadsMonth": 1055,
+        "downloadsTotal": 21299
+      },
+      {
+        "id": "agent-fullstack-developer",
+        "name": "fullstack-developer",
+        "category": "development-team",
+        "downloadsToday": 2,
+        "downloadsWeek": 187,
+        "downloadsMonth": 978,
+        "downloadsTotal": 15943
+      },
+      {
+        "id": "agent-prompt-engineer",
+        "name": "prompt-engineer",
+        "category": "ai-specialists",
+        "downloadsToday": 1,
+        "downloadsWeek": 126,
+        "downloadsMonth": 715,
+        "downloadsTotal": 14907
+      },
+      {
+        "id": "agent-database-architect",
+        "name": "database-architect",
+        "category": "database",
+        "downloadsToday": 3,
+        "downloadsWeek": 125,
+        "downloadsMonth": 687,
+        "downloadsTotal": 10691
+      },
+      {
+        "id": "agent-debugger",
+        "name": "debugger",
+        "category": "development-tools",
+        "downloadsToday": 4,
+        "downloadsWeek": 123,
+        "downloadsMonth": 667,
+        "downloadsTotal": 11954
+      },
+      {
+        "id": "agent-security-auditor",
+        "name": "security-auditor",
+        "category": "security",
+        "downloadsToday": 3,
+        "downloadsWeek": 115,
+        "downloadsMonth": 713,
+        "downloadsTotal": 9057
+      },
+      {
+        "id": "agent-python-pro",
+        "name": "python-pro",
+        "category": "programming-languages",
+        "downloadsToday": 0,
+        "downloadsWeek": 96,
+        "downloadsMonth": 523,
+        "downloadsTotal": 10572
+      }
+    ],
+    "settings": [
+      {
+        "id": "setting-context-monitor",
+        "name": "context-monitor",
+        "category": "statusline",
+        "downloadsToday": 5,
+        "downloadsWeek": 119,
+        "downloadsMonth": 648,
+        "downloadsTotal": 14567
+      },
+      {
+        "id": "setting-performance-optimization",
+        "name": "performance-optimization",
+        "category": "environment",
+        "downloadsToday": 0,
+        "downloadsWeek": 71,
+        "downloadsMonth": 340,
+        "downloadsTotal": 6509
+      },
+      {
+        "id": "setting-colorful-statusline",
+        "name": "colorful-statusline",
+        "category": "statusline",
+        "downloadsToday": 0,
+        "downloadsWeek": 31,
+        "downloadsMonth": 133,
+        "downloadsTotal": 3354
+      },
+      {
+        "id": "setting-development-utils",
+        "name": "development-utils",
+        "category": "environment",
+        "downloadsToday": 0,
+        "downloadsWeek": 30,
+        "downloadsMonth": 139,
+        "downloadsTotal": 3583
+      },
+      {
+        "id": "setting-development-mode",
+        "name": "development-mode",
+        "category": "permissions",
+        "downloadsToday": 0,
+        "downloadsWeek": 24,
+        "downloadsMonth": 135,
+        "downloadsTotal": 2737
+      },
+      {
+        "id": "setting-git-commit-settings",
+        "name": "git-commit-settings",
+        "category": "global",
+        "downloadsToday": 0,
+        "downloadsWeek": 22,
+        "downloadsMonth": 92,
+        "downloadsTotal": 2442
+      },
+      {
+        "id": "setting-allow-npm-commands",
+        "name": "allow-npm-commands",
+        "category": "permissions",
+        "downloadsToday": 0,
+        "downloadsWeek": 18,
+        "downloadsMonth": 114,
+        "downloadsTotal": 2453
+      },
+      {
+        "id": "setting-allow-git-operations",
+        "name": "allow-git-operations",
+        "category": "permissions",
+        "downloadsToday": 0,
+        "downloadsWeek": 15,
+        "downloadsMonth": 65,
+        "downloadsTotal": 1486
+      },
+      {
+        "id": "setting-deny-sensitive-files",
+        "name": "deny-sensitive-files",
+        "category": "permissions",
+        "downloadsToday": 0,
+        "downloadsWeek": 9,
+        "downloadsMonth": 17,
+        "downloadsTotal": 309
+      },
+      {
+        "id": "setting-disable-telemetry",
+        "name": "disable-telemetry",
+        "category": "telemetry",
+        "downloadsToday": 0,
+        "downloadsWeek": 8,
+        "downloadsMonth": 58,
+        "downloadsTotal": 1007
+      }
+    ],
+    "hooks": [
+      {
+        "id": "hook-simple-notifications",
+        "name": "simple-notifications",
+        "category": "automation",
+        "downloadsToday": 0,
+        "downloadsWeek": 110,
+        "downloadsMonth": 736,
+        "downloadsTotal": 9443
+      },
+      {
+        "id": "hook-update-search-year",
+        "name": "update-search-year",
+        "category": "pre-tool",
+        "downloadsToday": 3,
+        "downloadsWeek": 49,
+        "downloadsMonth": 376,
+        "downloadsTotal": 2762
+      },
+      {
+        "id": "hook-security-scanner",
+        "name": "security-scanner",
+        "category": "security",
+        "downloadsToday": 0,
+        "downloadsWeek": 28,
+        "downloadsMonth": 126,
+        "downloadsTotal": 1945
+      },
+      {
+        "id": "hook-smart-commit",
+        "name": "smart-commit",
+        "category": "git-workflow",
+        "downloadsToday": 0,
+        "downloadsWeek": 18,
+        "downloadsMonth": 131,
+        "downloadsTotal": 3354
+      },
+      {
+        "id": "hook-smart-formatting",
+        "name": "smart-formatting",
+        "category": "development-tools",
+        "downloadsToday": 1,
+        "downloadsWeek": 12,
+        "downloadsMonth": 106,
+        "downloadsTotal": 2673
+      },
+      {
+        "id": "hook-nextjs-code-quality-enforcer",
+        "name": "nextjs-code-quality-enforcer",
+        "category": "development-tools",
+        "downloadsToday": 0,
+        "downloadsWeek": 10,
+        "downloadsMonth": 86,
+        "downloadsTotal": 1945
+      },
+      {
+        "id": "hook-dangerous-command-blocker",
+        "name": "dangerous-command-blocker",
+        "category": "security",
+        "downloadsToday": 0,
+        "downloadsWeek": 10,
+        "downloadsMonth": 62,
+        "downloadsTotal": 1133
+      },
+      {
+        "id": "hook-secret-scanner",
+        "name": "secret-scanner",
+        "category": "security",
+        "downloadsToday": 0,
+        "downloadsWeek": 9,
+        "downloadsMonth": 83,
+        "downloadsTotal": 1034
+      },
+      {
+        "id": "hook-lint-on-save",
+        "name": "lint-on-save",
+        "category": "development-tools",
+        "downloadsToday": 0,
+        "downloadsWeek": 8,
+        "downloadsMonth": 96,
+        "downloadsTotal": 2993
+      },
+      {
+        "id": "hook-file-protection",
+        "name": "file-protection",
+        "category": "security",
+        "downloadsToday": 0,
+        "downloadsWeek": 8,
+        "downloadsMonth": 579,
+        "downloadsTotal": 1490
+      }
+    ],
+    "mcps": [
+      {
+        "id": "mcp-context7",
+        "name": "context7",
+        "category": "devtools",
+        "downloadsToday": 3,
+        "downloadsWeek": 55,
+        "downloadsMonth": 305,
+        "downloadsTotal": 13989
+      },
+      {
+        "id": "mcp-memory-integration",
+        "name": "memory-integration",
+        "category": "integration",
+        "downloadsToday": 1,
+        "downloadsWeek": 50,
+        "downloadsMonth": 280,
+        "downloadsTotal": 7357
+      },
+      {
+        "id": "mcp-web-fetch",
+        "name": "web-fetch",
+        "category": "web",
+        "downloadsToday": 1,
+        "downloadsWeek": 45,
+        "downloadsMonth": 183,
+        "downloadsTotal": 4409
+      },
+      {
+        "id": "mcp-playwright-mcp-server",
+        "name": "playwright-mcp-server",
+        "category": "browser_automation",
+        "downloadsToday": 1,
+        "downloadsWeek": 40,
+        "downloadsMonth": 219,
+        "downloadsTotal": 5751
+      },
+      {
+        "id": "mcp-github-integration",
+        "name": "github-integration",
+        "category": "integration",
+        "downloadsToday": 0,
+        "downloadsWeek": 37,
+        "downloadsMonth": 196,
+        "downloadsTotal": 3783
+      },
+      {
+        "id": "mcp-postgresql-integration",
+        "name": "postgresql-integration",
+        "category": "database",
+        "downloadsToday": 0,
+        "downloadsWeek": 33,
+        "downloadsMonth": 230,
+        "downloadsTotal": 4367
+      },
+      {
+        "id": "mcp-chrome-devtools",
+        "name": "chrome-devtools",
+        "category": "devtools",
+        "downloadsToday": 1,
+        "downloadsWeek": 30,
+        "downloadsMonth": 200,
+        "downloadsTotal": 3740
+      },
+      {
+        "id": "mcp-supabase",
+        "name": "supabase",
+        "category": "database",
+        "downloadsToday": 0,
+        "downloadsWeek": 29,
+        "downloadsMonth": 141,
+        "downloadsTotal": 3897
+      },
+      {
+        "id": "mcp-browser-use-mcp-server",
+        "name": "browser-use-mcp-server",
+        "category": "browser_automation",
+        "downloadsToday": 0,
+        "downloadsWeek": 20,
+        "downloadsMonth": 108,
+        "downloadsTotal": 2156
+      },
+      {
+        "id": "mcp-filesystem-access",
+        "name": "filesystem-access",
+        "category": "filesystem",
+        "downloadsToday": 0,
+        "downloadsWeek": 16,
+        "downloadsMonth": 111,
+        "downloadsTotal": 2830
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill-frontend-design",
+        "name": "frontend-design",
+        "category": "creative-design",
+        "downloadsToday": 24,
+        "downloadsWeek": 1171,
+        "downloadsMonth": 5261,
+        "downloadsTotal": 37595
+      },
+      {
+        "id": "skill-ui-ux-pro-max",
+        "name": "ui-ux-pro-max",
+        "category": "creative-design",
+        "downloadsToday": 11,
+        "downloadsWeek": 837,
+        "downloadsMonth": 3695,
+        "downloadsTotal": 19457
+      },
+      {
+        "id": "skill-senior-frontend",
+        "name": "senior-frontend",
+        "category": "development",
+        "downloadsToday": 10,
+        "downloadsWeek": 639,
+        "downloadsMonth": 2833,
+        "downloadsTotal": 23170
+      },
+      {
+        "id": "skill-code-reviewer",
+        "name": "code-reviewer",
+        "category": "development",
+        "downloadsToday": 8,
+        "downloadsWeek": 630,
+        "downloadsMonth": 3063,
+        "downloadsTotal": 26523
+      },
+      {
+        "id": "skill-senior-backend",
+        "name": "senior-backend",
+        "category": "development",
+        "downloadsToday": 8,
+        "downloadsWeek": 502,
+        "downloadsMonth": 2498,
+        "downloadsTotal": 20301
+      },
+      {
+        "id": "skill-senior-architect",
+        "name": "senior-architect",
+        "category": "development",
+        "downloadsToday": 6,
+        "downloadsWeek": 374,
+        "downloadsMonth": 1812,
+        "downloadsTotal": 16909
+      },
+      {
+        "id": "skill-ui-design-system",
+        "name": "ui-design-system",
+        "category": "creative-design",
+        "downloadsToday": 1,
+        "downloadsWeek": 310,
+        "downloadsMonth": 1470,
+        "downloadsTotal": 13217
+      },
+      {
+        "id": "skill-react-best-practices",
+        "name": "react-best-practices",
+        "category": "development",
+        "downloadsToday": 3,
+        "downloadsWeek": 275,
+        "downloadsMonth": 1394,
+        "downloadsTotal": 14586
+      },
+      {
+        "id": "skill-mobile-design",
+        "name": "mobile-design",
+        "category": "creative-design",
+        "downloadsToday": 4,
+        "downloadsWeek": 256,
+        "downloadsMonth": 1207,
+        "downloadsTotal": 6819
+      },
+      {
+        "id": "skill-senior-fullstack",
+        "name": "senior-fullstack",
+        "category": "development",
+        "downloadsToday": 5,
+        "downloadsWeek": 251,
+        "downloadsMonth": 1248,
+        "downloadsTotal": 9523
+      }
+    ],
+    "templates": [
+      {
+        "id": "template-none",
+        "name": "none",
+        "category": "python",
+        "downloadsToday": 1,
+        "downloadsWeek": 11,
+        "downloadsMonth": 195,
+        "downloadsTotal": 2471
+      },
+      {
+        "id": "template-react",
+        "name": "react",
+        "category": "javascript-typescript",
+        "downloadsToday": 0,
+        "downloadsWeek": 7,
+        "downloadsMonth": 23,
+        "downloadsTotal": 709
+      },
+      {
+        "id": "template-null",
+        "name": "null",
+        "category": "common",
+        "downloadsToday": 0,
+        "downloadsWeek": 2,
+        "downloadsMonth": 25,
+        "downloadsTotal": 767
+      },
+      {
+        "id": "template-vue",
+        "name": "vue",
+        "category": "javascript-typescript",
+        "downloadsToday": 0,
+        "downloadsWeek": 1,
+        "downloadsMonth": 4,
+        "downloadsTotal": 114
+      },
+      {
+        "id": "template-fastapi",
+        "name": "fastapi",
+        "category": "python",
+        "downloadsToday": 0,
+        "downloadsWeek": 1,
+        "downloadsMonth": 7,
+        "downloadsTotal": 234
+      },
+      {
+        "id": "template-node",
+        "name": "node",
+        "category": "javascript-typescript",
+        "downloadsToday": 0,
+        "downloadsWeek": 0,
+        "downloadsMonth": 7,
+        "downloadsTotal": 250
+      },
+      {
+        "id": "template-flask",
+        "name": "flask",
+        "category": "python",
+        "downloadsToday": 0,
+        "downloadsWeek": 0,
+        "downloadsMonth": 1,
+        "downloadsTotal": 44
+      },
+      {
+        "id": "template-django",
+        "name": "django",
+        "category": "python",
+        "downloadsToday": 0,
+        "downloadsWeek": 0,
+        "downloadsMonth": 1,
+        "downloadsTotal": 46
+      },
+      {
+        "id": "template-angular",
+        "name": "angular",
+        "category": "javascript-typescript",
+        "downloadsToday": 0,
+        "downloadsWeek": 0,
+        "downloadsMonth": 0,
+        "downloadsTotal": 25
+      },
+      {
+        "id": "template-rails",
+        "name": "rails",
+        "category": "ruby",
+        "downloadsToday": 0,
+        "downloadsWeek": 0,
+        "downloadsMonth": 0,
+        "downloadsTotal": 16
+      }
+    ],
+    "all": [
+      {
+        "id": "skill-frontend-design",
+        "name": "frontend-design",
+        "category": "creative-design",
+        "downloadsToday": 24,
+        "downloadsWeek": 1171,
+        "downloadsMonth": 5261,
+        "downloadsTotal": 37595
+      },
+      {
+        "id": "skill-ui-ux-pro-max",
+        "name": "ui-ux-pro-max",
+        "category": "creative-design",
+        "downloadsToday": 11,
+        "downloadsWeek": 837,
+        "downloadsMonth": 3695,
+        "downloadsTotal": 19457
+      },
+      {
+        "id": "skill-senior-frontend",
+        "name": "senior-frontend",
+        "category": "development",
+        "downloadsToday": 10,
+        "downloadsWeek": 639,
+        "downloadsMonth": 2833,
+        "downloadsTotal": 23170
+      },
+      {
+        "id": "skill-code-reviewer",
+        "name": "code-reviewer",
+        "category": "development",
+        "downloadsToday": 8,
+        "downloadsWeek": 630,
+        "downloadsMonth": 3063,
+        "downloadsTotal": 26523
+      },
+      {
+        "id": "skill-senior-backend",
+        "name": "senior-backend",
+        "category": "development",
+        "downloadsToday": 8,
+        "downloadsWeek": 502,
+        "downloadsMonth": 2498,
+        "downloadsTotal": 20301
+      },
+      {
+        "id": "agent-frontend-developer",
+        "name": "frontend-developer",
+        "category": "development-team",
+        "downloadsToday": 8,
+        "downloadsWeek": 444,
+        "downloadsMonth": 2127,
+        "downloadsTotal": 35581
+      },
+      {
+        "id": "skill-senior-architect",
+        "name": "senior-architect",
+        "category": "development",
+        "downloadsToday": 6,
+        "downloadsWeek": 374,
+        "downloadsMonth": 1812,
+        "downloadsTotal": 16909
+      },
+      {
+        "id": "agent-ui-ux-designer",
+        "name": "ui-ux-designer",
+        "category": "development-team",
+        "downloadsToday": 8,
+        "downloadsWeek": 314,
+        "downloadsMonth": 1497,
+        "downloadsTotal": 23582
+      },
+      {
+        "id": "skill-ui-design-system",
+        "name": "ui-design-system",
+        "category": "creative-design",
+        "downloadsToday": 1,
+        "downloadsWeek": 310,
+        "downloadsMonth": 1470,
+        "downloadsTotal": 13217
+      },
+      {
+        "id": "skill-react-best-practices",
+        "name": "react-best-practices",
+        "category": "development",
+        "downloadsToday": 3,
+        "downloadsWeek": 275,
+        "downloadsMonth": 1394,
+        "downloadsTotal": 14586
+      }
+    ]
+  },
+  "chartData": {
+    "dates": [
+      "2026-06-11",
+      "2026-06-12",
+      "2026-06-13",
+      "2026-06-14",
+      "2026-06-15",
+      "2026-06-16",
+      "2026-06-17",
+      "2026-06-18",
+      "2026-06-19",
+      "2026-06-20",
+      "2026-06-21",
+      "2026-06-22",
+      "2026-06-23",
+      "2026-06-24",
+      "2026-06-25",
+      "2026-06-26",
+      "2026-06-27",
+      "2026-06-28",
+      "2026-06-29",
+      "2026-06-30",
+      "2026-07-01",
+      "2026-07-02",
+      "2026-07-03",
+      "2026-07-04",
+      "2026-07-05",
+      "2026-07-06",
+      "2026-07-07",
+      "2026-07-08",
+      "2026-07-09",
+      "2026-07-10"
+    ],
+    "series": {
+      "commands": [
+        280,
+        541,
+        655,
+        732,
+        888,
+        1381,
+        1592,
+        1792,
+        1888,
+        1972,
+        2049,
+        2171,
+        2235,
+        2296,
+        2395,
+        2471,
+        2528,
+        2669,
+        3091,
+        3358,
+        3504,
+        3662,
+        3800,
+        3879,
+        4018,
+        4148,
+        4285,
+        4669,
+        4837,
+        4839
+      ],
+      "agents": [
+        1221,
+        2607,
+        3627,
+        4424,
+        5304,
+        6496,
+        7532,
+        8923,
+        9981,
+        11804,
+        12641,
+        13827,
+        14762,
+        16292,
+        17450,
+        18164,
+        18867,
+        19516,
+        21142,
+        22423,
+        23549,
+        24603,
+        25313,
+        25893,
+        26583,
+        27378,
+        28056,
+        29042,
+        29725,
+        29831
+      ],
+      "settings": [
+        129,
+        214,
+        247,
+        374,
+        452,
+        547,
+        632,
+        786,
+        885,
+        1008,
+        1057,
+        1113,
+        1172,
+        1220,
+        1297,
+        1364,
+        1412,
+        1522,
+        1667,
+        1709,
+        1760,
+        1838,
+        1883,
+        1930,
+        2082,
+        2124,
+        2182,
+        2205,
+        2258,
+        2263
+      ],
+      "hooks": [
+        78,
+        187,
+        225,
+        269,
+        404,
+        592,
+        694,
+        880,
+        976,
+        1007,
+        2306,
+        2407,
+        2555,
+        2661,
+        2750,
+        2844,
+        2877,
+        3056,
+        3192,
+        3321,
+        3460,
+        3550,
+        3605,
+        3639,
+        3690,
+        3748,
+        3791,
+        3815,
+        3870,
+        3875
+      ],
+      "mcps": [
+        260,
+        480,
+        557,
+        640,
+        786,
+        950,
+        1289,
+        1476,
+        1589,
+        1663,
+        1726,
+        1814,
+        1935,
+        2046,
+        2182,
+        2258,
+        2377,
+        2658,
+        2869,
+        2937,
+        3023,
+        3076,
+        3188,
+        3236,
+        3336,
+        3420,
+        3514,
+        3572,
+        3649,
+        3663
+      ],
+      "skills": [
+        1973,
+        4034,
+        5558,
+        7032,
+        9137,
+        11080,
+        13149,
+        15408,
+        17631,
+        19444,
+        21239,
+        23473,
+        25651,
+        27889,
+        29775,
+        31613,
+        32885,
+        34322,
+        36445,
+        38368,
+        40183,
+        42128,
+        43810,
+        45255,
+        46662,
+        48144,
+        49864,
+        51545,
+        53085,
+        53255
+      ],
+      "templates": [
+        13,
+        48,
+        52,
+        161,
+        167,
+        170,
+        180,
+        186,
+        194,
+        198,
+        202,
+        206,
+        209,
+        212,
+        216,
+        221,
+        224,
+        227,
+        231,
+        231,
+        233,
+        238,
+        239,
+        243,
+        247,
+        248,
+        248,
+        257,
+        259,
+        260
+      ]
+    }
+  }
+}
