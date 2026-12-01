@@ -20,7 +20,6 @@ powershell -ExecutionPolicy Bypass -File .\scripts\sync-cursor-live.ps1
 | `claude-templates/` | Specialist catalog (usable from Cursor) |
 | `cad/` | SolidCraft + SolidWorks + Fusion methodology (from specialty harvested) |
 | `electronics/` | Fritzing breadboard harness |
-| `data/` | ERD / schema diagram skills |
 | `reverse-engineering/` | Reverse Engineer Anything workflow |
 
 Also shipped: `packs/runtimes/`, `packs/harvested/` (specialty only), all IDE live roots, `scripts/`, `training/`, `reference/`, `plugins-mirror/`.

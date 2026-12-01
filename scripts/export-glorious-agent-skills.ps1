@@ -1,6 +1,6 @@
 ﻿# Export GloriousAgentSkills: full Agent Dev Ops harness minus personal/host-only content.
 # Ships the same folder layout (runtimes, packs, scripts, training, ...).
-# Includes reusable CAD / Fritzing / ERD / reverse-engineering specialty packs.
+# Includes reusable CAD / Fritzing / reverse-engineering specialty packs.
 # Excludes: personal app harvested packs, per-project Cursor rules, Engawa,
 # domain vendor trees (skills are materialized), secrets, and node_modules.
 [CmdletBinding()]
@@ -21,7 +21,6 @@ $SpecialtySkillProjects = @(
   'SolidCraft',
   'SolidWorks Agent',
   'Fritzing',
-  'ERD MCP',
   'Reverse Engineer Anything'
 )
 $SpecialtyRuleProjects = @(
@@ -213,7 +212,7 @@ Get-ChildItem -LiteralPath $domainsSrc -Force -ErrorAction SilentlyContinue | Fo
   Copy-TreeMaterialize $_.FullName (Join-Path $domainsOut $_.Name)
 }
 
-# Specialty methodology packs (CAD, Fritzing, ERD, reverse engineering).
+# Specialty methodology packs (CAD, Fritzing, reverse engineering).
 Write-Host "Copying specialty harvested packs..." -ForegroundColor Cyan
 Copy-SpecialtyProjects 'skills' $SpecialtySkillProjects
 Copy-SpecialtyProjects 'rules' $SpecialtyRuleProjects
@@ -228,7 +227,6 @@ These are reusable methodology packs, not personal app configs.
 | `SolidCraft` | Parametric CAD methodology (SolidCraft + Fusion harness skills) |
 | `SolidWorks Agent` | SolidWorks / Fusion design harness, verify, vehicle, print |
 | `Fritzing` | Breadboard / electronics harness |
-| `ERD MCP` | Entity-relationship diagram design |
 | `Reverse Engineer Anything` | Binary / artifact reverse-engineering workflow |
 
 After clone, run `scripts/sync-cursor-live.ps1` **without** `-SkipHarvested` so CAD lands under `.cursor/skills/cad/`.
@@ -266,7 +264,6 @@ powershell -ExecutionPolicy Bypass -File .\scripts\sync-cursor-live.ps1
 | `claude-templates/` | Specialist catalog (usable from Cursor) |
 | `cad/` | SolidCraft + SolidWorks + Fusion methodology (from specialty harvested) |
 | `electronics/` | Fritzing breadboard harness |
-| `data/` | ERD / schema diagram skills |
 | `reverse-engineering/` | Reverse Engineer Anything workflow |
 
 Also shipped: `packs/runtimes/`, `packs/harvested/` (specialty only), all IDE live roots, `scripts/`, `training/`, `reference/`, `plugins-mirror/`.
@@ -400,14 +397,30 @@ Public portable agent harness by SDF-01. **Primary runtime: Cursor.**
 | Path | Role |
 |---|---|
 | `packs/` | Source of truth (canonical + domains + specialty harvested + runtimes) |
-| `packs/harvested/` | CAD / Fritzing / ERD / reverse-engineering methodology |
+| `packs/harvested/` | CAD / Fritzing / reverse-engineering methodology |
 | `.cursor/` | Cursor live rules/agents/commands (run sync for skills) |
 | `.claude/`, `.codex/`, ... | Secondary IDE / CLI live entrypoints |
 | `scripts/` | sync, equip, doctor, report |
 | `training/` | Auto-engage and inventory notes |
 | `docs/` | Engineer HTML/PDF briefing |
 
-## First commands
+## Easy install (npx)
+
+From any app repo:
+
+```bash
+npx glorious-agent-skills equip --profile standard
+npx glorious-agent-skills inspect .
+npx glorious-agent-skills doctor
+```
+
+Local checkout (before/without npm publish):
+
+```bash
+node .\packages\glorious-cli\bin\gas.js equip "C:\path\to\app" --profile standard --pack .
+```
+
+## First commands (PowerShell)
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\doctor.ps1
@@ -435,6 +448,17 @@ node_modules/
 .cursor/skills/
 '@
 Set-Content -LiteralPath (Join-Path $OutDir '.gitignore') -Value $gi -Encoding UTF8
+
+# npx / CLI package (thin equip entrypoint)
+$cliSrc = Join-Path $Root 'packages\glorious-cli'
+if (Test-Path -LiteralPath (Join-Path $cliSrc 'package.json')) {
+  & (Join-Path $Root 'scripts\sync-glorious-cli.ps1') -OutDir $OutDir
+  if ($LASTEXITCODE -ne 0) {
+    Write-Warning "CLI sync failed; continuing export without npx package"
+  }
+} else {
+  Write-Warning "packages/glorious-cli missing; skip npx CLI sync"
+}
 
 # Engineer report
 $docs = Join-Path $OutDir 'docs'

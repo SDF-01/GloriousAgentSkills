@@ -1,5 +1,31 @@
 ---
 name: language-c
-description: C / clang systems code
+description: C ownership discipline, sanitizers, contiguous data, and measured systems performance. Use for C programs.
 ---
-Write clear C with the C standard library. Prefer one translation unit or a small set of .c/.h files. No framework download unless required. Check ownership of buffers, null termination, and error returns. Optimize with measured hot loops, not premature bit tricks. Pair with `c-pro` for deep mastery.
+
+# C
+
+## Defaults
+
+- Who allocates frees; prefer stack/arenas for short-lived data.
+- ASan/UBSan/TSan in CI for relevant targets; size_t discipline; check all syscalls.
+- No homemade string/crypto APIs; prefer vetted libs already in the project.
+- Explicit error codes; document ownership in API comments.
+
+## Load from catalog
+
+```text
+rg '"language": "c"' packs/domains/coding/catalog/practices.jsonl
+```
+
+Priority pillars: `memory-lifetime`, `security-hardening`, `data-structures`, `concurrency-parallelism`, `error-handling`.
+
+## Hot path
+
+1. Profile before changing.
+2. Contiguous arrays over pointer chasing; reduce syscalls; batch I/O.
+3. Re-measure with the same fixture sizes.
+
+## Pair with
+
+`coding-practices-catalog`, `language-optimization`, `language-cpp` when C++ interop exists.

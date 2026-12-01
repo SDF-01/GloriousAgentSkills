@@ -11,7 +11,6 @@ When the user request matches a row, open ENGAGE.md or the matching skill first,
 |---|---|
 | CAD, SolidWorks, Fusion, Fusion 360, SolidCraft, parametric part, assembly, STEP, FDM part, loft, clevis, mesh reverse | `packs/domains/cad/ENGAGE.md` + `.cursor/skills/cad/` + `.cursor/rules/cad/` |
 | Fritzing, breadboard, electronics schematic (Fritzing) | `.cursor/skills/` Fritzing / `packs/harvested/skills/Fritzing/` |
-| ERD, entity relationship, schema diagram | `packs/harvested/skills/ERD MCP/` |
 | Reverse engineer binary, REA, artifact RE | `packs/harvested/skills/Reverse Engineer Anything/` |
 | UI, UX, landing, layout, component visual, Mobbin, Figma | `.cursor/skills/ui-ux/` + `packs/domains/ui-ux/ENGAGE.md` |
 | Superpowers, brainstorm, write plan, TDD, systematic debug | `.cursor/skills/superpowers/` + `packs/domains/superpowers/ENGAGE.md` |

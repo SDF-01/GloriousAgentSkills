@@ -131,7 +131,7 @@
   <div class="pill">Primary runtime · Cursor · CAD specialties included</div>
   <h1>GloriousAgentSkills Engineer Report</h1>
   <p class="subtitle">GloriousAgentSkills by SDF-01 · Portable agent skills, rules, CAD methodology, and routing for engineers</p>
-  <div class="metric"><b>2,358</b>public skills</div>
+  <div class="metric"><b>2,356</b>public skills</div>
   <div class="metric"><b>720</b>CAD skills</div>
   <div class="metric"><b>~100</b>CAD rules</div>
   <div class="metric"><b>10</b>runtimes mapped</div>
@@ -154,9 +154,9 @@ After clone run <code>sync-cursor-live.ps1</code> <strong style="color:#e8e8ef">
 <ul><li>Full harness folder layout: packs/, scripts/, training/, reference/, plugins-mirror/</li>
 <li>All IDE/CLI live roots: .cursor, .claude, .codex, Antigravity, Gemini, Devin, Hermes, Kimi, Muse, OpenCode</li>
 <li>CAD specialty: SolidCraft (362) + SolidWorks Agent (358) skills, ~100 CAD rules, chief-engineer / mechanism / manufacturing / verification / builder agents</li>
-<li>Niche specialties: Fritzing, ERD MCP, Reverse Engineer Anything</li>
+<li>Niche specialties: Fritzing, Reverse Engineer Anything (REA)</li>
 <li>packs/domains/cad/ENGAGE.md + packs/harvested specialty README</li>
-<li>Platform + AWS + Superpowers + UI/UX + Gamedev + Coding + Robotics + Algorithms + Claude-templates catalog</li>
+<li>Platform + AWS + Superpowers (obra/superpowers) + UI/UX + Gamedev + Coding + Robotics + Algorithms + Claude-templates catalog</li>
 <li>Equip / sync / doctor / engineer-report tooling</li></ul>
 <p style="color:#e8e8ef;margin-top:16px"><strong>Excluded on purpose (personal / machine-local)</strong></p>
 <ul><li>Personal app harvested packs (Repotia, AFOQT, ATAK, Plane Seat, Bill Tracker, PACAF, …)</li>
@@ -224,12 +224,6 @@ Non-Cursor tool maps live under <code>packs/runtimes/*/adapters/</code>.
   <td><code>packs/</code> → sync → <code>.cursor/skills/</code></td>
 </tr>
 <tr>
-  <td><span class="badge" style="background:#FBBF2422;border-color:#FBBF24;color:#FBBF24">erd</span></td>
-  <td>ERD / schema diagrams</td>
-  <td class="num">2</td>
-  <td><code>packs/</code> → sync → <code>.cursor/skills/</code></td>
-</tr>
-<tr>
   <td><span class="badge" style="background:#A78BFA22;border-color:#A78BFA;color:#A78BFA">reverse-engineering</span></td>
   <td>Reverse Engineer Anything</td>
   <td class="num">5</td>
@@ -249,7 +243,7 @@ Non-Cursor tool maps live under <code>packs/runtimes/*/adapters/</code>.
 </tr>
 <tr>
   <td><span class="badge" style="background:#AB47BC22;border-color:#AB47BC;color:#AB47BC">superpowers</span></td>
-  <td>Brainstorm, plans, TDD, debug</td>
+  <td>Superpowers: brainstorm, plans, TDD, debug</td>
   <td class="num">15</td>
   <td><code>packs/</code> → sync → <code>.cursor/skills/</code></td>
 </tr>
@@ -331,10 +325,10 @@ flowchart LR
   subgraph packs [packs source of truth]
     C[canonical]
     D[domains incl cad ENGAGE]
-    H[harvested SolidCraft SolidWorks Fritzing ERD RE]
+    H[harvested SolidCraft SolidWorks Fritzing RE]
   end
   subgraph live [Generated Cursor layer]
-    CS[.cursor/skills cad electronics data RE]
+    CS[.cursor/skills cad electronics RE]
     CR[.cursor/rules incl cad]
     CA[.cursor/agents]
   end
@@ -401,8 +395,8 @@ sequenceDiagram
 <div class="use-grid">
   <div class="use-card"><h3 style="color:#22D3EE">CAD part / assembly</h3>cad ENGAGE → one catalog skill → measure / screenshot / verify</div>
   <div class="use-card"><h3 style="color:#A78BFA">Mesh reverse / RE</h3>reverse-engineering-specialist or Reverse Engineer Anything skills</div>
-  <div class="use-card"><h3 style="color:#F59E0B">Breadboard / ERD</h3>Fritzing or ERD MCP harvested skills</div>
-  <div class="use-card"><h3 style="color:#AB47BC">Plan then build</h3>superpowers: brainstorming → writing-plans → TDD</div>
+  <div class="use-card"><h3 style="color:#F59E0B">Breadboard</h3>Fritzing harvested skills</div>
+  <div class="use-card"><h3 style="color:#AB47BC">Plan then build</h3>Superpowers (obra/superpowers): brainstorming → writing-plans → TDD</div>
   <div class="use-card"><h3 style="color:#EC407A">UI feature</h3>ui-ux ENGAGE → mobbin/figma skills</div>
   <div class="use-card"><h3 style="color:#FF9900">AWS change</h3>aws ENGAGE → iam/compute/serverless</div>
   <div class="use-card"><h3 style="color:#66BB6A">Gameplay</h3>gamedev ENGAGE → engine skill</div>

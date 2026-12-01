@@ -1,85 +1,217 @@
 # GloriousAgentSkills by SDF-01
 
-**Primary runtime: Cursor.**  
-Portable agent harness: skills, rules, specialist agents, and auto-engage routing you equip into application repos. Built and driven day-to-day in **Cursor**. Other IDEs and agent CLIs are secondary live entrypoints for the same pack library.
+**Cursor-first agent harness.** Skills, rules, specialist agents, and auto-engage routing you equip into application repos.
 
 | | |
 |---|---|
-| Public skills | **~2358** (platform + domains + CAD niches + coding / robotics / algorithms + electronics / ERD / RE) |
-| CAD specialty alone | **720** SolidCraft + SolidWorks / Fusion methodology skills |
-| CAD rules | **~100** under `.cursor/rules/cad/` |
-| CAD specialist agents | chief-engineer, mechanism, manufacturing, verification, mesh reverse, builders |
+| Public skills | **~3240** across platform, domains, and CAD specialties |
+| CAD methodology | **720** skills · **~100** rules · chief-engineer / mechanism / manufacturing / verification agents |
 | Source of truth | `packs/` |
-| Live Cursor tree | `.cursor/` (`sync-cursor-live.ps1`, **do not** `-SkipHarvested`) |
-| Engineer briefing (PDF) | [`docs/GloriousAgentSkills-Engineer-Report.pdf`](docs/GloriousAgentSkills-Engineer-Report.pdf) |
+| Live Cursor tree | `.cursor/` (run `sync-cursor-live.ps1`, do **not** `-SkipHarvested`) |
+| Engineer briefing | [`docs/GloriousAgentSkills-Engineer-Report.pdf`](docs/GloriousAgentSkills-Engineer-Report.pdf) |
 | License | MIT |
 
----
-
-## What this is
-
-GloriousAgentSkills is not a SaaS product and not a Vercel app. It is the **full public harness layout**: the same folder shape as the private Agent Dev Ops control plane, minus personal app packs and machine-local runners.
-
-You get:
-
-- **CAD methodology at scale**: SolidCraft, SolidWorks, and Fusion harnesses; mechanism / manufacturing / verification agents; print, vehicle, loft, mesh-reverse, assembly, and verify skill trees.
-- **Niche specialties**: Fritzing breadboard harness, ERD / schema diagram skills, Reverse Engineer Anything workflows.
-- **Platform + product domains**: security, git, testing, deploy; AWS; UI/UX; gamedev; coding language optimization / loop / speed; robotics (Adafruit, Arduino, Pi); algorithms; Superpowers planning/TDD/debug; large specialist catalog (`claude-templates/`).
-- **Rules**: always-on guardrails, including a deep `.cursor/rules/cad/` tree.
-- **Auto-engage routing**: intent signals → open the matching `ENGAGE.md` or skill first, then act.
-- **All IDE / CLI live roots**: `.cursor`, `.claude`, `.codex`, Antigravity, Gemini, Devin, Hermes, Kimi, Muse, OpenCode, plus `packs/runtimes/`.
-- **Thin equip**: copy a profile slice into an app repo instead of dumping the entire library into every app.
-
-Open this repo (or an equipped app) in **Cursor** and work normally. The agent reads `.cursor/rules`, discovers skills, and follows routing.
+Open this repo (or an equipped app) in **Cursor**. The agent reads `.cursor/rules`, discovers skills, and follows routing.
 
 ---
 
-## CAD and specialty niches (the dense part)
+## Easy install (npx)
 
-This is the largest reusable specialty surface in the package. Personal product apps (AFOQT, Plane Seat, Bill Tracker, ATAK, …) stay private. The **methodology** ships.
+From any app repo (Node 18+):
 
-### CAD (SolidCraft + SolidWorks + Fusion)
-
-| Pack | Skills | Live after sync | Open first |
-|---|---:|---|---|
-| SolidCraft | 362 | `.cursor/skills/cad/solidcraft/` (+ `cad/fusion/` for `fusion-*`) | `packs/domains/cad/ENGAGE.md` |
-| SolidWorks Agent | 358 | `.cursor/skills/cad/solidworks/` | same |
-| CAD rules | ~100 | `.cursor/rules/cad/` | harness + construction / claims / capability |
-| CAD agents | dozen+ | `.cursor/agents/` | `chief-engineer`, `mechanism-architect`, `manufacturing-engineer`, `verification-engineer`, `cad-builder-*`, `reverse-engineering-specialist` |
-
-**Tracks (pick one per request; do not mix runners):**
-
-1. **SolidCraft** parametric solids (preferred when SolidCraft MCP / app is available).
-2. **SolidWorks** native jobs via host runner when you have it locally (runner binaries and host paths are not in this repo).
-3. **Fusion 360** live session via Fusion MCP when that server is on (`fusion-harness` first).
-
-**What the CAD trees cover (examples):**
-
-- Design harness / prompt-to-parametric / catalog rows
-- Assemblies: tree, skeleton, sequence, joints, check
-- Print / FDM fits, inserts, living hinges (when you said printed)
-- Vehicle layout, corner, wing loft / surface
-- Mesh reverse: read → reconstruct → capture / deviation
-- Theory, form, school/style, verify claims
-- Function register: action, load, interface, motion, material, acceptance
-
-**Acceptance mindset:** missing sizes stay questions. Clearance-fit pins must not overlap hole material. A green build report is not proof the open model matches the picture. Prefer measure / screenshot / verify skills.
-
-### Other niches
-
-| Niche | Skills | Live path | Use when |
-|---|---:|---|---|
-| Fritzing | 1+ | `.cursor/skills/electronics/fritzing/` | Breadboard / Fritzing schematic work |
-| ERD MCP | 2 | synced under data / ERD category | Entity-relationship / schema diagrams |
-| Reverse Engineer Anything | 5 | `.cursor/skills/reverse-engineering/` | Binary / artifact RE workflows |
-
-After clone:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\sync-cursor-live.ps1
+```bash
+npx glorious-agent-skills equip --profile standard
+npx glorious-agent-skills inspect .
+npx glorious-agent-skills doctor
 ```
 
-Do **not** pass `-SkipHarvested`. Specialty packs live under `packs/harvested/skills/{SolidCraft,SolidWorks Agent,Fritzing,ERD MCP,Reverse Engineer Anything}` and sync into `.cursor/skills/cad/` (and sibling niche folders).
+Profiles: `minimal` · `standard` · `frontend` · `fullstack` · `gamedev` · `aws` · `cad`
+
+```bash
+npx glorious-agent-skills equip . --profile gamedev --extra gdd-author,game-feel
+```
+
+The CLI is a thin installer. On first run it clones this repo into a local cache, then writes a profile into the target app’s `.cursor/`. Global install: `npm i -g glorious-agent-skills` (bins: `glorious-agent-skills`, `gas`).
+
+Local checkout without npm:
+
+```bash
+node ./packages/glorious-cli/bin/gas.js equip "C:\path\to\your-app" --profile standard --pack .
+```
+
+---
+
+## 60-second start (PowerShell, from this repo)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\doctor.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\sync-cursor-live.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\install-into-repo.ps1 `
+  -RepoPath "C:\path\to\your-app" `
+  -Profile standard
+```
+
+Then open the **app** in Cursor. For CAD-heavy work, stay in this package (or equip with CAD extras) so `.cursor/skills/cad/` and `.cursor/rules/cad/` are present.
+
+Full layout: [`START_HERE.md`](START_HERE.md) · category map: [`packs/CATEGORIES.md`](packs/CATEGORIES.md) · runtimes: [`RUNTIMES.md`](RUNTIMES.md) · CLI: [`packages/glorious-cli/README.md`](packages/glorious-cli/README.md)
+
+---
+
+## Collaborators and upstreams
+
+This harness is built with (and ships methodology for) these projects. Use their repos and sites for product install, MCP, and upstream updates. Credits belong with the upstream authors; this pack is the Cursor-oriented assembly and routing layer.
+
+| Project | Links | What lands here |
+|---|---|---|
+| **[Superpowers](https://github.com/obra/superpowers)** | [obra/superpowers](https://github.com/obra/superpowers) · [Prime Radiant](https://primeradiant.com) · Jesse Vincent | Full workflow suite under `packs/domains/superpowers/` (15 skills): `using-superpowers`, `brainstorming`, `writing-plans`, `executing-plans`, `test-driven-development`, `systematic-debugging`, `subagent-driven-development`, `dispatching-parallel-agents`, `verification-before-completion`, `requesting-code-review`, `receiving-code-review`, `using-git-worktrees`, `finishing-a-development-branch`, `writing-skills`, `diagnosing-superpowers` |
+| **[REA](https://rea.tools)** (Reverse Engineer Anything) | [morluto/rea](https://github.com/morluto/rea) · [rea.tools](https://rea.tools) | Local RE workflows and analysis skills (`packs/harvested/skills/Reverse Engineer Anything/`) |
+| **[SolidCraft](https://solidcraft.io)** | [tangency-labs/solidcraft](https://github.com/tangency-labs/solidcraft) · [solidcraft.io](https://solidcraft.io) | Parametric CAD methodology + SolidCraft / Fusion harness skills |
+| **SolidWorks / Fusion harness** | Host apps + optional Fusion MCP (local) | Parallel SolidWorks Agent skill/rule trees for native SW and live Fusion builds |
+| **[Fritzing](https://fritzing.org)** | [fritzing.org](https://fritzing.org) · [fritzing/fritzing-app](https://github.com/fritzing/fritzing-app) | Breadboard / electronics harness skill |
+| **[Cursor](https://cursor.com)** | [cursor.com](https://cursor.com) · [docs](https://docs.cursor.com) | Primary runtime: rules, skills, agents, commands, MCP |
+| **Agent Skills** | [agentskills.io](https://agentskills.io) · [Anthropic skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) | Skill format and progressive-disclosure conventions used across the pack |
+
+**Design / UI upstreams** (skills and plugins you wire beside this pack; not vendored as app code): **[Mobbin](https://mobbin.com)**, **[Figma](https://www.figma.com)** (+ Figma MCP), **superdesign**, **[shadcn](https://ui.shadcn.com)**, plus selected frontend design skill sources listed in [`packs/domains/ui-ux/ENGAGE.md`](packs/domains/ui-ux/ENGAGE.md).
+
+**Also mirrored as domains:** AWS (CDK / Bedrock / well-architected), gamedev engines, coding-language optimization, robotics (Adafruit / Arduino / Pi), algorithms, and the large specialist catalog under `claude-templates/` (consumed from Cursor; name is historical).
+
+---
+
+## Catalog by work type
+
+Browse by the job you are doing. Counts are approximate public skill totals after export. Rules live under `.cursor/rules/` (and `packs/canonical/rules/`). Open the linked `ENGAGE.md` first when one exists; auto-engage routing does the same from intent.
+
+### Software development (platform)
+
+Engineering hygiene for every app repo: security, testing, git, deploy safety, docs, shared globals.
+
+| Area | Skills (approx.) | Open first / live path |
+|---|---:|---|
+| Security | 8 | `security-*` · `.cursor/rules/security/` |
+| Testing | 7 | `testing-test-before-complete` |
+| Deployment / git | 9 | `deployment-*` · project-connections before push |
+| Backend / API | 8 | `backend-*` |
+| Database | 5 | `database-*` |
+| Documentation | 6 | `documentation-*` |
+| AI safety / eval | 8 | `ai-*` |
+| Global quality | 5 | task completion, structure, deps, content style |
+| **Platform total** | **~93** | `packs/canonical/` |
+
+### Frontend
+
+| Area | Skills (approx.) | Open first |
+|---|---:|---|
+| Frontend standards | 10 | `frontend-*` (a11y, components, motion, state, performance) |
+| Full-stack product flows | 7 | `fullstack-*` |
+| UI/UX domain | 40 | [`packs/domains/ui-ux/ENGAGE.md`](packs/domains/ui-ux/ENGAGE.md) |
+| Project profiles (Next, React, PWA, …) | 9 | `project-profile-*` |
+
+Equip profile: `frontend` or `fullstack`.
+
+### Backend and data
+
+| Area | Skills (approx.) | Open first |
+|---|---:|---|
+| API contracts / auth / validation | 8 | `backend-*` |
+| Database integrity / migrations / ORM | 5 | `database-*` |
+| Python / FastAPI | 8 | `python-*` |
+
+### Cloud (AWS)
+
+| Area | Skills | Open first |
+|---|---:|---|
+| AWS | 26 | [`packs/domains/aws/ENGAGE.md`](packs/domains/aws/ENGAGE.md) |
+
+IAM, compute, serverless, CDK, CloudFormation, Bedrock, observability, well-architected checks. Equip profile: `aws`.
+
+### CAD (SolidCraft · SolidWorks · Fusion)
+
+Largest specialty surface. Personal product apps stay private; **methodology** ships.
+
+| Pack | Skills | Rules / agents | Open first |
+|---|---:|---|---|
+| SolidCraft | 362 | shared CAD rules + agents | [`packs/domains/cad/ENGAGE.md`](packs/domains/cad/ENGAGE.md) |
+| SolidWorks Agent (SW + Fusion) | 358 | ~100 under `.cursor/rules/cad/` | same |
+| **CAD total** | **720** | chief-engineer, mechanism, manufacturing, verification, builders, mesh reverse | Pick **one** track per request |
+
+**Tracks (do not mix runners in one job):**
+
+1. **SolidCraft** parametric solids (preferred when SolidCraft MCP / app is available).
+2. **SolidWorks** native jobs via host runner when you have it locally.
+3. **Fusion 360** live session via Fusion MCP when that server is on (`fusion-harness` first).
+
+Coverage includes harness / prompt-to-parametric, assemblies, print DFM, vehicle / loft / surface, mesh reverse, theory / form / verify, and the function register (action, load, interface, motion, material, acceptance).
+
+**Acceptance:** missing sizes stay questions. Clearance-fit pins must not overlap hole material. Measure and screenshots beat a green report alone.
+
+### Electronics
+
+| Niche | Skills | Path |
+|---|---:|---|
+| Fritzing / breadboard | 1+ | `.cursor/skills/electronics/fritzing/` |
+
+### Reverse engineering
+
+| Niche | Skills | Path |
+|---|---:|---|
+| Reverse Engineer Anything (REA) | 5 | `.cursor/skills/reverse-engineering/` · upstream [morluto/rea](https://github.com/morluto/rea) |
+
+### Coding languages and agent loop
+
+| Area | Skills | Open first |
+|---|---:|---|
+| Language optimization, coding loop, speed, stdlib-first | 13 | [`packs/domains/coding/ENGAGE.md`](packs/domains/coding/ENGAGE.md) |
+
+### Robotics
+
+| Area | Skills | Open first |
+|---|---:|---|
+| Adafruit, Arduino, Pi, sense-plan-act | 7 | [`packs/domains/robotics/ENGAGE.md`](packs/domains/robotics/ENGAGE.md) |
+
+### Algorithms
+
+| Area | Skills | Open first |
+|---|---:|---|
+| Selection, pathfinding, DP, filters, concurrency, geometry | 8 | [`packs/domains/algorithms/ENGAGE.md`](packs/domains/algorithms/ENGAGE.md) |
+
+### Workflows (Superpowers)
+
+| Area | Skills | Open first |
+|---|---:|---|
+| Superpowers methodology | 15 | [`packs/domains/superpowers/ENGAGE.md`](packs/domains/superpowers/ENGAGE.md) · upstream [obra/superpowers](https://github.com/obra/superpowers) · [Prime Radiant](https://primeradiant.com) |
+
+Process skills first: `using-superpowers` → `brainstorming` / `writing-plans` → `test-driven-development` or `systematic-debugging` → `verification-before-completion`. Also: subagent-driven development, parallel agents, git worktrees, code review request/receive, finishing a branch.
+
+### Gamedev
+
+| Area | Skills | Open first |
+|---|---:|---|
+| Unity, Unreal, Godot, Roblox, web games, feel, systems | 578 | [`packs/domains/gamedev/ENGAGE.md`](packs/domains/gamedev/ENGAGE.md) |
+
+Equip profile: `gamedev`. Vendor binaries omitted; skill markdown is materialized.
+
+### Specialist catalog (Claude templates)
+
+| Area | Skills | Open first |
+|---|---:|---|
+| Deep specialist procedures | ~850 | [`packs/domains/claude-templates/ENGAGE.md`](packs/domains/claude-templates/ENGAGE.md) |
+
+Folder name is historical. Load **one** skill after the category index. Consumed from **Cursor**.
+
+---
+
+## Equip profiles
+
+| Profile | What you get | Use when |
+|---|---|---|
+| `minimal` | Pointer / routing only | You pick skills by hand |
+| `standard` | Platform hygiene, security, git, testing | Most application repos |
+| `frontend` | standard + UI/UX | Web / product UI |
+| `fullstack` | frontend + API contract skills | Full-stack apps |
+| `gamedev` | Game starter skills + specialist | Games |
+| `aws` | AWS starter skills + specialist | Cloud / CDK / IAM / serverless |
+
+See `.cursor/commands/equip.md` (`/equip`). Prefer thin equip over copying the entire library into every app.
 
 ---
 
@@ -89,101 +221,35 @@ Do **not** pass `-SkipHarvested`. Specialty packs live under `packs/harvested/sk
 |---|---|---|
 | Rules | `.cursor/rules/` (incl. `cad/`) | Always-on behavior |
 | Skills | `.cursor/skills/<category>/.../SKILL.md` | Task playbooks |
-| Agents | `.cursor/agents/` | Specialist agents (CAD + platform) |
+| Agents | `.cursor/agents/` | CAD + platform specialists |
 | Commands | `.cursor/commands/` (e.g. `/equip`) | Operator shortcuts |
 | Routing | `.cursor/rules/auto-engage-routing.mdc` | Intent → pack |
 
-Equip an application repo (recommended for daily non-CAD app work):
+**Auto-engage:** user intent → routing rule → domain `ENGAGE.md` → one `SKILL.md` + targeted rules → implement and verify.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\install-into-repo.ps1 `
-  -RepoPath "C:\path\to\your-app" `
-  -Profile standard
-```
+### Typical first opens
 
-For CAD-heavy work, open **this** package (or equip with extras that include CAD) so `.cursor/skills/cad/` and `.cursor/rules/cad/` are present. Profile choices: `.cursor/commands/equip.md`.
-
-### Install profiles
-
-| Profile | What you get | Use when |
-|---|---|---|
-| `minimal` | Pointer / routing only | You pick skills by hand |
-| `standard` | Platform hygiene, security, git, testing | Most application repos |
-| `frontend` | standard + UI/UX skills and domain rule | Web / product UI |
-| `fullstack` | frontend + API contract skills | Full-stack apps |
-| `gamedev` | Game starter skills + gamedev specialist | Unity / Unreal / Godot / Roblox / web games |
-| `aws` | AWS starter skills + aws specialist | Cloud / CDK / IAM / serverless |
-
----
-
-## Supported agent runtimes (IDEs and CLIs)
-
-Cursor is the **primary** development engine. The same pack library is wired for these additional runtimes.
-
-| Runtime | Live folder(s) | Notes |
-|---|---|---|
-| **Cursor** (primary) | `.cursor/` | Full rules + skills + agents mirror |
-| Claude Code | `.claude/`, `.claude-plugin/` | Claude-native entry; packs remain shared |
-| OpenAI Codex | `.codex/`, `.codex-plugin/`, `AGENTS.md` | Codex live config + this `AGENTS.md` |
-| Google Antigravity | `.antigravity-plugin/`, root `skills/` | Antigravity plugin surface |
-| Gemini CLI | `.gemini/` | Gemini CLI live folder |
-| Devin | `.devin-plugin/` | Devin plugin entry |
-| Hermes | `.hermes-plugin/` | Hermes plugin entry |
-| Kimi Code | `.kimi-plugin/` | Kimi plugin entry |
-| Muse | `.muse-plugin/` | Muse plugin entry |
-| OpenCode | `.opencode/` | OpenCode live folder |
-| Cross-runtime | `.agents/skills/`, root `skills/` | Thin junctions into `packs/` |
-
-See `RUNTIMES.md`. Adapters under `packs/runtimes/*/adapters/` are for non-Cursor CLIs only.
-
-> **About “Claude templates”:** that category name is a **skill catalog folder** (~850 specialized procedures). Consumed from **Cursor** via `packs/domains/claude-templates/ENGAGE.md`. Cursor remains the primary engine.
+| Intent | First open |
+|---|---|
+| CAD part / assembly / print / Fusion | `packs/domains/cad/ENGAGE.md` |
+| Fritzing / breadboard | Fritzing skill under electronics |
+| Binary / artifact RE | Reverse Engineer Anything (REA) |
+| Plan a feature | Superpowers brainstorming → writing-plans |
+| Fix a bug systematically | Superpowers systematic-debugging |
+| Ship UI / landing | `packs/domains/ui-ux/ENGAGE.md` |
+| AWS / CDK / IAM | `packs/domains/aws/ENGAGE.md` |
+| Gameplay / engine | `packs/domains/gamedev/ENGAGE.md` |
+| Language / coding loop / speed | `packs/domains/coding/ENGAGE.md` |
+| Arduino / Adafruit / Pi | `packs/domains/robotics/ENGAGE.md` |
+| Algorithm choice | `packs/domains/algorithms/ENGAGE.md` |
+| Niche specialist procedure | `packs/domains/claude-templates/ENGAGE.md` → one skill |
+| Ready to merge / deploy | `testing-test-before-complete` + `deployment-*` + `security-*` |
 
 ---
 
-## Skill inventory (public)
+## Supported runtimes
 
-| Category | Skills | Source | Open first |
-|---|---:|---|---|
-| **CAD (SolidCraft)** | **362** | `packs/harvested/skills/SolidCraft/` | `packs/domains/cad/ENGAGE.md` |
-| **CAD (SolidWorks / Fusion)** | **358** | `packs/harvested/skills/SolidWorks Agent/` | same |
-| Fritzing / electronics | 1+ | `packs/harvested/skills/Fritzing/` | Fritzing skill |
-| ERD / schema | 2 | `packs/harvested/skills/ERD MCP/` | ERD skill |
-| Reverse engineering | 5 | `packs/harvested/skills/Reverse Engineer Anything/` | RE skill |
-| Platform | 93 | `packs/canonical/` | Matching platform skill or rule |
-| AWS | 26 | `packs/domains/aws/` | `packs/domains/aws/ENGAGE.md` |
-| Superpowers | 15 | `packs/domains/superpowers/` | `packs/domains/superpowers/ENGAGE.md` |
-| UI/UX | 40 | `packs/domains/ui-ux/` | `packs/domains/ui-ux/ENGAGE.md` |
-| Gamedev | 578 | `packs/domains/gamedev/` | `packs/domains/gamedev/ENGAGE.md` |
-| Coding (lang + loop + speed) | 13 | `packs/domains/coding/` | `packs/domains/coding/ENGAGE.md` |
-| Robotics | 7 | `packs/domains/robotics/` | `packs/domains/robotics/ENGAGE.md` |
-| Algorithms | 8 | `packs/domains/algorithms/` | `packs/domains/algorithms/ENGAGE.md` |
-| Claude templates (catalog) | 850 | `packs/domains/claude-templates/` | `packs/domains/claude-templates/ENGAGE.md` |
-
-**Total: ~2358** public skills (plus CAD rules and specialist agents). Category detail: `packs/CATEGORIES.md`.
-
-### Domain brief
-
-- **CAD:** parametric parts, assemblies, print DFM, vehicle, loft/surface, mesh reverse, verify gates, Fusion harness. See `packs/domains/cad/ENGAGE.md`.
-- **Platform:** security, secrets hygiene, testing before complete, git hygiene, deployment safety, dependency control, content style, project structure.
-- **AWS:** IAM, compute, serverless, CDK, CloudFormation, Bedrock, observability, well-architected checks.
-- **Superpowers:** brainstorming, writing plans, TDD, systematic debugging, subagent-driven development.
-- **UI/UX:** landing and product UI, design systems, Mobbin/Figma/superdesign, accessibility and motion.
-- **Gamedev:** Unity, Unreal, Godot, Roblox, Phaser/Three.js, feel, VFX, systems design (vendor binaries omitted).
-- **Coding:** language optimization, agent coding loop / speed, stdlib-first, per-language tactics (`language-c` … `language-sql`). Pair with one Claude-templates `*-pro` skill when deep mastery is needed.
-- **Robotics:** generalized sense-plan-act; Arduino; Adafruit / CircuitPython; Raspberry Pi; PID; sensors/buses; actuators.
-- **Algorithms:** selection by constraints; sorting/searching; graph pathfinding (A*/Dijkstra/D*/RRT); DP; Kalman/EKF/UKF; concurrency scheduling; hashing/caching; numerical geometry.
-- **Claude templates catalog:** large specialized catalog. Load **one** skill after the category index.
-
-### What is excluded (on purpose)
-
-- Harvested **personal app** packs (Repotia, AFOQT, ATAK, Plane Seat, Bill Tracker, PACAF, DevAssist, Bishop, Project AK, TOEIC, Agent Master, …)
-- Host-only CAD runners (`swa.cmd`, private COM paths), private MCP URLs, and machine credentials
-- Domain `vendor/` trees (large third-party dumps; skill markdown is materialized)
-- Training simulators tied to personal course content
-- Engawa / Habblaud office automation
-- Secrets, `.env`, production keys
-
-Reusable CAD **skills, rules, and agents** are included. Your local SolidWorks / Fusion / SolidCraft install is still required to build on your machine.
+Cursor is primary. The same pack library is wired for Claude Code, Codex, Antigravity, Gemini CLI, Devin, Hermes, Kimi, Muse, and OpenCode. See [`RUNTIMES.md`](RUNTIMES.md).
 
 ---
 
@@ -194,56 +260,40 @@ Reusable CAD **skills, rules, and agents** are included. Your local SolidWorks /
 .codex/   .codex-plugin/        .cursor/  .devin-plugin/
 .gemini/  .hermes-plugin/       .kimi-plugin/  .muse-plugin/  .opencode/
 packs/                          ← source of truth
-  canonical/                    ← platform rules + skills
-  domains/                      ← cad, aws, ui-ux, gamedev, coding, robotics, algorithms, superpowers, claude-templates
-  harvested/                    ← SolidCraft, SolidWorks Agent, Fritzing, ERD, RE (specialty only)
-  runtimes/                     ← adapters + Claude template archive
+  canonical/                    ← platform skills + rules
+  domains/                      ← aws, ui-ux, gamedev, coding, robotics,
+                                  algorithms, superpowers, claude-templates, cad
+  harvested/                    ← SolidCraft, SolidWorks Agent, Fritzing, REA
+  runtimes/                     ← adapters + template archive
 scripts/                        ← sync, equip, doctor, report, export
-skills/                         ← Antigravity / cross-runtime skill surface
-training/  reference/  plugins-mirror/
 AGENTS.md  RUNTIMES.md  START_HERE.md
 docs/*-Engineer-Report.pdf
 ```
 
-**Auto-engage flow:** user intent → `auto-engage-routing.mdc` → domain `ENGAGE.md` → one `SKILL.md` + targeted rules → implement and verify.
+After clone, specialties sync into `.cursor/skills/cad/`, `electronics/`, `reverse-engineering/`, and sibling category folders.
 
----
+### What is excluded (on purpose)
 
-## Typical workflows (Cursor)
+- Personal app packs (AFOQT, Plane Seat, Bill Tracker, ATAK, PACAF, DevAssist, Bishop, …)
+- Host-only CAD runners, private MCP allowlists, machine credentials
+- Domain `vendor/` trees (skill markdown is materialized)
+- Engawa / Habblaud office automation
+- Secrets, `.env`, production keys
 
-| Intent | First open |
-|---|---|
-| CAD part / assembly / print / Fusion | `packs/domains/cad/ENGAGE.md` → one catalog skill |
-| Fritzing / breadboard | Fritzing harvested skill |
-| ERD / schema diagram | ERD MCP skill |
-| Binary / artifact RE | Reverse Engineer Anything |
-| Plan a feature | Superpowers brainstorming → writing-plans |
-| Fix a bug systematically | Superpowers systematic-debugging |
-| Ship UI / landing | `packs/domains/ui-ux/ENGAGE.md` |
-| AWS / CDK / IAM | `packs/domains/aws/ENGAGE.md` |
-| Gameplay / engine work | `packs/domains/gamedev/ENGAGE.md` |
-| Language optimization / coding loop / speed | `packs/domains/coding/ENGAGE.md` |
-| Arduino / Adafruit / Pi / robotics | `packs/domains/robotics/ENGAGE.md` |
-| Algorithm choice / pathfinding / filters | `packs/domains/algorithms/ENGAGE.md` |
-| Niche specialist procedure | `packs/domains/claude-templates/ENGAGE.md` → one category skill |
-| Ready to merge / deploy | testing-test-before-complete + deployment-* + security-* |
+Your local SolidWorks / Fusion / SolidCraft / REA install is still required to drive those tools on your machine.
 
 ---
 
 ## Engineer report
 
-Black-background printable briefing:
-
 - HTML: `docs/GloriousAgentSkills-Engineer-Report.html`
 - PDF: `docs/GloriousAgentSkills-Engineer-Report.pdf`
-
-Regenerate after inventory changes:
 
 ```powershell
 python .\scripts\build-glorious-report.py --out-dir .\docs
 ```
 
-Or refresh the whole public export from the private harness:
+Refresh the public tree from the private harness:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\export-glorious-agent-skills.ps1 -Force
@@ -264,3 +314,5 @@ powershell -ExecutionPolicy Bypass -File .\scripts\export-glorious-agent-skills.
 ## License
 
 MIT. See `LICENSE`.
+
+Upstream projects keep their own licenses (Superpowers MIT; see REA, SolidCraft, and Fritzing repos for theirs).

@@ -1,39 +1,50 @@
-# Coding domain (language optimization, logic, loop, speed)
+# Coding domain
 
-Use when writing or speeding up application code, choosing a language path, tightening hot loops, or optimizing the agent coding loop itself.
+Use for language optimization, coding-loop speed, stdlib-first choices, and
+**efficient code design** across languages.
 
-## When to open this first
+## Open first
 
-User mentions language optimization, hot path, loop performance, coding speed, agent coding loop, stdlib-first, C/C++/Rust/Go/Python/C#/Java/TypeScript/SQL performance, profiling, or "make the code faster."
-
-## Load order
-
-1. This file.
-2. For **agent turn speed**: `coding-loop-speed`, then `coding-verify-loop`.
-3. For **runtime performance**: `language-optimization`, then the matching `language-*` skill.
-4. For deep language mastery, also open one Claude-templates `*-pro` skill (`python-pro`, `rust-pro`, `cpp-pro`, `c-pro`, `golang-pro`, `csharp-pro`, `typescript-pro`, `sql-pro`) via `packs/domains/claude-templates/ENGAGE.md`. Load **one** pro skill only.
-5. For algorithm choice inside a hot path, open `packs/domains/algorithms/ENGAGE.md` and one algorithm skill.
+1. This file
+2. `skills/coding-practices-catalog/SKILL.md` (1,500 practices in `catalog/practices.jsonl`)
+3. One `language-*` skill for the active language
+4. `skills/language-optimization/SKILL.md` when the code is correct but slow
+5. `packs/domains/algorithms/ENGAGE.md` before micro-tuning syntax
 
 ## Skills in this domain
 
-| Skill | Use when |
+| Skill | When |
 |---|---|
-| `coding-loop-speed` | Agent turn loop: plan, parallel tools, early verify, stop rules |
-| `coding-verify-loop` | Fix → re-check cycle; do not thrash |
-| `language-optimization` | Hot paths, complexity, profiling, memory |
-| `stdlib-first` | Prefer language stdlib over new packages |
-| `language-c` | C / clang |
-| `language-cpp` | C++ |
-| `language-rust` | Rust |
-| `language-go` | Go |
-| `language-python` | Python |
-| `language-csharp` | C# / .NET |
-| `language-java` | Java |
-| `language-typescript` | TypeScript / JavaScript |
-| `language-sql` | SQL query shape and indexes |
+| `coding-practices-catalog` | Load best practices by language + pillar |
+| `coding-loop-speed` | Faster agent coding loops |
+| `coding-verify-loop` | Verify before claiming done |
+| `language-optimization` | Hot-path speedups (measure first) |
+| `stdlib-first` | Prefer stdlib over new deps |
+| `language-c` / `language-cpp` / `language-rust` / `language-go` | Systems languages |
+| `language-python` / `language-csharp` / `language-java` | Managed languages |
+| `language-typescript` / `language-sql` | Web/types and data |
+
+## Catalog (1,500 practices)
+
+- Taxonomy: `catalog/taxonomy.yaml`
+- Data: `catalog/practices.jsonl` (BP-0001 … BP-1500)
+- Index: `catalog/INDEX.md`
+- Regenerator: `scripts/generate-coding-practices.py`
+
+Matrix: **25 languages × 15 pillars × 4 levels** (foundation, idiom, hotpath, antipattern).
+
+## Method (non-negotiable)
+
+1. **Correctness first** (types, tests, contracts).
+2. **Measure** before hotpath changes.
+3. **Algorithm** before micro-syntax (`algorithms` domain).
+4. **Stdlib first**; justify new dependencies.
+5. **Refuse antipatterns** from the catalog.
+6. **Re-measure**; keep only real metric wins.
 
 ## Do not
 
-- Do not install every language skill into every repo.
-- Do not add dependencies to dodge a small stdlib solution.
-- Do not claim performance wins without a measurement (benchmark, profiler, or complexity argument).
+- Do not install all 1,500 practices as always-on SKILL.md files
+- Do not optimize cold code
+- Do not invent crypto, concurrency, or SQL without catalog + canonical security skills
+- Do not skip `measure` fields on performance claims

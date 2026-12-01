@@ -13,11 +13,10 @@ PUBLIC_COUNTS = {
     "cad-solidcraft": ("CAD · SolidCraft methodology", 362, "#22D3EE"),
     "cad-solidworks": ("CAD · SolidWorks / Fusion methodology", 358, "#38BDF8"),
     "electronics": ("Fritzing / electronics harness", 1, "#F59E0B"),
-    "erd": ("ERD / schema diagrams", 2, "#FBBF24"),
     "reverse-engineering": ("Reverse Engineer Anything", 5, "#A78BFA"),
     "platform": ("Platform standards", 93, "#4FC3F7"),
     "aws": ("AWS / Bedrock / CDK", 26, "#FF9900"),
-    "superpowers": ("Brainstorm, plans, TDD, debug", 15, "#AB47BC"),
+    "superpowers": ("Superpowers: brainstorm, plans, TDD, debug", 15, "#AB47BC"),
     "ui-ux": ("UI / UX / landing / design tools", 40, "#EC407A"),
     "gamedev": ("Unity, Unreal, Godot, Roblox, web games", 578, "#66BB6A"),
     "coding": ("Language optimization, coding loop, speed", 13, "#29B6F6"),
@@ -48,9 +47,9 @@ INCLUDED_PUBLIC = [
     "Full harness folder layout: packs/, scripts/, training/, reference/, plugins-mirror/",
     "All IDE/CLI live roots: .cursor, .claude, .codex, Antigravity, Gemini, Devin, Hermes, Kimi, Muse, OpenCode",
     "CAD specialty: SolidCraft (362) + SolidWorks Agent (358) skills, ~100 CAD rules, chief-engineer / mechanism / manufacturing / verification / builder agents",
-    "Niche specialties: Fritzing, ERD MCP, Reverse Engineer Anything",
+    "Niche specialties: Fritzing, Reverse Engineer Anything (REA)",
     "packs/domains/cad/ENGAGE.md + packs/harvested specialty README",
-    "Platform + AWS + Superpowers + UI/UX + Gamedev + Coding + Robotics + Algorithms + Claude-templates catalog",
+    "Platform + AWS + Superpowers (obra/superpowers) + UI/UX + Gamedev + Coding + Robotics + Algorithms + Claude-templates catalog",
     "Equip / sync / doctor / engineer-report tooling",
 ]
 
@@ -341,10 +340,10 @@ flowchart LR
   subgraph packs [packs source of truth]
     C[canonical]
     D[domains incl cad ENGAGE]
-    H[harvested SolidCraft SolidWorks Fritzing ERD RE]
+    H[harvested SolidCraft SolidWorks Fritzing RE]
   end
   subgraph live [Generated Cursor layer]
-    CS[.cursor/skills cad electronics data RE]
+    CS[.cursor/skills cad electronics RE]
     CR[.cursor/rules incl cad]
     CA[.cursor/agents]
   end
@@ -397,8 +396,8 @@ sequenceDiagram
 <div class="use-grid">
   <div class="use-card"><h3 style="color:#22D3EE">CAD part / assembly</h3>cad ENGAGE → one catalog skill → measure / screenshot / verify</div>
   <div class="use-card"><h3 style="color:#A78BFA">Mesh reverse / RE</h3>reverse-engineering-specialist or Reverse Engineer Anything skills</div>
-  <div class="use-card"><h3 style="color:#F59E0B">Breadboard / ERD</h3>Fritzing or ERD MCP harvested skills</div>
-  <div class="use-card"><h3 style="color:#AB47BC">Plan then build</h3>superpowers: brainstorming → writing-plans → TDD</div>
+  <div class="use-card"><h3 style="color:#F59E0B">Breadboard</h3>Fritzing harvested skills</div>
+  <div class="use-card"><h3 style="color:#AB47BC">Plan then build</h3>Superpowers (obra/superpowers): brainstorming → writing-plans → TDD</div>
   <div class="use-card"><h3 style="color:#EC407A">UI feature</h3>ui-ux ENGAGE → mobbin/figma skills</div>
   <div class="use-card"><h3 style="color:#FF9900">AWS change</h3>aws ENGAGE → iam/compute/serverless</div>
   <div class="use-card"><h3 style="color:#66BB6A">Gameplay</h3>gamedev ENGAGE → engine skill</div>

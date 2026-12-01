@@ -1,0 +1,42 @@
+{
+  "name": "glorious-agent-skills",
+  "version": "0.1.0",
+  "description": "CLI to install and equip the GloriousAgentSkills harness into any repo (npx-friendly).",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "glorious-agent-skills": "./bin/gas.js",
+    "gas": "./bin/gas.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SDF-01/GloriousAgentSkills.git",
+    "directory": "packages/glorious-cli"
+  },
+  "homepage": "https://github.com/SDF-01/GloriousAgentSkills#readme",
+  "bugs": {
+    "url": "https://github.com/SDF-01/GloriousAgentSkills/issues"
+  },
+  "keywords": [
+    "cursor",
+    "agent-skills",
+    "claude",
+    "codex",
+    "equip",
+    "harness",
+    "npx"
+  ],
+  "scripts": {
+    "start": "node ./bin/gas.js",
+    "test": "node --test ./test/*.test.js"
+  }
+}

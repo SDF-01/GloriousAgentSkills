@@ -34,7 +34,8 @@ Full map: `RUNTIMES.md`. Adapters under `packs/runtimes/*/adapters/` are for non
 | Platform rules and skills | `packs/canonical/` |
 | Domain playbooks | `packs/domains/*/ENGAGE.md` |
 | CAD methodology | `packs/domains/cad/ENGAGE.md`, `packs/harvested/skills/{SolidCraft,SolidWorks Agent}/`, `.cursor/rules/cad/` |
-| Fritzing / ERD / RE | `packs/harvested/skills/{Fritzing,ERD MCP,Reverse Engineer Anything}/` |
+| Fritzing / RE | `packs/harvested/skills/{Fritzing,Reverse Engineer Anything}/` |
+| Superpowers workflows | `packs/domains/superpowers/ENGAGE.md` |
 | Live Cursor tree (after sync) | `.cursor/skills/`, `.cursor/rules/` |
 | Category counts | `packs/CATEGORIES.md` |
 | Equip command | `.cursor/commands/equip.md` |

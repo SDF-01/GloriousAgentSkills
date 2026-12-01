@@ -1,0 +1,138 @@
+# Coding Best-Practices Taxonomy (PhD-grade)
+# Target: ~1,500 curated practices in practices.jsonl
+# Load via skill: coding-practices-catalog (never install all as always-on skills)
+
+version: 1
+goal_count: 1500
+updated: "2026-05-01"
+
+# Design rule: catalog entries are atomic; hub skills load slices by language/pillar.
+# Do NOT sync 1,500 SKILL.md files into every repo install.
+
+pillars:
+  - id: complexity-algorithms
+    title: Complexity and Algorithms
+    focus: asymptotic choice, hot-path algorithm selection, avoid premature micro-opts
+  - id: memory-lifetime
+    title: Memory and Lifetime
+    focus: allocation, ownership, GC pressure, arenas, stack vs heap
+  - id: concurrency-parallelism
+    title: Concurrency and Parallelism
+    focus: races, locks, channels, async, work-stealing, false sharing
+  - id: io-networking
+    title: I/O and Networking
+    focus: batching, buffering, backpressure, timeouts, connection reuse
+  - id: api-contracts
+    title: API and Contracts
+    focus: boundaries, versioning, idempotency, schema evolution, errors as data
+  - id: type-safety
+    title: Type Safety and Invariants
+    focus: types at boundaries, nullability, newtypes, parse don't validate
+  - id: error-handling
+    title: Error Handling
+    focus: fail closed, typed errors, retry policy, panic vs recover
+  - id: testing-verification
+    title: Testing and Verification
+    focus: property tests, contracts, fuzz, golden, mutation, CI gates
+  - id: observability
+    title: Observability
+    focus: metrics, traces, structured logs, SLOs, cardinality control
+  - id: security-hardening
+    title: Security Hardening
+    focus: injection, secrets, authz, crypto misuse, supply chain
+  - id: data-structures
+    title: Data Structures
+    focus: locality, cache-friendly layouts, right container, SoA vs AoS
+  - id: architecture-design
+    title: Architecture and Design
+    focus: coupling, boundaries, patterns with cost, modularity
+  - id: tooling-build
+    title: Tooling and Build
+    focus: linters, formatters, package managers, reproducible builds
+  - id: refactoring-evolution
+    title: Refactoring and Evolution
+    focus: strangler, parallel change, safe rename, dead code removal
+  - id: resource-efficiency
+    title: Resource Efficiency
+    focus: CPU, energy, latency budgets, cold start, binary size
+
+languages:
+  - id: universal
+    title: Language-agnostic
+  - id: c
+    title: C
+  - id: cpp
+    title: C++
+  - id: rust
+    title: Rust
+  - id: go
+    title: Go
+  - id: python
+    title: Python
+  - id: csharp
+    title: C#
+  - id: java
+    title: Java
+  - id: typescript
+    title: TypeScript
+  - id: javascript
+    title: JavaScript
+  - id: sql
+    title: SQL
+  - id: kotlin
+    title: Kotlin
+  - id: swift
+    title: Swift
+  - id: zig
+    title: Zig
+  - id: elixir
+    title: Elixir
+  - id: ruby
+    title: Ruby
+  - id: php
+    title: PHP
+  - id: scala
+    title: Scala
+  - id: haskell
+    title: Haskell
+  - id: lua
+    title: Lua
+  - id: shell
+    title: Shell / Bash
+  - id: wasm
+    title: WebAssembly
+  - id: dart
+    title: Dart
+  - id: ocaml
+    title: OCaml
+  - id: fortran
+    title: Fortran
+
+levels:
+  - foundation   # must-know
+  - idiom        # language-native style
+  - hotpath      # measured performance
+  - antipattern  # what to refuse
+  - verify       # how to prove it
+
+# Coverage matrix intent: languages × pillars × ~4 depth slots ≈ 1,500
+matrix:
+  practices_per_language_pillar: 4
+  formula: "len(languages) * len(pillars) * practices_per_language_pillar"
+  expected: 1500
+
+sources_of_truth:
+  - "ISO/IEC 25010 quality model (performance, security, maintainability)"
+  - "Clean Architecture / Hexagonal boundary rules (cost-aware)"
+  - "GoF + enterprise + cloud patterns (SWPatterns-class catalogs)"
+  - "Language official style guides (Rust API guidelines, Effective Go, PEP 8/484, C++ Core Guidelines, Effective Java, TS handbook)"
+  - "Measure-then-optimize: profilers before rewrites"
+  - "OWASP ASVS / crypto engineering antifragility"
+  - "packs/domains/algorithms and packs/canonical security/testing skills"
+
+gap_map_baseline_2026_05:
+  coding_domain_skills_before: 13
+  algorithms_domain_skills: 8
+  canonical_platform_skills: 93
+  language_skills_were: "thin stubs (~200-300B)"
+  target: "1,500 catalog practices + deepened language hubs + routing skill"

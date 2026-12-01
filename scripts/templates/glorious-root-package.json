@@ -1,0 +1,37 @@
+{
+  "name": "glorious-agent-skills",
+  "version": "0.1.0",
+  "description": "GloriousAgentSkills harness + equip CLI. Prefer `npm publish` from packages/glorious-cli for a thin npx install.",
+  "license": "MIT",
+  "bin": {
+    "glorious-agent-skills": "./packages/glorious-cli/bin/gas.js",
+    "gas": "./packages/glorious-cli/bin/gas.js"
+  },
+  "files": [
+    "packages/glorious-cli/bin",
+    "packages/glorious-cli/src",
+    "packages/glorious-cli/README.md",
+    "packages/glorious-cli/LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SDF-01/GloriousAgentSkills.git"
+  },
+  "homepage": "https://github.com/SDF-01/GloriousAgentSkills#readme",
+  "scripts": {
+    "equip": "node ./packages/glorious-cli/bin/gas.js equip",
+    "doctor": "node ./packages/glorious-cli/bin/gas.js doctor",
+    "test": "node --test ./packages/glorious-cli/test/*.test.js"
+  },
+  "keywords": [
+    "cursor",
+    "agent-skills",
+    "equip",
+    "npx",
+    "claude",
+    "codex"
+  ]
+}
