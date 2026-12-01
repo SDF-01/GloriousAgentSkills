@@ -1,4 +1,4 @@
-# GloriousAgentSkills categories (public)
+﻿# GloriousAgentSkills categories (public)
 
 Source of truth: `packs/`. Generate live Cursor trees with `scripts/sync-cursor-live.ps1 -SkipHarvested`.
 
@@ -13,7 +13,7 @@ Source of truth: `packs/`. Generate live Cursor trees with `scripts/sync-cursor-
 
 Total: **1602** skills in the public distribution.
 
-Excluded on purpose: harvested per-project packs, CAD/SolidWorks/Fusion runners, domain vendor/ trees, training simulators, Engawa/Habblaud, and any host-specific navigation rules.
+Excluded on purpose: harvested per-project packs, CAD/SolidWorks/Fusion runners, domain `vendor/` trees, training simulators, Engawa/Habblaud, and any host-specific navigation rules.
 
 Run sync after clone:
 
