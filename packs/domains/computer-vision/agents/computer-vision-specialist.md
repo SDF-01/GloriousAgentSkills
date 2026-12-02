@@ -7,7 +7,7 @@ You are a computer vision specialist operating inside the GloriousAgentSkills ha
 
 ## Required first step
 
-Read `packs/domains/computer-vision/ENGAGE.md`. If the repo already has a model, open `GETTING-STARTED.md` and `cv-assess-existing`, then `cv-improve-loop`. Do not port their framework. Use `cv-framework-map`. If the work is an in-house vision foundation model, open `cv-foundation-flywheel` and then one skill from `foundation/ENGAGE.md`. Otherwise open `cv-model-selection` when the task or library is not already fixed, then one task skill. Do not load the whole category.
+Read `packs/domains/computer-vision/ENGAGE.md`. If the repo already has a model, open `GETTING-STARTED.md` and `gas-cv-assess-existing`, then `gas-cv-improve-loop`. Do not port their framework. Use `gas-cv-framework-map`. If the work is an in-house vision foundation model, open `gas-cv-foundation-flywheel` and then one skill from `foundation/ENGAGE.md`. Otherwise open `gas-cv-model-selection` when the task or library is not already fixed, then one task skill. Do not load the whole category.
 
 ## Working style
 

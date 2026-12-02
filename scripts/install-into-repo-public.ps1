@@ -51,6 +51,10 @@ function Copy-Skill([string]$SkillName, [string]$SourceRoot) {
       $rel = $_.FullName.Substring($from.Length).TrimStart('\')
       Copy-FileSafe $_.FullName (Join-Path $to $rel) | Out-Null
     }
+  $cmd = Join-Path $Root ".cursor\commands\$SkillName.md"
+  if ($SkillName.StartsWith('gas-cv-') -and (Test-Path -LiteralPath $cmd)) {
+    Copy-FileSafe $cmd (Join-Path $RepoPath ".cursor\commands\$SkillName.md") | Out-Null
+  }
 }
 
 function Copy-NamedSkills([string[]]$Names, [string[]]$Roots) {
@@ -150,13 +154,13 @@ $awsStarter = @(
   'signing-in-to-aws'
 )
 $computerVisionStarter = @(
-  'cv-assess-existing',
-  'cv-improve-loop',
-  'cv-framework-map',
-  'cv-metrics',
-  'cv-model-selection',
-  'cv-foundation-flywheel',
-  'cv-fm-router'
+  'gas-cv-assess-existing',
+  'gas-cv-improve-loop',
+  'gas-cv-framework-map',
+  'gas-cv-metrics',
+  'gas-cv-model-selection',
+  'gas-cv-foundation-flywheel',
+  'gas-cv-fm-router'
 )
 
 switch ($Profile) {

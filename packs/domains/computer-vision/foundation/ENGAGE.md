@@ -10,23 +10,23 @@ User mentions a foundation model, pretraining, MAE, DINO, DINOv2-style training,
 
 ## One iteration
 
-Open `cv-foundation-flywheel` and follow it. It points at the skill for each step. Do not start a cluster job from this file alone.
+Open `gas-cv-foundation-flywheel` and follow it. It points at the skill for each step. Do not start a cluster job from this file alone.
 
 ## Skills
 
 | Order | Skill | Step |
 |---|---|---|
-| 0 | `cv-fm-router` | Which skill, if the flywheel is not the ask |
-| 1 | `cv-fm-architecture` | Family, repo, compute cap |
-| 2 | `cv-fm-data-sourcing` | License ledger and allowed downloads |
-| 3 | `cv-fm-data-curation` | Dedup, quality, safety filters, mixture |
-| 4 | `cv-fm-data-shards` | WebDataset version |
-| 5 | `cv-fm-pretraining` | Objective and official recipe |
-| 6 | `cv-fm-distributed-train` | Launch, checkpoint, resume |
-| 7 | `cv-fm-evaluation` | Gates and model card |
-| 8 | `cv-fm-adaptation` | Probe, head, LoRA, or distill |
-| 9 | `cv-fm-embeddings-platform` | Serve vectors |
-| 10 | `cv-fm-continuous-training` | Failures, registry, shadow, drift |
+| 0 | `gas-cv-fm-router` | Which skill, if the flywheel is not the ask |
+| 1 | `gas-cv-fm-architecture` | Family, repo, compute cap |
+| 2 | `gas-cv-fm-data-sourcing` | License ledger and allowed downloads |
+| 3 | `gas-cv-fm-data-curation` | Dedup, quality, safety filters, mixture |
+| 4 | `gas-cv-fm-data-shards` | WebDataset version |
+| 5 | `gas-cv-fm-pretraining` | Objective and official recipe |
+| 6 | `gas-cv-fm-distributed-train` | Launch, checkpoint, resume |
+| 7 | `gas-cv-fm-evaluation` | Gates and model card |
+| 8 | `gas-cv-fm-adaptation` | Probe, head, LoRA, or distill |
+| 9 | `gas-cv-fm-embeddings-platform` | Serve vectors |
+| 10 | `gas-cv-fm-continuous-training` | Failures, registry, shadow, drift |
 
 Downstream boxes, masks, and OCR still use the parent task skills. This sub-pack does not reimplement YOLO.
 
@@ -36,4 +36,4 @@ Downstream boxes, masks, and OCR still use the parent task skills. This sub-pack
 - The first run is a small proxy on data you may use. Web-scale is a later iteration that survived the gates.
 - Every promoted checkpoint has a data version, a code commit, and an eval file. A folder of weights is not a release.
 - Do not invent loss curves, ImageNet scores, or dollar costs. Measure step time and read the invoice.
-- People, NSFW, and document images are filtered or redacted before they enter pretraining. Face embeddings for identity are `cv-faces`, and only when that skill's limits allow it.
+- People, NSFW, and document images are filtered or redacted before they enter pretraining. Face embeddings for identity are `gas-cv-faces`, and only when that skill's limits allow it.

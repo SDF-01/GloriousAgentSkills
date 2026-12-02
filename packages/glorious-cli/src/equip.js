@@ -59,13 +59,13 @@ const AWS_STARTER = [
 ];
 
 const COMPUTER_VISION_STARTER = [
-  'cv-assess-existing',
-  'cv-improve-loop',
-  'cv-framework-map',
-  'cv-metrics',
-  'cv-model-selection',
-  'cv-foundation-flywheel',
-  'cv-fm-router',
+  'gas-cv-assess-existing',
+  'gas-cv-improve-loop',
+  'gas-cv-framework-map',
+  'gas-cv-metrics',
+  'gas-cv-model-selection',
+  'gas-cv-foundation-flywheel',
+  'gas-cv-fm-router',
 ];
 
 const CANONICAL_RULE_NAMES = new Set([
@@ -137,7 +137,7 @@ function findSkillDir(skillName, sourceRoot) {
   return null;
 }
 
-function copySkill(skillName, sourceRoot, repoPath, force) {
+function copySkill(skillName, sourceRoot, repoPath, force, packRoot) {
   const from = findSkillDir(skillName, sourceRoot);
   if (!from) {
     console.log(`missing skill ${skillName}`);
@@ -150,9 +150,19 @@ function copySkill(skillName, sourceRoot, repoPath, force) {
     const rel = path.relative(from, file);
     copyFileSafe(file, path.join(toRoot, rel), force);
   }
+  if (packRoot && String(skillName).startsWith('gas-cv-')) {
+    const cmd = path.join(packRoot, '.cursor', 'commands', `${skillName}.md`);
+    if (exists(cmd)) {
+      copyFileSafe(
+        cmd,
+        path.join(repoPath, '.cursor', 'commands', `${skillName}.md`),
+        force
+      );
+    }
+  }
 }
 
-function copyNamedSkills(names, roots, repoPath, force) {
+function copyNamedSkills(names, roots, repoPath, force, packRoot) {
   for (const name of names) {
     let source = null;
     for (const rootDir of roots) {
@@ -166,7 +176,7 @@ function copyNamedSkills(names, roots, repoPath, force) {
       console.log(`missing skill ${name}`);
       continue;
     }
-    copySkill(name, source, repoPath, force);
+    copySkill(name, source, repoPath, force, packRoot);
   }
 }
 
@@ -268,14 +278,15 @@ Re-run equip after updating the pack.
     case 'minimal':
       break;
     case 'standard':
-      copyNamedSkills(STANDARD_SKILLS, [canonicalSkills], target, force);
+      copyNamedSkills(STANDARD_SKILLS, [canonicalSkills], target, force, packRoot);
       break;
     case 'frontend':
       copyNamedSkills(
         [...STANDARD_SKILLS, ...FRONTEND_SKILLS],
         [uiSkills, canonicalSkills],
         target,
-        force
+        force,
+        packRoot
       );
       break;
     case 'fullstack':
@@ -283,7 +294,8 @@ Re-run equip after updating the pack.
         [...STANDARD_SKILLS, ...FRONTEND_SKILLS, ...FULLSTACK_SKILLS],
         [uiSkills, canonicalSkills],
         target,
-        force
+        force,
+        packRoot
       );
       break;
     case 'gamedev':
@@ -291,7 +303,8 @@ Re-run equip after updating the pack.
         [...STANDARD_SKILLS, ...GAMEDEV_SKILLS],
         [gameSkills, canonicalSkills],
         target,
-        force
+        force,
+        packRoot
       );
       copyFileSafe(
         path.join(packRoot, 'packs', 'domains', 'gamedev', 'rules', 'gamedev-domain.mdc'),
@@ -316,7 +329,8 @@ Re-run equip after updating the pack.
         [...STANDARD_SKILLS, ...AWS_STARTER],
         [awsSkills, canonicalSkills],
         target,
-        force
+        force,
+        packRoot
       );
       copyFileSafe(
         path.join(packRoot, 'packs', 'domains', 'aws', 'rules', 'aws-domain.mdc'),
@@ -330,7 +344,7 @@ Re-run equip after updating the pack.
       );
       break;
     case 'cad': {
-      copyNamedSkills(STANDARD_SKILLS, [canonicalSkills], target, force);
+      copyNamedSkills(STANDARD_SKILLS, [canonicalSkills], target, force, packRoot);
       const cadBridge = `---
 description: CAD work should use GloriousAgentSkills CAD skill categories
 alwaysApply: true
@@ -371,7 +385,8 @@ Do not copy the full CAD skill trees into this app unless you need them offline.
         [...STANDARD_SKILLS, ...COMPUTER_VISION_STARTER],
         [cvDomain, canonicalSkills],
         target,
-        force
+        force,
+        packRoot
       );
       copyFileSafe(
         path.join(
@@ -442,14 +457,15 @@ Do not copy the full CAD skill trees into this app unless you need them offline.
         path.join(packRoot, '.cursor', 'skills'),
       ],
       target,
-      force
+      force,
+      packRoot
     );
   }
 
   if (allComputerVision) {
     const allNames = listComputerVisionSkills(packRoot);
     console.log(`All computer-vision skills (${allNames.length})`);
-    copyNamedSkills(allNames, [cvDomain], target, force);
+    copyNamedSkills(allNames, [cvDomain], target, force, packRoot);
     copyFileSafe(
       path.join(cvDomain, 'GETTING-STARTED.md'),
       path.join(target, '.cursor', 'computer-vision', 'GETTING-STARTED.md'),
@@ -458,7 +474,7 @@ Do not copy the full CAD skill trees into this app unless you need them offline.
   }
 
   if (profile !== 'minimal') {
-    copyCanonicalRules(packRoot, target, force);
+    copyCanonicalRules(packRoot, target, force, packRoot);
     const engage = path.join(packRoot, '.cursor', 'rules', 'auto-engage-routing.mdc');
     if (exists(engage)) {
       copyFileSafe(

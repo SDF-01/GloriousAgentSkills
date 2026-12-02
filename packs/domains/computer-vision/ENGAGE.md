@@ -8,46 +8,48 @@ User mentions computer vision, OpenCV, YOLO, Ultralytics, Detectron2, MMDetectio
 
 Robot control loops, GPIO, and motor safety stay in `packs/domains/robotics/ENGAGE.md`. Algorithm choice that is not a vision model stays in `packs/domains/algorithms/ENGAGE.md`. Hot-path language tuning stays in `packs/domains/coding/ENGAGE.md`.
 
+Invoke a skill with `/gas-cv-<topic>`. The command file is `.cursor/commands/gas-cv-<topic>.md`. The skill folder and frontmatter `name` are the same string without the slash.
+
 ## Load order
 
 1. This file. Teammates with a repo already: `GETTING-STARTED.md`.
-2. An existing model or pipeline: `cv-assess-existing`, then `cv-improve-loop`, then one skill from `improve/ENGAGE.md`. Use `cv-framework-map` so the change stays in their stack.
-3. Building or continuing an in-house encoder: `cv-foundation-flywheel`, then one skill from `foundation/ENGAGE.md`. Do not load the whole sub-pack.
-4. A new task on a public library: `cv-model-selection`, then one task skill.
-5. `cv-training` and `cv-metrics` when weights will be fit or scored.
-6. `cv-export-runtimes` then `cv-edge-deploy` or `cv-model-serving` when a task model leaves the notebook.
-7. `cv-performance` after a measured baseline, not before.
+2. An existing model or pipeline: `gas-cv-assess-existing`, then `gas-cv-improve-loop`, then one skill from `improve/ENGAGE.md`. Use `gas-cv-framework-map` so the change stays in their stack.
+3. Building or continuing an in-house encoder: `gas-cv-foundation-flywheel`, then one skill from `foundation/ENGAGE.md`. Do not load the whole sub-pack.
+4. A new task on a public library: `gas-cv-model-selection`, then one task skill.
+5. `gas-cv-training` and `gas-cv-metrics` when weights will be fit or scored.
+6. `gas-cv-export-runtimes` then `gas-cv-edge-deploy` or `gas-cv-model-serving` when a task model leaves the notebook.
+7. `gas-cv-performance` after a measured baseline, not before.
 
 ## Skills
 
 | Skill | Use when |
 |---|---|
-| `cv-model-selection` | Picking a library or open model for a vision task |
-| `cv-system-architecture` | Scaffolding a train, infer, and serve project |
-| `cv-io-preprocess` | Image or video I/O, color, resize, normalize, Kornia |
-| `cv-realtime-camera` | Webcam, RTSP, or file streams with bounded latency |
-| `cv-opencv` | Filters, features, contours, calibration, geometry |
-| `cv-labeling` | CVAT, Label Studio, or Roboflow labeling |
-| `cv-dataset-formats` | COCO, YOLO, VOC layouts and conversion |
-| `cv-augmentation` | Albumentations pipelines, including boxes and masks |
-| `cv-training` | Fine-tuning, transfer learning, hyperparameters, experiment logs |
-| `cv-metrics` | IoU, mAP, mIoU, and classification metrics |
-| `cv-classification` | timm or torchvision image classification |
-| `cv-detection` | Boxes: Ultralytics YOLO, Detectron2, MMDetection, Grounding DINO |
-| `cv-segmentation` | Semantic or instance masks, including SAM 2 |
-| `cv-pose` | Keypoints and skeletons, YOLO pose or MediaPipe Tasks |
-| `cv-ocr` | PaddleOCR, EasyOCR, or Tesseract |
-| `cv-faces` | Face detection or recognition on data the operator may use |
-| `cv-tracking` | Multi-object tracking with supervision and ByteTrack |
-| `cv-depth-pointcloud` | Monocular depth and Open3D point clouds |
-| `cv-vision-language` | CLIP, OpenCLIP, DINOv2, and vision-language models |
-| `cv-export-runtimes` | ONNX, TensorRT, OpenVINO, CoreML, TFLite, quantization |
-| `cv-edge-deploy` | Raspberry Pi or NVIDIA Jetson deployment |
-| `cv-model-serving` | HTTP or Triton inference service |
-| `cv-performance` | Latency, throughput, and profiling after a baseline |
-| `cv-foundation-flywheel` | One full iteration of the in-house foundation loop |
-| `cv-assess-existing` | Audit a model the team already has, and write a plan |
-| `cv-improve-loop` | One measure, hypothesize, experiment, evaluate, ship, monitor cycle |
+| `gas-cv-model-selection` | Picking a library or open model for a vision task |
+| `gas-cv-system-architecture` | Scaffolding a train, infer, and serve project |
+| `gas-cv-io-preprocess` | Image or video I/O, color, resize, normalize, Kornia |
+| `gas-cv-realtime-camera` | Webcam, RTSP, or file streams with bounded latency |
+| `gas-cv-opencv` | Filters, features, contours, calibration, geometry |
+| `gas-cv-labeling` | CVAT, Label Studio, or Roboflow labeling |
+| `gas-cv-dataset-formats` | COCO, YOLO, VOC layouts and conversion |
+| `gas-cv-augmentation` | Albumentations pipelines, including boxes and masks |
+| `gas-cv-training` | Fine-tuning, transfer learning, hyperparameters, experiment logs |
+| `gas-cv-metrics` | IoU, mAP, mIoU, and classification metrics |
+| `gas-cv-classification` | timm or torchvision image classification |
+| `gas-cv-detection` | Boxes: Ultralytics YOLO, Detectron2, MMDetection, Grounding DINO |
+| `gas-cv-segmentation` | Semantic or instance masks, including SAM 2 |
+| `gas-cv-pose` | Keypoints and skeletons, YOLO pose or MediaPipe Tasks |
+| `gas-cv-ocr` | PaddleOCR, EasyOCR, or Tesseract |
+| `gas-cv-faces` | Face detection or recognition on data the operator may use |
+| `gas-cv-tracking` | Multi-object tracking with supervision and ByteTrack |
+| `gas-cv-depth-pointcloud` | Monocular depth and Open3D point clouds |
+| `gas-cv-vision-language` | CLIP, OpenCLIP, DINOv2, and vision-language models |
+| `gas-cv-export-runtimes` | ONNX, TensorRT, OpenVINO, CoreML, TFLite, quantization |
+| `gas-cv-edge-deploy` | Raspberry Pi or NVIDIA Jetson deployment |
+| `gas-cv-model-serving` | HTTP or Triton inference service |
+| `gas-cv-performance` | Latency, throughput, and profiling after a baseline |
+| `gas-cv-foundation-flywheel` | One full iteration of the in-house foundation loop |
+| `gas-cv-assess-existing` | Audit a model the team already has, and write a plan |
+| `gas-cv-improve-loop` | One measure, hypothesize, experiment, evaluate, ship, monitor cycle |
 
 ## Sub-packs
 
@@ -63,21 +65,21 @@ Robot control loops, GPIO, and motor safety stay in `packs/domains/robotics/ENGA
 
 ## Foundation sub-pack
 
-Train and improve your own vision encoder, not only consume YOLO or CLIP. Router: `packs/domains/computer-vision/foundation/ENGAGE.md`. Start an iteration at `cv-foundation-flywheel`.
+Train and improve your own vision encoder, not only consume YOLO or CLIP. Router: `packs/domains/computer-vision/foundation/ENGAGE.md`. Start an iteration at `gas-cv-foundation-flywheel`.
 
 | Skill | Use when |
 |---|---|
-| `cv-fm-router` | Choosing which foundation skill applies |
-| `cv-fm-architecture` | Model family, repo layout, compute, and cost |
-| `cv-fm-data-sourcing` | Licensing and allowed image or video ingestion |
-| `cv-fm-data-curation` | Dedup, quality, NSFW and PII filters, captions, mixture |
-| `cv-fm-data-shards` | WebDataset shards and data versions |
-| `cv-fm-pretraining` | ViT, MAE, DINO-style, or CLIP-style pretraining |
-| `cv-fm-distributed-train` | DDP, FSDP2, DeepSpeed, checkpoints, clusters |
-| `cv-fm-adaptation` | Probes, heads, LoRA, distillation |
-| `cv-fm-evaluation` | Benchmarks, regression gates, model cards |
-| `cv-fm-continuous-training` | Failures, active learning, registry, shadow, drift |
-| `cv-fm-embeddings-platform` | Embeddings API and batch feature jobs |
+| `gas-cv-fm-router` | Choosing which foundation skill applies |
+| `gas-cv-fm-architecture` | Model family, repo layout, compute, and cost |
+| `gas-cv-fm-data-sourcing` | Licensing and allowed image or video ingestion |
+| `gas-cv-fm-data-curation` | Dedup, quality, NSFW and PII filters, captions, mixture |
+| `gas-cv-fm-data-shards` | WebDataset shards and data versions |
+| `gas-cv-fm-pretraining` | ViT, MAE, DINO-style, or CLIP-style pretraining |
+| `gas-cv-fm-distributed-train` | DDP, FSDP2, DeepSpeed, checkpoints, clusters |
+| `gas-cv-fm-adaptation` | Probes, heads, LoRA, distillation |
+| `gas-cv-fm-evaluation` | Benchmarks, regression gates, model cards |
+| `gas-cv-fm-continuous-training` | Failures, active learning, registry, shadow, drift |
+| `gas-cv-fm-embeddings-platform` | Embeddings API and batch feature jobs |
 
 ## Working rules
 

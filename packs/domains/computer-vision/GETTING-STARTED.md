@@ -28,12 +28,12 @@ Add named skills. Any profile works. `minimal` copies only the pointer rule plus
 powershell -ExecutionPolicy Bypass -File .\scripts\install-into-repo.ps1 `
   -RepoPath "C:\path\to\their-repo" `
   -Profile computer-vision `
-  -ExtraSkills cv-error-analysis,cv-calibration,cv-label-noise
+  -ExtraSkills gas-cv-error-analysis,gas-cv-calibration,gas-cv-label-noise
 ```
 
 ```bash
 node packages/glorious-cli/bin/gas.js equip ./their-repo --profile computer-vision --pack . \
-  --extra cv-error-analysis,cv-calibration
+  --extra gas-cv-error-analysis,gas-cv-calibration
 ```
 
 ### The whole CV category
@@ -55,10 +55,12 @@ Reload the Cursor window in their repo after the copy.
 
 ## What to open first
 
-1. `cv-assess-existing`. Read their train script, data split, and last metric. Write the plan. Do not change the model in that pass.
-2. `cv-improve-loop`. One hypothesis, one experiment, a frozen val set.
-3. `cv-framework-map` so the experiment calls their code (PyTorch, Ultralytics, MMDetection, Transformers, or a custom loop).
-4. `cv-foundation-flywheel` only if the assessment says the backbone features are the limit.
+In Cursor, type the slash command. It opens the skill of the same name.
+
+1. `/gas-cv-assess-existing`. Read their train script, data split, and last metric. Write the plan. Do not change the model in that pass.
+2. `/gas-cv-improve-loop`. One hypothesis, one experiment, a frozen val set.
+3. `/gas-cv-framework-map` so the experiment calls their code (PyTorch, Ultralytics, MMDetection, Transformers, or a custom loop).
+4. `/gas-cv-foundation-flywheel` only if the assessment says the backbone features are the limit.
 
 Skill index: `packs/domains/computer-vision/ENGAGE.md`.
 

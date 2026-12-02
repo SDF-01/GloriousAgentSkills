@@ -45,11 +45,11 @@ test('parseArgs all computer vision flag', () => {
     'computer-vision',
     '--all-computer-vision',
     '--extra',
-    'cv-calibration',
+    'gas-cv-calibration',
   ]);
   assert.equal(args.profile, 'computer-vision');
   assert.equal(args.allComputerVision, true);
-  assert.equal(args.extra, 'cv-calibration');
+  assert.equal(args.extra, 'gas-cv-calibration');
 });
 
 test('computer-vision profile copies starter and can add a nested skill', () => {
@@ -61,16 +61,16 @@ test('computer-vision profile copies starter and can add a nested skill', () => 
       packRoot,
       repoPath: tmp,
       profile: 'computer-vision',
-      extraSkills: ['cv-error-analysis', 'cv-fm-router'],
+      extraSkills: ['gas-cv-error-analysis', 'gas-cv-fm-router'],
       force: true,
     });
     assert.ok(
-      fs.existsSync(path.join(tmp, '.cursor', 'skills', 'cv-assess-existing', 'SKILL.md'))
+      fs.existsSync(path.join(tmp, '.cursor', 'skills', 'gas-cv-assess-existing', 'SKILL.md'))
     );
     assert.ok(
-      fs.existsSync(path.join(tmp, '.cursor', 'skills', 'cv-error-analysis', 'SKILL.md'))
+      fs.existsSync(path.join(tmp, '.cursor', 'skills', 'gas-cv-error-analysis', 'SKILL.md'))
     );
-    assert.ok(fs.existsSync(path.join(tmp, '.cursor', 'skills', 'cv-fm-router', 'SKILL.md')));
+    assert.ok(fs.existsSync(path.join(tmp, '.cursor', 'skills', 'gas-cv-fm-router', 'SKILL.md')));
     assert.ok(
       fs.existsSync(path.join(tmp, '.cursor', 'agents', 'computer-vision-specialist.md'))
     );
@@ -86,8 +86,8 @@ test('all computer vision flag copies a geometry skill without other domains', (
   const { listComputerVisionSkills } = require('../src/equip');
   const packRoot = path.resolve(__dirname, '..', '..', '..');
   const names = listComputerVisionSkills(packRoot);
-  assert.ok(names.includes('cv-stereo'));
-  assert.ok(names.includes('cv-silhouette-outline'));
+  assert.ok(names.includes('gas-cv-stereo'));
+  assert.ok(names.includes('gas-cv-silhouette-outline'));
   assert.ok(names.length >= 59);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gas-cv-all-'));
   try {
@@ -98,13 +98,18 @@ test('all computer vision flag copies a geometry skill without other domains', (
       allComputerVision: true,
       force: true,
     });
-    assert.ok(fs.existsSync(path.join(tmp, '.cursor', 'skills', 'cv-stereo', 'SKILL.md')));
+    assert.ok(fs.existsSync(path.join(tmp, '.cursor', 'skills', 'gas-cv-stereo', 'SKILL.md')));
     assert.ok(
-      fs.existsSync(path.join(tmp, '.cursor', 'skills', 'cv-recipe-documents', 'SKILL.md'))
+      fs.existsSync(path.join(tmp, '.cursor', 'skills', 'gas-cv-recipe-documents', 'SKILL.md'))
     );
     assert.ok(
       fs.existsSync(
-        path.join(tmp, '.cursor', 'skills', 'cv-silhouette-outline', 'silhouette_outline.py')
+        path.join(tmp, '.cursor', 'skills', 'gas-cv-silhouette-outline', 'silhouette_outline.py')
+      )
+    );
+    assert.ok(
+      fs.existsSync(
+        path.join(tmp, '.cursor', 'commands', 'gas-cv-silhouette-outline.md')
       )
     );
     assert.equal(

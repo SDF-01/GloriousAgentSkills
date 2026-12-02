@@ -2,6 +2,6 @@
 
 | Skill | Use when |
 |---|---|
-| `cv-generative-aug` | Adding synthetic or diffusion images to train, never to val |
+| `gas-cv-generative-aug` | Adding synthetic or diffusion images to train, never to val |
 
-Rendering and diffusion are data tools. The metric stays on real images (`cv-metrics`, `cv-domain-shift`).
+Rendering and diffusion are data tools. The metric stays on real images (`gas-cv-metrics`, `gas-cv-domain-shift`).

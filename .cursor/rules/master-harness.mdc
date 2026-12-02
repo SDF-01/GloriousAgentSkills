@@ -17,7 +17,7 @@ This repository is the **canonical** DevOps agent control plane for Software Pro
 - Gamedev: `packs/domains/gamedev/ENGAGE.md`.
 - Superpowers: `packs/domains/superpowers/ENGAGE.md`.
 - AWS: `packs/domains/aws/ENGAGE.md`.
-- Computer vision: `packs/domains/computer-vision/ENGAGE.md`. In-house foundation training starts at `cv-foundation-flywheel`.
+- Computer vision: `packs/domains/computer-vision/ENGAGE.md`. In-house foundation training starts at `gas-cv-foundation-flywheel`.
 - To equip another repo, run `scripts/install-into-repo.ps1` rather than hand-copying trees.
 - Run `scripts/doctor.ps1` after structural changes.
 - Engawa/Habblaud: only on explicit `ENGAWA ON` / `ENGAWA OFF`.

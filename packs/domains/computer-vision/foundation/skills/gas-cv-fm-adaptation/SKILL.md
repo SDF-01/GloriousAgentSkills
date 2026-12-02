@@ -1,0 +1,59 @@
+---
+name: gas-cv-fm-adaptation
+description: Use for /gas-cv-fm-adaptation. Use when adapting an in-house vision encoder with a linear probe, a task head, LoRA, or distillation into a smaller deployable model.
+---
+
+# Downstream adaptation
+
+The encoder stays frozen until a linear probe says the features move. Then you spend a fine-tune.
+
+## Linear probe
+
+Freeze every encoder parameter. Train one `nn.Linear` on the class token (or the pooled feature you named in `configs/family.yaml`). Same preprocess as pretraining. Report top-1 on the frozen val split (`gas-cv-fm-evaluation`).
+
+This number is the representation. It is not a detection mAP.
+
+## Full fine-tune
+
+Lower the learning rate (about 10x versus training the head alone is a starting point you must confirm, not a law). Unfreeze after the probe baseline exists, so you can see if fine-tuning helped.
+
+Short schedules. Early stop on val. The pretrain val split is not the downstream test split.
+
+## Task heads
+
+Detection and segmentation trainers stay in `gas-cv-detection` and `gas-cv-segmentation`. Wire your encoder only when you can name the feature map the head expects (channels, stride). If the head wants a ResNet C2-C5 pyramid and your ViT emits one token grid, add an explicit neck and test its shape with a unit tensor. Do not reshape in the loss and hope.
+
+YOLO fine-tunes are still Ultralytics (`gas-cv-training`) unless the iteration sentence says the backbone must be your encoder.
+
+## LoRA
+
+Use PEFT when you must not touch the full weight file.
+
+```python
+from peft import LoraConfig, get_peft_model
+
+cfg = LoraConfig(r=8, lora_alpha=16, lora_dropout=0.05, target_modules=["qkv", "proj"])
+model = get_peft_model(encoder, cfg)
+model.print_trainable_parameters()
+```
+
+`target_modules` must match the installed module names. timm ViTs often use `qkv` and `proj`. OpenCLIP's fused `nn.MultiheadAttention` is not a set of `nn.Linear` q, k, v matrices. PEFT can target the attention module as a whole on versions that support it. If `get_peft_model` raises `ValueError` listing supported module types, change the target to a type that version supports, or upgrade PEFT to the release that documents `MultiheadAttention`. Do not leave a config that trains zero parameters.
+
+Save with `model.save_pretrained` for a PEFT adapter. A raw `state_dict` of only LoRA keys needs the same base checkpoint id in the registry or it will not load.
+
+## Distillation
+
+The student is the model you will export (`gas-cv-export-runtimes`).
+
+- Match the teacher's frozen features (cosine or MSE on the named tensor), or the teacher's logits on a labeled head.
+- Record teacher checkpoint id and temperature if you use KL.
+- The gate is the student's score on the suite, not the training loss.
+- A student that was not evaluated does not replace the teacher in the registry.
+
+## Checklist
+
+- [ ] Probe exists before a full fine-tune
+- [ ] Feature tensor name and shape tested
+- [ ] LoRA `print_trainable_parameters` is not zero
+- [ ] Adapter saved with the base checkpoint id
+- [ ] Student passed the same gates as the teacher, or it is not promoted
