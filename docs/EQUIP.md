@@ -1,6 +1,6 @@
 # Equip reference
 
-Full installer flags and examples. The short table lives in the README.
+The [README Equip section](../README.md#equip) lists every profile, command, and flag. This page keeps the same installer notes and the long examples.
 
 `/equip` thin-installs a profile into an app repo. It does not copy the whole library. The slash command is [`.cursor/commands/equip.md`](../.cursor/commands/equip.md): it runs `scripts/install-into-repo.ps1`. Omit `-RepoPath` and the script uses the current directory. It refuses to install into the harness repo itself.
 

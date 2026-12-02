@@ -49,7 +49,7 @@ PowerShell, from a clone of this repo:
 .\scripts\install-into-repo.ps1 -RepoPath C:\path\to\app -Profile standard
 ```
 
-Flags, profiles, and the public script are in the [Equip](#equip) table. The long examples are in [docs/EQUIP.md](docs/EQUIP.md).
+Profiles, commands, and flags are in [Equip](#equip). The same notes, written out, are in [docs/EQUIP.md](docs/EQUIP.md).
 
 <!-- SKILL_INDEX_TABLE_START -->
 <p align="center"><img src="assets/headers/overview.svg" alt="Skill overview" width="100%"></p>
@@ -88,37 +88,125 @@ Flags, profiles, and the public script are in the [Equip](#equip) table. The lon
 
 ## Equip
 
-`/equip` copies one profile into the app repo's `.cursor/` tree. `/equip-inspect` reads the repo and proposes a profile first. Every computer vision skill also has `/gas-cv-<topic>`.
+`/equip` copies one profile into the app repo's `.cursor/` tree. The counts and the computer vision lists stay in the [skill overview](#skill-overview) and [docs/COMPUTER-VISION.md](docs/COMPUTER-VISION.md). Longer notes for the same commands are in [docs/EQUIP.md](docs/EQUIP.md).
 
-| Profile | What you get |
-|---|---|
-| `minimal` | A pointer rule only. |
-| `standard` | Pointer, eight platform skills, and the always-on rules. |
-| `frontend` | `standard`, plus frontend skills. |
-| `fullstack` | `frontend`, plus backend skills. |
-| `gamedev` | `standard`, plus gamedev skills. |
-| `aws` | `standard`, plus AWS skills. |
-| `cad` | `standard`, plus CAD skills. The public script has no `cad` profile. |
-| `computer-vision` | `standard`, plus the vision starter set. |
+Every profile writes a pointer rule. `minimal` stops there. Every other profile also copies eight platform skills and five always-apply rules.
 
-| Flag | Where | What it does |
+The eight platform skills are `global-task-completion-checklist`, `global-project-structure-awareness`, `global-no-duplicate-implementations`, `security-sensitive-data-handling`, `security-no-destructive-commands`, `testing-test-before-complete`, `deployment-git-hygiene`, and `deployment-project-connections-required`.
+
+The five rules are `task-completion-checklist`, `no-destructive-commands`, `sensitive-data-handling`, `project-structure-awareness`, and `git-hygiene`.
+
+| Profile | What it installs | Use when |
 |---|---|---|
-| `-Profile` / `--profile` | script and CLI | Chooses the row above. Default is `standard`. |
-| `-ExtraSkills` / `--extra` | script and CLI | Adds skill folder names. Repeat the CLI flag. |
-| `-AllComputerVision` / `--all-computer-vision` | script and CLI | Adds every computer vision skill. It does not remove the profile. |
-| `-Force` / `--force` | script and CLI | Overwrites files the installer already wrote. |
-| `-RepoPath` | script | Target repo. Default is the current directory. |
-| `--repo` / `--ref` | CLI | Pack git URL and ref, when the CLI downloads the pack. |
-| `--update-pack` | CLI | Refreshes the cached pack clone. |
-| `--pack` | CLI | Uses a local pack root. |
+| `minimal` | Pointer rule only. | You add skills by name. |
+| `standard` | The eight platform skills and the five rules. | Most app repos. |
+| `frontend` | `standard`, plus `ui-ux-pro-max`, `ui-design`, `ui-component-design`, `frontend-accessibility-standard`, `frontend-responsive-design-standard`, `ui-ux-domain.mdc`, and `ui-ux-specialist`. | The repo is a web UI. |
+| `fullstack` | `frontend`, plus `backend-api-contract-standard`, `backend-error-handling-standard`, and `fullstack-environment-config-standard`. | The repo has a UI and an API. |
+| `gamedev` | `standard`, plus `godot-gdscript`, `godot-2d-movement`, `unity-csharp-scripting`, `game-feel`, `create-game-assets`, `phaser-core`, `gamedev-domain.mdc`, and `gamedev-specialist`. | The repo is a game. |
+| `aws` | `standard`, plus `aws-auth`, `aws-iam`, `aws-compute`, `aws-serverless`, `aws-security`, `signing-in-to-aws`, `aws-domain.mdc`, and `aws-specialist`. | The repo uses CDK, IAM, or serverless. |
+| `cad` | `standard`, plus `cad-domain.mdc`, and `chief-engineer` when `packs/harvested/agents/SolidCraft/chief-engineer.md` exists. It leaves the CAD trees in the pack. `install-into-repo-public.ps1` rejects this profile. | The repo is SolidCraft, SolidWorks, or Fusion. |
+| `computer-vision` | `standard`, plus `gas-cv-assess-existing`, `gas-cv-improve-loop`, `gas-cv-framework-map`, `gas-cv-metrics`, `gas-cv-model-selection`, `gas-cv-foundation-flywheel`, `gas-cv-fm-router`, `computer-vision-domain.mdc`, `computer-vision-specialist`, and `GETTING-STARTED.md`. A `gas-cv-*` copy also copies its command file and any `.py` beside the skill. | The repo is OpenCV, detection, or an in-house vision model. |
+
+### Node CLI
+
+`npx glorious-agent-skills` and `node packages/glorious-cli/bin/gas.js` run the same parser. A bare path is `equip` for that path. Any dashed token that is not in this table throws `Unknown option`.
+
+| Command | What it does | Flags it reads | Example |
+|---|---|---|---|
+| `equip` | Installs one profile into a repo. The default path is the current directory. | `--profile`, `--profile=`, `--extra`, `--extras`, `--extra-skills`, `--extra=`, `--all-computer-vision`, `--force`, `--pack`, `--pack=`, `--repo`, `--repo=`, `--ref`, `--ref=`, `--update-pack` | `npx glorious-agent-skills equip . --profile standard` |
+| `inspect` | Prints repo signals, a profile, extras, and an equip line. Profile order: `cad`, gamedev, `aws`, `computer-vision`, `fullstack`, `frontend`, otherwise `standard`. Extras it may add: `gdd-author`, `game-feel`, `frontend-motion-standards`, `aws-well-architected-review`. | Path only. | `npx glorious-agent-skills inspect .` |
+| `doctor` | Checks Node 18, git, the pack root, the cache path, and `.cursor/`. | `--pack`, `--pack=` | `npx glorious-agent-skills doctor` |
+| `sync-pack` | Clones or updates the cached pack. It always fetches. | `--repo`, `--repo=`, `--ref`, `--ref=` | `npx glorious-agent-skills sync-pack` |
+| `sync` | Same command as `sync-pack`. | `--repo`, `--repo=`, `--ref`, `--ref=` | `npx glorious-agent-skills sync` |
+| `help` | Prints help and exits. | `-h`, `--help` | `npx glorious-agent-skills help` |
+
+| Environment variable | What it does |
+|---|---|
+| `GLORIOUS_PACK_ROOT` | Prefer this local pack root. |
+| `GLORIOUS_PACK_REPO` | Git URL for the pack cache. Default `https://github.com/SDF-01/GloriousAgentSkills.git`. |
+| `GLORIOUS_PACK_REF` | Branch or tag for the pack cache. Default `main`. |
+| `GLORIOUS_CACHE_DIR` | Cache directory. Default `~/.cache/glorious-agent-skills`. |
+
+<details>
+<summary>Node CLI examples</summary>
+
+```bash
+npx glorious-agent-skills equip
+npx glorious-agent-skills ./your-app
+npx glorious-agent-skills equip ./your-app --profile frontend
+npx glorious-agent-skills equip . --profile gamedev --extra gdd-author,game-feel
+npx glorious-agent-skills equip ./your-app --profile=computer-vision --extra=gas-cv-error-analysis,gas-cv-calibration --all-computer-vision --force --pack .
+npx glorious-agent-skills equip ./your-app --repo https://github.com/SDF-01/GloriousAgentSkills.git --ref main --update-pack
+npx glorious-agent-skills inspect .
+npx glorious-agent-skills doctor
+npx glorious-agent-skills doctor --pack .
+npx glorious-agent-skills sync-pack
+npx glorious-agent-skills sync --repo https://github.com/SDF-01/GloriousAgentSkills.git --ref main
+npx glorious-agent-skills help
+node packages/glorious-cli/bin/gas.js equip ./your-app --profile computer-vision --pack .
+```
+
+</details>
+
+### PowerShell installers
+
+Both scripts refuse to install into this repo. `-AllComputerVision` runs after the profile and adds every computer vision skill. It does not delete the rest of the profile, and it does not require `-Profile computer-vision`.
+
+| | `install-into-repo.ps1` | `install-into-repo-public.ps1` |
+|---|---|---|
+| Pointer file | `.cursor/rules/from-agent-dev-ops.mdc` | `.cursor/rules/from-glorious-agent-skills.mdc` |
+| Always-apply rules | `packs/harvested/rules/_user-global` when that folder exists | `packs/canonical/rules` |
+| `auto-engage-routing.mdc` | Not copied | Copied when the file exists |
+| `-Profile cad` | Accepted | Rejected |
+| Extra-skill search | Includes `.cursor/skills` | Omits `.cursor/skills` |
+
+The Node CLI uses the public pointer file, copies `auto-engage-routing.mdc`, accepts `cad`, and searches `.cursor/skills`.
+
+| Flag | What it does | Example |
+|---|---|---|
+| `-RepoPath` | Target repo. Default is the current directory. | `-RepoPath "C:\path\to\your-app"` |
+| `-Profile` | One profile from the table above. Default `standard`. | `-Profile frontend` |
+| `-ExtraSkills` | Comma-separated skill folder names. | `-ExtraSkills "gas-cv-error-analysis,gas-cv-calibration"` |
+| `-Force` | Overwrite files that already exist. Without it, existing files are skipped. | `-Force` |
+| `-AllComputerVision` | Copy every computer vision skill and `GETTING-STARTED.md`. | `-Profile minimal -AllComputerVision` |
+| `-Verbose` | CmdletBinding common parameter. Also `-Debug`, `-ErrorAction`, `-WarningAction`, `-InformationAction`, `-ErrorVariable`, `-WarningVariable`, `-InformationVariable`, `-OutVariable`, `-OutBuffer`, `-PipelineVariable`, and `-ProgressAction`. There is no `-WhatIf` and no `-Confirm`. | `-Verbose` |
+
+<details>
+<summary>PowerShell examples</summary>
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\install-into-repo.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\install-into-repo.ps1 -RepoPath "C:\path\to\your-app" -Profile standard
+powershell -ExecutionPolicy Bypass -File .\scripts\install-into-repo.ps1 -RepoPath "C:\path\to\your-app" -Profile minimal
+powershell -ExecutionPolicy Bypass -File .\scripts\install-into-repo.ps1 -RepoPath "C:\path\to\your-app" -Profile frontend
+powershell -ExecutionPolicy Bypass -File .\scripts\install-into-repo.ps1 -RepoPath "C:\path\to\your-app" -Profile fullstack
+powershell -ExecutionPolicy Bypass -File .\scripts\install-into-repo.ps1 -RepoPath "C:\path\to\your-app" -Profile gamedev
+powershell -ExecutionPolicy Bypass -File .\scripts\install-into-repo.ps1 -RepoPath "C:\path\to\your-app" -Profile aws
+powershell -ExecutionPolicy Bypass -File .\scripts\install-into-repo.ps1 -RepoPath "C:\path\to\your-app" -Profile cad
+powershell -ExecutionPolicy Bypass -File .\scripts\install-into-repo.ps1 -RepoPath "C:\path\to\your-app" -Profile computer-vision
+powershell -ExecutionPolicy Bypass -File .\scripts\install-into-repo.ps1 -RepoPath "C:\path\to\your-app" -Profile computer-vision -ExtraSkills "gas-cv-error-analysis,gas-cv-calibration"
+powershell -ExecutionPolicy Bypass -File .\scripts\install-into-repo.ps1 -RepoPath "C:\path\to\your-app" -Profile minimal -AllComputerVision
+powershell -ExecutionPolicy Bypass -File .\scripts\install-into-repo.ps1 -RepoPath "C:\path\to\your-app" -Profile frontend -Force
+powershell -ExecutionPolicy Bypass -File .\scripts\install-into-repo-public.ps1 -RepoPath "C:\path\to\your-app" -Profile computer-vision -AllComputerVision -Force
+```
+
+</details>
+
+### Slash commands
+
+There is no other `/equip-*` file besides the two below. `/gas-cv-<topic>` is one command file per computer vision skill.
+
+| Command | Purpose | Arguments |
+|---|---|---|
+| `/equip` | Install now with [`.cursor/commands/equip.md`](.cursor/commands/equip.md). It runs `scripts/install-into-repo.ps1`. | `-RepoPath`, `-Profile`, `-ExtraSkills`, `-Force`, `-AllComputerVision`. Omit `-RepoPath` to use the current workspace. |
+| `/equip-inspect` | Read the repo, propose a profile and extras, wait for confirmation, then run the same script. The skill caps extras at about 8 names. File: [`.cursor/commands/equip-inspect.md`](.cursor/commands/equip-inspect.md). | `-Profile`, optional `-ExtraSkills`. |
+| `/gas-cv-<topic>` | Open that computer vision skill. One file per skill in [`.cursor/commands/`](.cursor/commands/). | The topic name. The file, the folder, and the frontmatter `name` are `gas-cv-<topic>`. |
 
 > [!IMPORTANT]
-> `-AllComputerVision` is not limited to the `computer-vision` profile. It adds those skills on top of whatever profile you chose.
+> `-AllComputerVision` and `--all-computer-vision` are not limited to the `computer-vision` profile. They add those skills on top of whatever profile you chose.
 
 > [!WARNING]
 > Do not pass `-SkipHarvested` to `scripts/sync-cursor-live.ps1`. That flag drops CAD, Fritzing, and reverse-engineering skills from the live tree.
-
-Copy-paste examples for every flag: [docs/EQUIP.md](docs/EQUIP.md).
 
 ```mermaid
 %%{init: {"theme": "dark", "themeVariables": {"background": "#08080e", "primaryColor": "#16141f", "primaryTextColor": "#f4f0ff", "lineColor": "#a78bfa"}}}%%
@@ -151,7 +239,7 @@ Open the grouped lists in [docs/COMPUTER-VISION.md](docs/COMPUTER-VISION.md). Th
 | `packs/` | Source of truth for skills, rules, and domain playbooks. |
 | `.cursor/` | Live Cursor tree. Generate it. Do not edit it by hand. |
 | `docs/SKILLS.md` | One row per `SKILL.md` file. |
-| `docs/EQUIP.md` | Installer flags and examples. |
+| `docs/EQUIP.md` | Equip deep dive. The same commands are in [Equip](#equip). |
 | `docs/COMPUTER-VISION.md` | Computer vision lists by sub-pack. |
 | `docs/REFERENCE.md` | Collaborators, catalog, architecture, and safety. |
 | `START_HERE.md` | Short map of the repo. |
