@@ -41,6 +41,7 @@ PALETTE = {
     "repo-layout": "#A78BFA",
     "contributing": "#3DD68C",
     "license": "#E8C547",
+    "coding-research": "#E040FB",
 }
 
 SECTIONS = [
@@ -50,6 +51,7 @@ SECTIONS = [
     ("equip", "EQUIP"),
     ("design", "DESIGN"),
     ("computer-vision", "COMPUTER VISION"),
+    ("coding-research", "CODING: SPEED AND RESEARCH"),
     ("repo-layout", "REPO LAYOUT"),
     ("contributing", "CONTRIBUTING"),
     ("license", "LICENSE"),

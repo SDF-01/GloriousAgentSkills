@@ -52,7 +52,7 @@ function Copy-Skill([string]$SkillName, [string]$SourceRoot) {
       Copy-FileSafe $_.FullName (Join-Path $to $rel) | Out-Null
     }
   $cmd = Join-Path $Root ".cursor\commands\$SkillName.md"
-  if (($SkillName.StartsWith('gas-cv-') -or $SkillName.StartsWith('gas-design-')) -and (Test-Path -LiteralPath $cmd)) {
+  if (($SkillName.StartsWith('gas-cv-') -or $SkillName.StartsWith('gas-code-') -or $SkillName.StartsWith('gas-design-')) -and (Test-Path -LiteralPath $cmd)) {
     Copy-FileSafe $cmd (Join-Path $RepoPath ".cursor\commands\$SkillName.md") | Out-Null
   }
 }
@@ -114,6 +114,7 @@ $designDomain = Join-Path $Root 'packs\domains\design'
 $claudeSkills = Join-Path $Root 'packs\domains\claude-templates\skills'
 $cvSkills = Join-Path $Root 'packs\domains\computer-vision\skills'
 $cvFoundationSkills = Join-Path $Root 'packs\domains\computer-vision\foundation\skills'
+$codingDomain = Join-Path $Root 'packs\domains\coding'
 $cvDomain = Join-Path $Root 'packs\domains\computer-vision'
 
 $standardSkills = @(
@@ -237,6 +238,7 @@ if ($extraList.Count -gt 0) {
     $cvDomain,
     $cvSkills,
     $cvFoundationSkills,
+    $codingDomain,
     $claudeSkills
   )
   Copy-NamedSkills $extraList $extraRoots

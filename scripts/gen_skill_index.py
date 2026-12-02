@@ -65,7 +65,7 @@ GROUPS = [
         "id": "coding",
         "title": "Coding",
         "root": "packs/domains/coding",
-        "blurb": "Language choice, coding-loop speed, and stdlib-first habits.",
+        "blurb": "Language choice, coding-loop speed, measure-first performance engineering, and research-grade methods.",
         "href": "packs/domains/coding/ENGAGE.md",
         "equip": "No profile. Install a named skill with `--extra`.",
     },
@@ -300,6 +300,8 @@ def render_table(grouped: list[tuple[dict, list]]) -> str:
             index = f"[highlight](#{group['highlight']}) and [list](docs/SKILLS.md#{group['id']})"
         if group["id"] == "computer-vision":
             index = "[highlight](#computer-vision) and [list](docs/SKILLS.md#computer-vision)"
+        if group["id"] == "coding":
+            index = "[highlight](#coding-performance-and-research) and [list](docs/SKILLS.md#coding)"
         lines.append(
             f"| {dot} | <img alt=\"{group['title']} {len(rows)}\" src=\"{badge}\"> | {group['blurb']} {index} | {link} | {group['equip']} |"
         )

@@ -1,5 +1,5 @@
 ---
-description: Route language optimization, coding loop, and speed work to packs/domains/coding
+description: Route language optimization, coding loop, performance engineering, and research-grade coding (verification, numerics, distributed theory, papers) to packs/domains/coding
 alwaysApply: false
 ---
 
@@ -9,5 +9,6 @@ When the task is about language performance, hot paths, stdlib-first choices, or
 
 1. Read `packs/domains/coding/ENGAGE.md`.
 2. For agent turn speed: `coding-loop-speed` then `coding-verify-loop`.
-3. For runtime speed: `language-optimization` then one `language-*` skill.
+3. For runtime speed: `gas-code-perf-loop` (`perf/skills/gas-code-perf-loop/SKILL.md`), then one skill from `perf/ENGAGE.md` or `perf-lang/ENGAGE.md`. `language-optimization` is the short version.
 4. For deep language mastery, also open one Claude-templates `*-pro` skill via `packs/domains/claude-templates/ENGAGE.md`.
+5. For proofs, formal methods, fuzzing, numerics, autodiff, MPI, distributed consistency, or implementing a paper: open the matching sub-pack router listed in `packs/domains/coding/ENGAGE.md` and load one `/gas-code-` skill.

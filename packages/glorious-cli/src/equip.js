@@ -150,7 +150,7 @@ function copySkill(skillName, sourceRoot, repoPath, force, packRoot) {
     const rel = path.relative(from, file);
     copyFileSafe(file, path.join(toRoot, rel), force);
   }
-  if (packRoot && /^gas-(cv|design)-/.test(String(skillName))) {
+  if (packRoot && /^gas-(cv|code|design)-/.test(String(skillName))) {
     const cmd = path.join(packRoot, '.cursor', 'commands', `${skillName}.md`);
     if (exists(cmd)) {
       copyFileSafe(
@@ -274,6 +274,7 @@ Re-run equip after updating the pack.
   const cvSkills = path.join(packRoot, 'packs', 'domains', 'computer-vision', 'skills');
   const cvDomain = path.join(packRoot, 'packs', 'domains', 'computer-vision');
   const cvFoundationSkills = path.join(cvDomain, 'foundation', 'skills');
+  const codingDomain = path.join(packRoot, 'packs', 'domains', 'coding');
 
   switch (profile) {
     case 'minimal':
@@ -455,6 +456,7 @@ Do not copy the full CAD skill trees into this app unless you need them offline.
         cvDomain,
         cvSkills,
         cvFoundationSkills,
+        codingDomain,
         claudeSkills,
         path.join(packRoot, '.cursor', 'skills'),
       ],

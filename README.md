@@ -4,7 +4,7 @@
 
 <!-- BADGES_START -->
 <p align="center">
-  <img alt="3579 skills" src="https://img.shields.io/badge/skills-3579-7C5CFF?style=for-the-badge&labelColor=16141f">
+  <img alt="3645 skills" src="https://img.shields.io/badge/skills-3645-7C5CFF?style=for-the-badge&labelColor=16141f">
   <img alt="201 computer vision skills" src="https://img.shields.io/badge/computer_vision-201-22D3EE?style=for-the-badge&labelColor=16141f">
   <img alt="141 design skills" src="https://img.shields.io/badge/design-141-F0ABFC?style=for-the-badge&labelColor=16141f">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-E8C547?style=for-the-badge&labelColor=16141f">
@@ -22,6 +22,7 @@
 - [Equip](#equip)
 - [Design](#design)
 - [Computer vision](#computer-vision)
+- [Coding performance and research](#coding-performance-and-research)
 - [Repo layout](#repo-layout)
 - [Contributing](#contributing)
 - [License](#license)
@@ -58,7 +59,7 @@ Profiles, commands, and flags are in [Equip](#equip). The same notes, written ou
 
 ## Skill overview
 
-3579 `SKILL.md` files under `packs/`. Open a row's list in [`docs/SKILLS.md`](docs/SKILLS.md).
+3645 `SKILL.md` files under `packs/`. Open a row's list in [`docs/SKILLS.md`](docs/SKILLS.md).
 
 > [!NOTE]
 > SolidWorks Agent repeats most SolidCraft names. The runtime archive repeats most Claude template names. The total counts files, so those copies are included twice.
@@ -70,7 +71,7 @@ Profiles, commands, and flags are in [Equip](#equip). The same notes, written ou
 | <img src="assets/dots/superpowers.svg" alt="" width="16" height="16"> | <img alt="Superpowers 15" src="https://img.shields.io/badge/Superpowers-15-E8C547?style=flat-square&labelColor=16141f"> | Planning, test-driven development, and debugging workflows. [list](docs/SKILLS.md#superpowers) | [`packs/domains/superpowers`](packs/domains/superpowers/ENGAGE.md) | No profile. `/equip-inspect` may suggest extras. |
 | <img src="assets/dots/ui-ux.svg" alt="" width="16" height="16"> | <img alt="UI/UX 39" src="https://img.shields.io/badge/UI%2FUX-39-FF6B9D?style=flat-square&labelColor=16141f"> | Interface design, accessibility, and responsive layout. [list](docs/SKILLS.md#ui-ux) | [`packs/domains/ui-ux`](packs/domains/ui-ux/ENGAGE.md) | `frontend` and `fullstack` |
 | <img src="assets/dots/gamedev.svg" alt="" width="16" height="16"> | <img alt="Gamedev 576" src="https://img.shields.io/badge/Gamedev-576-A855F7?style=flat-square&labelColor=16141f"> | Unity, Unreal, Godot, Roblox, and web game skills. [list](docs/SKILLS.md#gamedev) | [`packs/domains/gamedev`](packs/domains/gamedev/ENGAGE.md) | `gamedev` |
-| <img src="assets/dots/coding.svg" alt="" width="16" height="16"> | <img alt="Coding 14" src="https://img.shields.io/badge/Coding-14-E040FB?style=flat-square&labelColor=16141f"> | Language choice, coding-loop speed, and stdlib-first habits. [list](docs/SKILLS.md#coding) | [`packs/domains/coding`](packs/domains/coding/ENGAGE.md) | No profile. Install a named skill with `--extra`. |
+| <img src="assets/dots/coding.svg" alt="" width="16" height="16"> | <img alt="Coding 80" src="https://img.shields.io/badge/Coding-80-E040FB?style=flat-square&labelColor=16141f"> | Language choice, coding-loop speed, measure-first performance engineering, and research-grade methods. [highlight](#coding-performance-and-research) and [list](docs/SKILLS.md#coding) | [`packs/domains/coding`](packs/domains/coding/ENGAGE.md) | No profile. Install a named skill with `--extra`. |
 | <img src="assets/dots/robotics.svg" alt="" width="16" height="16"> | <img alt="Robotics 7" src="https://img.shields.io/badge/Robotics-7-3DD68C?style=flat-square&labelColor=16141f"> | Adafruit, Arduino, Raspberry Pi, and general robot loops. [list](docs/SKILLS.md#robotics) | [`packs/domains/robotics`](packs/domains/robotics/ENGAGE.md) | No profile. Install a named skill with `--extra`. |
 | <img src="assets/dots/algorithms.svg" alt="" width="16" height="16"> | <img alt="Algorithms 8" src="https://img.shields.io/badge/Algorithms-8-2DD4BF?style=flat-square&labelColor=16141f"> | Algorithm selection, pathfinding, dynamic programming, and estimation. [list](docs/SKILLS.md#algorithms) | [`packs/domains/algorithms`](packs/domains/algorithms/ENGAGE.md) | No profile. Install a named skill with `--extra`. |
 | <img src="assets/dots/computer-vision.svg" alt="" width="16" height="16"> | <img alt="Computer vision 201" src="https://img.shields.io/badge/Computer_vision-201-22D3EE?style=flat-square&labelColor=16141f"> | OpenCV, training, deployment, and frontier vision-model design. [highlight](#computer-vision) and [list](docs/SKILLS.md#computer-vision) | [`packs/domains/computer-vision`](packs/domains/computer-vision/ENGAGE.md) | `computer-vision`, or `-AllComputerVision` / `--all-computer-vision` for every skill. |
@@ -197,7 +198,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-into-repo-public.ps1 
 
 ### Slash commands
 
-There is no other `/equip-*` file besides the two below. `/gas-cv-<topic>` is one command file per computer vision skill.
+There is no other `/equip-*` file besides the two below. `/gas-cv-<topic>` is one command file per computer vision skill, `/gas-code-<topic>` is one per coding performance or research skill, and `/gas-design-<topic>` is one per design skill.
 
 | Command | Purpose | Arguments |
 |---|---|---|
@@ -205,6 +206,7 @@ There is no other `/equip-*` file besides the two below. `/gas-cv-<topic>` is on
 | `/equip-inspect` | Read the repo, propose a profile and extras, wait for confirmation, then run the same script. The skill caps extras at about 8 names. File: [`.cursor/commands/equip-inspect.md`](.cursor/commands/equip-inspect.md). | `-Profile`, optional `-ExtraSkills`. |
 | `/gas-design-<topic>` | Open that design skill (React, shadcn, Tailwind, visual, Apple HIG, interaction, 3D web, art, architecture, human-centered, design systems). One file per skill in [`.cursor/commands/`](.cursor/commands/). Install one into an app with `--extra gas-design-<topic>` or `-ExtraSkills`. | The topic name. The file, the folder, and the frontmatter `name` are `gas-design-<topic>`. |
 | `/gas-cv-<topic>` | Open that computer vision skill. One file per skill in [`.cursor/commands/`](.cursor/commands/). | The topic name. The file, the folder, and the frontmatter `name` are `gas-cv-<topic>`. |
+| `/gas-code-<topic>` | Open that coding performance or research-grade skill. One file per skill in [`.cursor/commands/`](.cursor/commands/). Install one into an app with `--extra gas-code-<topic>` or `-ExtraSkills`. | The topic name. The file, the folder, and the frontmatter `name` are `gas-code-<topic>`. |
 
 > [!IMPORTANT]
 > `-AllComputerVision` and `--all-computer-vision` are not limited to the `computer-vision` profile. They add those skills on top of whatever profile you chose.
@@ -256,6 +258,26 @@ Open the grouped lists in [docs/COMPUTER-VISION.md](docs/COMPUTER-VISION.md). Th
 | First session | [GETTING-STARTED.md](packs/domains/computer-vision/GETTING-STARTED.md) |
 | Check the pack | `python3 packs/domains/computer-vision/validate_pack.py` |
 
+<p align="center"><img src="assets/headers/coding-research.svg" alt="" width="100%"></p>
+
+## Coding performance and research
+
+Each skill is `/gas-code-<topic>`, in nine sub-packs under `packs/domains/coding/`. Every skill is measure first, ends with a checklist, and cites official docs, papers, or books. The count is in the [skill overview](#skill-overview).
+
+| Sub-pack | Covers | Start with |
+|---|---|---|
+| [`perf/`](packs/domains/coding/perf/ENGAGE.md) | Profiling, benchmarking, complexity, caching, cache locality, SIMD, parallelism, async I/O, tail latency, queueing, compilers, hardware counters, roofline | `/gas-code-perf-loop` |
+| [`perf-lang/`](packs/domains/coding/perf-lang/ENGAGE.md) | Python, Rust, C++, Go, JS/TS, JVM, .NET, CUDA, Triton, SQL | The runtime of the hot path |
+| [`build/`](packs/domains/coding/build/ENGAGE.md) | Build, CI, and test-suite speed | `/gas-code-build-speed` |
+| [`verify/`](packs/domains/coding/verify/ENGAGE.md) | Property-based tests, fuzzing, sanitizers, mutation and differential testing, static analysis, TLA+, Dafny, SMT, Lean, Rocq | `/gas-code-formal-methods-selection` |
+| [`numerics/`](packs/domains/coding/numerics/ENGAGE.md) | Floating-point stability, sparse solvers, autodiff, Bayesian inference, optimization solvers, MPI | `/gas-code-numerical-stability` |
+| [`advanced-algorithms/`](packs/domains/coding/advanced-algorithms/ENGAGE.md) | Advanced data structures, randomized and approximation algorithms, sketches, strings | `/gas-code-advanced-data-structures` |
+| [`pl/`](packs/domains/coding/pl/ENGAGE.md) | Advanced type systems, compiler techniques, program synthesis | `/gas-code-advanced-type-systems` |
+| [`research/`](packs/domains/coding/research/ENGAGE.md) | Implementing papers, reproducible research code, experimental rigor | `/gas-code-paper-to-code` |
+| [`distributed/`](packs/domains/coding/distributed/ENGAGE.md) | Consistency models, consensus, CRDTs, clocks, deterministic simulation, Jepsen-style tests | `/gas-code-consistency-models` |
+
+Open the grouped lists in [docs/CODING.md](docs/CODING.md). Router: [ENGAGE.md](packs/domains/coding/ENGAGE.md). Check the pack: `python3 packs/domains/coding/validate_pack.py`.
+
 <p align="center"><img src="assets/headers/repo-layout.svg" alt="" width="100%"></p>
 
 ## Repo layout
@@ -268,6 +290,7 @@ Open the grouped lists in [docs/COMPUTER-VISION.md](docs/COMPUTER-VISION.md). Th
 | `docs/EQUIP.md` | Equip deep dive. The same commands are in [Equip](#equip). |
 | `docs/DESIGN.md` | Design lists by sub-pack. |
 | `docs/COMPUTER-VISION.md` | Computer vision lists by sub-pack. |
+| `docs/CODING.md` | Coding performance and research-grade lists by sub-pack. |
 | `docs/REFERENCE.md` | Collaborators, catalog, architecture, and safety. |
 | `START_HERE.md` | Short map of the repo. |
 | `RUNTIMES.md` | How other agent runtimes attach. |
