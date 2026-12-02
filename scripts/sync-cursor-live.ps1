@@ -226,6 +226,17 @@ if (Test-Path -LiteralPath $cvRoot) {
   }
 }
 
+# Coding performance and research sub-packs (perf, perf-lang, build, verify, numerics, ...).
+# The top-level coding\skills folder is already handled by the domain map above.
+$codingRoot = Join-Path $Root 'packs\domains\coding'
+if (Test-Path -LiteralPath $codingRoot) {
+  Get-ChildItem -LiteralPath $codingRoot -Recurse -Directory -Filter skills -ErrorAction SilentlyContinue | ForEach-Object {
+    Get-ChildItem -LiteralPath $_.FullName -Directory -Filter 'gas-code-*' -ErrorAction SilentlyContinue | ForEach-Object {
+      Add-CategorizedSkill 'coding' $_.Name $_.FullName
+    }
+  }
+}
+
 # user-skills vendor -> platform by name prefix
 $userVendor = Join-Path $Root 'packs\domains\user-skills\vendor'
 if (Test-Path -LiteralPath $userVendor) {

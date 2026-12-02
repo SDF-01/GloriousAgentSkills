@@ -22,3 +22,5 @@ description: Speed up language hot paths: complexity, allocation, I/O, concurren
 ## Pair with
 
 One `language-*` skill in this domain, or one Claude-templates `*-pro` skill for deep idioms.
+
+For the full measure-first method and deeper tactics, open `/gas-code-perf-loop` (`packs/domains/coding/perf/ENGAGE.md`) and the runtime skill in `packs/domains/coding/perf-lang/ENGAGE.md`.

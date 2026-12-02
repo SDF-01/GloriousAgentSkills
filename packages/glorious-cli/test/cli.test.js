@@ -219,3 +219,31 @@ test('computer vision pack validator passes', () => {
   const result = spawnSync('python3', [script], { encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
 });
+
+test('coding pack validator passes', () => {
+  const packRoot = path.resolve(__dirname, '..', '..', '..');
+  const script = path.join(packRoot, 'packs', 'domains', 'coding', 'validate_pack.py');
+  const result = spawnSync('python3', [script], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test('extra gas-code skills resolve from coding sub-packs with their command files', () => {
+  const packRoot = path.resolve(__dirname, '..', '..', '..');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gas-code-'));
+  try {
+    equip({
+      packRoot,
+      repoPath: tmp,
+      profile: 'minimal',
+      extraSkills: ['gas-code-perf-loop', 'gas-code-tla-plus', 'language-rust'],
+      force: true,
+    });
+    assert.ok(fs.existsSync(path.join(tmp, '.cursor', 'skills', 'gas-code-perf-loop', 'SKILL.md')));
+    assert.ok(fs.existsSync(path.join(tmp, '.cursor', 'skills', 'gas-code-tla-plus', 'SKILL.md')));
+    assert.ok(fs.existsSync(path.join(tmp, '.cursor', 'skills', 'language-rust', 'SKILL.md')));
+    assert.ok(fs.existsSync(path.join(tmp, '.cursor', 'commands', 'gas-code-perf-loop.md')));
+    assert.equal(fs.existsSync(path.join(tmp, '.cursor', 'commands', 'language-rust.md')), false);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});

@@ -14,7 +14,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\sync-cursor-live.ps1
 | `superpowers/` | Planning / TDD / debug workflows |
 | `ui-ux/` | UI/UX domain (vendor binaries omitted; skills materialized) |
 | `gamedev/` | Gamedev domain (vendor binaries omitted; skills materialized) |
-| `coding/` | Language optimization, coding loop, speed, stdlib-first |
+| `coding/` | Language optimization, coding loop, speed, stdlib-first, plus `/gas-code-*` performance engineering and research-grade sub-packs |
 | `robotics/` | Adafruit, Arduino, Raspberry Pi, generalized robotics |
 | `algorithms/` | Algorithm selection, pathfinding, DP, estimation, concurrency |
 | `computer-vision/` | OpenCV, detection, training, and an in-house vision foundation loop |
