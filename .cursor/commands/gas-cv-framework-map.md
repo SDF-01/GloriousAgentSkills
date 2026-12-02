@@ -1,5 +1,5 @@
 ---
-description: Use for /gas-cv-framework-map. Use when applying a computer vision skill to an existing PyTorch, Ultralytics, MMDetection, Hugging Face, Detectron2, or custom training loop without porting the project.
+description: Use for /gas-cv-framework-map. Use when applying a computer vision skill to an existing PyTorch, TensorFlow, JAX, ONNX, OpenMMLab, Paddle, TAO, Ultralytics, or custom loop without porting the project.
 ---
 
 # /gas-cv-framework-map

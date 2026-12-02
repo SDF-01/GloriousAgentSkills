@@ -87,8 +87,10 @@ test('all computer vision flag copies a geometry skill without other domains', (
   const packRoot = path.resolve(__dirname, '..', '..', '..');
   const names = listComputerVisionSkills(packRoot);
   assert.ok(names.includes('gas-cv-stereo'));
-  assert.ok(names.includes('gas-cv-silhouette-outline'));
-  assert.ok(names.length >= 59);
+  assert.ok(names.includes('gas-cv-eval-coco'));
+  assert.ok(names.includes('gas-cv-tensorrt'));
+  assert.ok(names.includes('gas-cv-medical'));
+  assert.ok(names.length >= 105);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gas-cv-all-'));
   try {
     equip({

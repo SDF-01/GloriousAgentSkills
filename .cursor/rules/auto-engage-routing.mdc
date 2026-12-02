@@ -19,7 +19,7 @@ When the user request matches a row, open ENGAGE.md or the matching skill first,
 | Language optimization, hot path, coding loop, coding speed, stdlib-first, C/C++/Rust/Go/Python/C#/Java/TypeScript/SQL performance | `.cursor/skills/coding/` + `packs/domains/coding/ENGAGE.md` |
 | Robot, robotics, Arduino, Adafruit, CircuitPython, Feather, Raspberry Pi, GPIO, I2C, SPI, PWM, servo, PID, IMU | `.cursor/skills/robotics/` + `packs/domains/robotics/ENGAGE.md` |
 | Algorithm, Big-O, pathfinding, A*, Dijkstra, RRT, dynamic programming, Kalman, EKF, UKF, hashing, cache eviction, computational geometry | `.cursor/skills/algorithms/` + `packs/domains/algorithms/ENGAGE.md` |
-| Computer vision, OpenCV, YOLO, detection, segmentation, OCR, SAM, CLIP, silhouette outline, vision foundation model, pretraining, WebDataset, FSDP | `.cursor/skills/computer-vision/` + `packs/domains/computer-vision/ENGAGE.md` |
+| Computer vision, OpenCV, YOLO, detection, segmentation, OCR, SAM, CLIP, silhouette outline, NeRF, TensorRT, OpenVINO, DICOM, GeoTIFF, TrackEval, vision foundation model, pretraining, WebDataset, FSDP | `.cursor/skills/computer-vision/` + `packs/domains/computer-vision/ENGAGE.md` |
 | Specialized Claude catalog skill | `.cursor/skills/claude-templates/<category>/` + `packs/domains/claude-templates/ENGAGE.md` |
 | Security, secrets, destructive commands | `packs/canonical/rules/security/` |
 | Tests, CI, verify before done | `packs/canonical/skills/testing-test-before-complete/` |

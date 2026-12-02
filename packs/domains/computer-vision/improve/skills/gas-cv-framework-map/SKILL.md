@@ -1,6 +1,6 @@
 ---
 name: gas-cv-framework-map
-description: Use for /gas-cv-framework-map. Use when applying a computer vision skill to an existing PyTorch, Ultralytics, MMDetection, Hugging Face, Detectron2, or custom training loop without porting the project.
+description: Use for /gas-cv-framework-map. Use when applying a computer vision skill to an existing PyTorch, TensorFlow, JAX, ONNX, OpenMMLab, Paddle, TAO, Ultralytics, or custom loop without porting the project.
 ---
 
 # Framework map
@@ -16,7 +16,13 @@ Skills in this pack describe the measurement and the decision. The call that ret
 | Detectron2 | `DefaultPredictor` | `outputs["instances"]` | Predictor expects BGR. |
 | Transformers | processor + model from the model card | the card's `post_process_*` | RGB PIL. Processor does resize and norm. |
 | torchvision / timm | their `train.py` | logits before softmax | `weights.transforms()` or `timm.data.create_transform`. |
-| Custom | the function they call in production | whatever that function returns | Write the contract in the assessment. |
+| Custom | the function they call in production | whatever that function returns | Write the contract in `gas-cv-adapter-template`. |
+| TensorFlow / Keras | SavedModel signature or `model.predict` | the tensor names in that signature | `gas-cv-adapter-tensorflow` |
+| JAX / Flax | their `apply` function | logits or detections after `jax.jit` | `gas-cv-adapter-jax` |
+| ONNX only | `onnxruntime.InferenceSession` | `session.get_inputs()` names | `gas-cv-adapter-onnx` |
+| OpenMMLab | `tools/test.py` or `DetInferencer` | the result dict that version prints | `gas-cv-adapter-openmmlab` |
+| PaddlePaddle | `paddle.inference` predictor | output tensor names from the model | `gas-cv-adapter-paddle` |
+| NVIDIA TAO / DeepStream | TAO export, then a DeepStream `nvinfer` config | engine path and label file | `gas-cv-adapter-nvidia` |
 
 If an attribute is missing, read the installed package. Do not invent a field name.
 
