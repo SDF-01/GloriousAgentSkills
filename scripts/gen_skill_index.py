@@ -94,6 +94,15 @@ GROUPS = [
         "equip": "`computer-vision`, or `-AllComputerVision` / `--all-computer-vision` for every skill.",
     },
     {
+        "id": "design",
+        "title": "Design",
+        "root": "packs/domains/design",
+        "blurb": "React, shadcn, Tailwind, visual and interaction design, Apple HIG, 3D web, art direction, architecture principles, human-centered design, and design systems.",
+        "href": "packs/domains/design/ENGAGE.md",
+        "equip": "No profile. Install a named skill with `--extra gas-design-<topic>`.",
+        "highlight": "design",
+    },
+    {
         "id": "claude-templates",
         "title": "Claude templates",
         "root": "packs/domains/claude-templates",
@@ -287,6 +296,8 @@ def render_table(grouped: list[tuple[dict, list]]) -> str:
         dot = f'<img src="assets/dots/{group["id"]}.svg" alt="" width="16" height="16">'
         link = f"[`{group['root']}`]({group['href']})"
         index = f"[list](docs/SKILLS.md#{group['id']})"
+        if group.get("highlight"):
+            index = f"[highlight](#{group['highlight']}) and [list](docs/SKILLS.md#{group['id']})"
         if group["id"] == "computer-vision":
             index = "[highlight](#computer-vision) and [list](docs/SKILLS.md#computer-vision)"
         lines.append(
@@ -307,14 +318,14 @@ Open this repo, or an equipped app, in Cursor. The agent reads `.cursor/rules`, 
 """
 
 
-def splice_badges(total: int, cv: int) -> None:
+def splice_badges(total: int, cv: int, design: int = 0) -> None:
     from gen_readme_art import badge_row
     text = README.read_text(encoding="utf-8")
     start = "<!-- BADGES_START -->"
     end = "<!-- BADGES_END -->"
     if start not in text or end not in text:
         raise SystemExit("README is missing badge markers")
-    block = f"{start}\n{badge_row(total, cv)}\n{end}"
+    block = f"{start}\n{badge_row(total, cv, design)}\n{end}"
     text = text[:text.index(start)] + block + text[text.index(end) + len(end):]
     README.write_text(text, encoding="utf-8")
 
@@ -374,7 +385,8 @@ def main() -> None:
     SKILLS_DOC.write_text(render_skills_md(grouped), encoding="utf-8")
     splice_readme(render_table(grouped), "")
     cv = next(len(rows) for group, rows in grouped if group["id"] == "computer-vision")
-    splice_badges(seen, cv)
+    design = next(len(rows) for group, rows in grouped if group["id"] == "design")
+    splice_badges(seen, cv, design)
     print(f"wrote {SKILLS_DOC} and updated {README} ({seen} skills)")
 
 

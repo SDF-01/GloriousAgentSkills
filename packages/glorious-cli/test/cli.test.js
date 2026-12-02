@@ -184,6 +184,35 @@ test('detectSignals reads package.json', () => {
   }
 });
 
+test('design pack validator passes', () => {
+  const packRoot = path.resolve(__dirname, '..', '..', '..');
+  const script = path.join(packRoot, 'packs', 'domains', 'design', 'validate_pack.py');
+  const result = spawnSync('python3', [script], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test('extra gas-design skills resolve from design sub-packs with their command files', () => {
+  const packRoot = path.resolve(__dirname, '..', '..', '..');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gas-design-'));
+  try {
+    equip({
+      packRoot,
+      repoPath: tmp,
+      profile: 'minimal',
+      extraSkills: ['gas-design-start', 'gas-design-apple-buttons', 'gas-design-ix-dialogs', 'frontend-design'],
+      force: true,
+    });
+    for (const name of ['gas-design-start', 'gas-design-apple-buttons', 'gas-design-ix-dialogs', 'frontend-design']) {
+      assert.ok(fs.existsSync(path.join(tmp, '.cursor', 'skills', name, 'SKILL.md')), name);
+    }
+    assert.ok(fs.existsSync(path.join(tmp, '.cursor', 'commands', 'gas-design-apple-buttons.md')));
+    assert.ok(fs.existsSync(path.join(tmp, '.cursor', 'commands', 'gas-design-start.md')));
+    assert.equal(fs.existsSync(path.join(tmp, '.cursor', 'commands', 'frontend-design.md')), false);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
 test('computer vision pack validator passes', () => {
   const packRoot = path.resolve(__dirname, '..', '..', '..');
   const script = path.join(packRoot, 'packs', 'domains', 'computer-vision', 'validate_pack.py');

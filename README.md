@@ -4,8 +4,9 @@
 
 <!-- BADGES_START -->
 <p align="center">
-  <img alt="3438 skills" src="https://img.shields.io/badge/skills-3438-7C5CFF?style=for-the-badge&labelColor=16141f">
+  <img alt="3579 skills" src="https://img.shields.io/badge/skills-3579-7C5CFF?style=for-the-badge&labelColor=16141f">
   <img alt="201 computer vision skills" src="https://img.shields.io/badge/computer_vision-201-22D3EE?style=for-the-badge&labelColor=16141f">
+  <img alt="141 design skills" src="https://img.shields.io/badge/design-141-F0ABFC?style=for-the-badge&labelColor=16141f">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-E8C547?style=for-the-badge&labelColor=16141f">
   <img alt="Node 18 or newer" src="https://img.shields.io/badge/node-%3E%3D18-3DD68C?style=for-the-badge&labelColor=16141f">
   <img alt="Cursor first" src="https://img.shields.io/badge/Cursor-first-A855F7?style=for-the-badge&labelColor=16141f">
@@ -19,6 +20,7 @@
 - [Quick start](#quick-start)
 - [Skill overview](#skill-overview)
 - [Equip](#equip)
+- [Design](#design)
 - [Computer vision](#computer-vision)
 - [Repo layout](#repo-layout)
 - [Contributing](#contributing)
@@ -56,7 +58,7 @@ Profiles, commands, and flags are in [Equip](#equip). The same notes, written ou
 
 ## Skill overview
 
-3438 `SKILL.md` files under `packs/`. Open a row's list in [`docs/SKILLS.md`](docs/SKILLS.md).
+3579 `SKILL.md` files under `packs/`. Open a row's list in [`docs/SKILLS.md`](docs/SKILLS.md).
 
 > [!NOTE]
 > SolidWorks Agent repeats most SolidCraft names. The runtime archive repeats most Claude template names. The total counts files, so those copies are included twice.
@@ -72,6 +74,7 @@ Profiles, commands, and flags are in [Equip](#equip). The same notes, written ou
 | <img src="assets/dots/robotics.svg" alt="" width="16" height="16"> | <img alt="Robotics 7" src="https://img.shields.io/badge/Robotics-7-3DD68C?style=flat-square&labelColor=16141f"> | Adafruit, Arduino, Raspberry Pi, and general robot loops. [list](docs/SKILLS.md#robotics) | [`packs/domains/robotics`](packs/domains/robotics/ENGAGE.md) | No profile. Install a named skill with `--extra`. |
 | <img src="assets/dots/algorithms.svg" alt="" width="16" height="16"> | <img alt="Algorithms 8" src="https://img.shields.io/badge/Algorithms-8-2DD4BF?style=flat-square&labelColor=16141f"> | Algorithm selection, pathfinding, dynamic programming, and estimation. [list](docs/SKILLS.md#algorithms) | [`packs/domains/algorithms`](packs/domains/algorithms/ENGAGE.md) | No profile. Install a named skill with `--extra`. |
 | <img src="assets/dots/computer-vision.svg" alt="" width="16" height="16"> | <img alt="Computer vision 201" src="https://img.shields.io/badge/Computer_vision-201-22D3EE?style=flat-square&labelColor=16141f"> | OpenCV, training, deployment, and frontier vision-model design. [highlight](#computer-vision) and [list](docs/SKILLS.md#computer-vision) | [`packs/domains/computer-vision`](packs/domains/computer-vision/ENGAGE.md) | `computer-vision`, or `-AllComputerVision` / `--all-computer-vision` for every skill. |
+| <img src="assets/dots/design.svg" alt="" width="16" height="16"> | <img alt="Design 141" src="https://img.shields.io/badge/Design-141-F0ABFC?style=flat-square&labelColor=16141f"> | React, shadcn, Tailwind, visual and interaction design, Apple HIG, 3D web, art direction, architecture principles, human-centered design, and design systems. [highlight](#design) and [list](docs/SKILLS.md#design) | [`packs/domains/design`](packs/domains/design/ENGAGE.md) | No profile. Install a named skill with `--extra gas-design-<topic>`. |
 | <img src="assets/dots/claude-templates.svg" alt="" width="16" height="16"> | <img alt="Claude templates 860" src="https://img.shields.io/badge/Claude_templates-860-60A5FA?style=flat-square&labelColor=16141f"> | Specialist catalog used from Cursor. The folder name is historical. [list](docs/SKILLS.md#claude-templates) | [`packs/domains/claude-templates`](packs/domains/claude-templates/ENGAGE.md) | No profile. Install a named skill with `--extra`. |
 | <img src="assets/dots/cad.svg" alt="" width="16" height="16"> | <img alt="CAD router 0" src="https://img.shields.io/badge/CAD_router-0-FF8A3D?style=flat-square&labelColor=16141f"> | Router for SolidCraft, SolidWorks, and Fusion. The skill files are the specialty rows below. [list](docs/SKILLS.md#cad) | [`packs/domains/cad`](packs/domains/cad/ENGAGE.md) | `cad` writes a bridge rule and does not copy the specialty trees. |
 | <img src="assets/dots/solidcraft.svg" alt="" width="16" height="16"> | <img alt="SolidCraft 362" src="https://img.shields.io/badge/SolidCraft-362-FF7A45?style=flat-square&labelColor=16141f"> | SolidCraft parametric CAD methodology. [list](docs/SKILLS.md#solidcraft) | [`packs/harvested/skills/SolidCraft`](packs/harvested/skills/SolidCraft) | Not copied by `/equip`. Open from the pack after sync. |
@@ -200,6 +203,7 @@ There is no other `/equip-*` file besides the two below. `/gas-cv-<topic>` is on
 |---|---|---|
 | `/equip` | Install now with [`.cursor/commands/equip.md`](.cursor/commands/equip.md). It runs `scripts/install-into-repo.ps1`. | `-RepoPath`, `-Profile`, `-ExtraSkills`, `-Force`, `-AllComputerVision`. Omit `-RepoPath` to use the current workspace. |
 | `/equip-inspect` | Read the repo, propose a profile and extras, wait for confirmation, then run the same script. The skill caps extras at about 8 names. File: [`.cursor/commands/equip-inspect.md`](.cursor/commands/equip-inspect.md). | `-Profile`, optional `-ExtraSkills`. |
+| `/gas-design-<topic>` | Open that design skill (React, shadcn, Tailwind, visual, Apple HIG, interaction, 3D web, art, architecture, human-centered, design systems). One file per skill in [`.cursor/commands/`](.cursor/commands/). Install one into an app with `--extra gas-design-<topic>` or `-ExtraSkills`. | The topic name. The file, the folder, and the frontmatter `name` are `gas-design-<topic>`. |
 | `/gas-cv-<topic>` | Open that computer vision skill. One file per skill in [`.cursor/commands/`](.cursor/commands/). | The topic name. The file, the folder, and the frontmatter `name` are `gas-cv-<topic>`. |
 
 > [!IMPORTANT]
@@ -215,6 +219,28 @@ flowchart LR
   profiles --> cursor[".cursor/"]
   cursor --> app["app repo"]
 ```
+
+<p align="center"><img src="assets/headers/design.svg" alt="" width="100%"></p>
+
+## Design
+
+Each skill is `/gas-design-<topic>`, in eleven sub-packs under `packs/domains/design/`. Every skill has a workflow, a checklist, and a Sources section that cites official docs, standards, or books. The count is in the [skill overview](#skill-overview).
+
+| Sub-pack | Covers | Start with |
+|---|---|---|
+| [`react/`](packs/domains/design/react/ENGAGE.md) | Component boundaries, state, effects, Server Components, Suspense, Actions, composition, accessible widgets, Motion, transitions, testing | `/gas-design-react-thinking` |
+| [`shadcn/`](packs/domains/design/shadcn/ENGAGE.md) | Setup, theming, registries, customization, forms, data tables, primitives, blocks and charts | `/gas-design-shadcn-setup` |
+| [`tailwind/`](packs/domains/design/tailwind/ENGAGE.md) | v4 setup, theme tokens, responsive and container queries, states, class management, dark mode, prose, motion | `/gas-design-tailwind-v4-setup` |
+| [`gui-visual/`](packs/domains/design/gui-visual/ENGAGE.md) | Hierarchy, type scale and pairing, color theory, OKLCH, contrast, spacing, grids, Gestalt, icons, elevation, data viz, dark themes | `/gas-design-visual-hierarchy` |
+| [`apple-hig/`](packs/domains/design/apple-hig/ENGAGE.md) | HIG principles, Apple button design, Apple-quality web buttons, SF Symbols, typography, Liquid Glass, layout, navigation, motion, accessibility | `/gas-design-apple-buttons` |
+| [`interaction/`](packs/domains/design/interaction/ENGAGE.md) | 32 interaction laws and patterns, from Fitts and Hick to dialogs, drag and drop, command palettes, springs, and view transitions | `/gas-design-ix-principles` |
+| [`3d-web/`](packs/domains/design/3d-web/ENGAGE.md) | When to use 3D, Three.js, R3F, drei, PBR, glTF pipeline, shaders, WebGPU and TSL, post-processing, performance, scroll scenes, physics, accessibility, product viewers | `/gas-design-3d-strategy` |
+| [`art-design/`](packs/domains/design/art-design/ENGAGE.md) | Art direction, design movements, Swiss Style, Bauhaus, Albers, composition, brutalism, generative art, editorial, moodboards | `/gas-design-art-direction` |
+| [`architecture-design/`](packs/domains/design/architecture-design/ENGAGE.md) | Vitruvius, pattern languages, form follows function, proportion, wayfinding, shearing layers, Rams, spatial rhythm | `/gas-design-arch-form-function` |
+| [`human-centered/`](packs/domains/design/human-centered/ENGAGE.md) | HCD process, research, interviews, usability tests, heuristics, cognitive load, JTBD, journey maps, WCAG 2.2, screen readers, inclusive design, deceptive patterns, UX metrics | `/gas-design-hcd-process` |
+| [`design-systems/`](packs/domains/design/design-systems/ENGAGE.md) | Audit, tokens, token pipeline, component APIs, Storybook, visual regression, theming, governance, Figma handoff, a11y CI | `/gas-design-ds-audit` |
+
+Start any task with `/gas-design-start` and finish UI work with `/gas-design-critique`. Open the grouped lists in [docs/DESIGN.md](docs/DESIGN.md). Router: [ENGAGE.md](packs/domains/design/ENGAGE.md). First session: [GETTING-STARTED.md](packs/domains/design/GETTING-STARTED.md). Check the pack: `python3 packs/domains/design/validate_pack.py`.
 
 <p align="center"><img src="assets/headers/computer-vision.svg" alt="" width="100%"></p>
 
@@ -240,6 +266,7 @@ Open the grouped lists in [docs/COMPUTER-VISION.md](docs/COMPUTER-VISION.md). Th
 | `.cursor/` | Live Cursor tree. Generate it. Do not edit it by hand. |
 | `docs/SKILLS.md` | One row per `SKILL.md` file. |
 | `docs/EQUIP.md` | Equip deep dive. The same commands are in [Equip](#equip). |
+| `docs/DESIGN.md` | Design lists by sub-pack. |
 | `docs/COMPUTER-VISION.md` | Computer vision lists by sub-pack. |
 | `docs/REFERENCE.md` | Collaborators, catalog, architecture, and safety. |
 | `START_HERE.md` | Short map of the repo. |
