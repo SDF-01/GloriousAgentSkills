@@ -31,7 +31,7 @@ Do not claim "robust" from a single corrupted photo.
 
 ## People and safety
 
-Robustness here is photometric and camera shift. It is not a license to identify people across sites (`gas-cv-faces`).
+Robustness here is photometric and camera shift. It is not a license to identify people across sites (`gas-cv-faces`). Bounded noise on a model you operate is `gas-cv-adversarial`.
 
 ## Done when
 

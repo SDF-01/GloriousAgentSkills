@@ -4,7 +4,7 @@ Use when building, training, evaluating, exporting, or serving computer vision s
 
 ## When to open this first
 
-User mentions computer vision, OpenCV, YOLO, Ultralytics, Detectron2, MMDetection, SAM, CLIP, DINOv2, timm, torchvision, MediaPipe, Albumentations, COCO, object detection, segmentation, pose, OCR, depth, point cloud, ONNX, TensorRT, OpenVINO, CoreML, TFLite, silhouette outline, or a camera model pipeline.
+User mentions computer vision, OpenCV, YOLO, Ultralytics, Detectron2, MMDetection, SAM, CLIP, DINOv2, timm, torchvision, MediaPipe, Albumentations, COCO, object detection, segmentation, pose, OCR, depth, point cloud, lidar, ONNX, TensorRT, Triton, DeepStream, OpenVINO, CoreML, TFLite, silhouette outline, consent, or a camera model pipeline.
 
 Robot control loops, GPIO, and motor safety stay in `packs/domains/robotics/ENGAGE.md`. Algorithm choice that is not a vision model stays in `packs/domains/algorithms/ENGAGE.md`. Hot-path language tuning stays in `packs/domains/coding/ENGAGE.md`.
 
@@ -17,8 +17,10 @@ Invoke a skill with `/gas-cv-<topic>`. The command file is `.cursor/commands/gas
 3. Building or continuing an in-house encoder: `gas-cv-foundation-flywheel`, then one skill from `foundation/ENGAGE.md`. Do not load the whole sub-pack.
 4. A new task on a public library: `gas-cv-model-selection`, then one task skill.
 5. `gas-cv-training` and `gas-cv-metrics` when weights will be fit or scored.
-6. `gas-cv-export-runtimes` then `gas-cv-edge-deploy` or `gas-cv-model-serving` when a task model leaves the notebook.
+6. `gas-cv-export-runtimes` then `gas-cv-edge-deploy` or `gas-cv-model-serving` when a task model leaves the notebook. Device, browser, and multi-camera serving are `deploy/ENGAGE.md`.
 7. `gas-cv-performance` after a measured baseline, not before.
+8. Lidar, a mesh pose, or a depth camera: `spatial/ENGAGE.md`.
+9. Before promotion: `gas-cv-responsible`.
 
 ## Skills
 

@@ -47,3 +47,11 @@ Install Label Studio locally with `pip install label-studio` and `label-studio s
 Split by video, site, or capture session. Write the list of file stems to `splits/train.txt` and `splits/val.txt` before augmentation. Augmentation never crosses the split.
 
 Then convert with `gas-cv-dataset-formats`.
+
+## Checklist
+
+- [ ] The ontology version is written (`gas-cv-label-ontology`)
+- [ ] A second pass exists or is scheduled (`gas-cv-labeler-qa`)
+- [ ] The split file is by video or site, before augmentation
+- [ ] Fifty images were checked after export
+

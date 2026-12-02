@@ -16,7 +16,7 @@ Make a copy that does not show an identity. This is not face recognition (`gas-c
 
 Run this before the file leaves the environment. Count how many regions you redacted. A dataset card (`gas-cv-dataset-card`) says that redaction happened.
 
-If the purpose is to identify a person, stop. Redaction is the wrong skill, and identification still needs the faces limits.
+If the purpose is to identify a person, stop. Redaction is the wrong skill, and identification still needs the faces limits. Whether you may keep a recognizable person at all is `gas-cv-consent`.
 
 ## Checklist
 

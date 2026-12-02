@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const { spawnSync } = require('node:child_process');
 const { parseArgs } = require('../src/cli');
 const { equip, PROFILES } = require('../src/equip');
 const { recommendProfile, detectSignals } = require('../src/inspect');
@@ -181,4 +182,11 @@ test('detectSignals reads package.json', () => {
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+test('computer vision pack validator passes', () => {
+  const packRoot = path.resolve(__dirname, '..', '..', '..');
+  const script = path.join(packRoot, 'packs', 'domains', 'computer-vision', 'validate_pack.py');
+  const result = spawnSync('python3', [script], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
 });

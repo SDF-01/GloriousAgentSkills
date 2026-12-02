@@ -1,5 +1,5 @@
 ---
-description: Use for /gas-cv-fm-router. Use when deciding which in-house vision foundation skill to open, including data, pretraining, distributed training, adaptation, eval gates, or the embeddings platform.
+description: Use for /gas-cv-fm-router. Use when deciding which in-house vision foundation skill to open, including data, pretraining, patch size, stability, distributed training, adaptation, eval gates, release, or the embeddings platform.
 ---
 
 # /gas-cv-fm-router

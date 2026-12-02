@@ -61,7 +61,10 @@ In Cursor, type the slash command. It opens the skill of the same name.
 2. `/gas-cv-improve-loop`. One hypothesis, one experiment, a frozen val set.
 3. `/gas-cv-framework-map` so the experiment calls their code (PyTorch, Ultralytics, MMDetection, Transformers, or a custom loop).
 4. `/gas-cv-foundation-flywheel` only if the assessment says the backbone features are the limit.
+5. Before a promotion, `/gas-cv-responsible`.
 
 Skill index: `packs/domains/computer-vision/ENGAGE.md`.
 
 Improvement skills: `packs/domains/computer-vision/improve/ENGAGE.md`.
+
+Other routers: `data/ENGAGE.md`, `deploy/ENGAGE.md`, `spatial/ENGAGE.md`, `governance/ENGAGE.md`. The audit and the validator are `AUDIT.md` and `validate_pack.py` in this folder.

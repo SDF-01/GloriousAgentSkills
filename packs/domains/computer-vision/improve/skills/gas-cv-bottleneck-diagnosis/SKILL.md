@@ -35,3 +35,11 @@ run A: +200 labeled helmets, AP 0.12
 run B: yolo26s -> yolo26m, AP 0.13
 next: gas-cv-label-noise on helmet, then reassess
 ```
+
+## Checklist
+
+- [ ] Run A changes data only
+- [ ] Run B changes capacity only
+- [ ] Both scores are on the same val slice
+- [ ] The next skill is named from the two numbers
+

@@ -69,3 +69,11 @@ OKS (object keypoint similarity) is the COCO pose match function. Ultralytics po
 | Low precision, high recall | Too many false boxes, NMS or threshold too loose |
 | Train loss down, val mAP flat | Overfit, leakage, or augments that do not match deployment |
 | One class at 0 AP | Id map off by one, or no val instances |
+
+## Checklist
+
+- [ ] The split is named
+- [ ] Train augmentation is off for the number you quote
+- [ ] The metric matches the task (mAP is not a count)
+- [ ] A failure row in the table was checked before the architecture changes
+

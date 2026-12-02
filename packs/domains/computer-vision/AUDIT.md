@@ -47,3 +47,8 @@ A script checked all 184 skills for:
 ## Counts at audit time
 
 184 skills: applied 24, improve 12, foundation 18, tasks 17, data 10, geometry 8, recipes 7, generative 5, effects 10, evals 12, video 3, training 13, ocr 2, runtimes 3, verticals 10, adapters 7, deploy 10, spatial 8, governance 5.
+
+## Implemented after the audit
+
+Proposals 1 through 5 are in the tree: `validate_pack.py` fails the contract checks, the seven skills have checklists, the parent load order and the flywheel name `gas-cv-responsible`, robustness and redaction point at the governance skills, and `GETTING-STARTED.md` names the new routers. Proposal 6 stands: no merge of the intentional pairs, and no filler skills.
+

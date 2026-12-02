@@ -1,6 +1,6 @@
 ---
 name: gas-cv-fm-router
-description: Use for /gas-cv-fm-router. Use when deciding which in-house vision foundation skill to open, including data, pretraining, distributed training, adaptation, eval gates, or the embeddings platform.
+description: Use for /gas-cv-fm-router. Use when deciding which in-house vision foundation skill to open, including data, pretraining, patch size, stability, distributed training, adaptation, eval gates, release, or the embeddings platform.
 ---
 
 # Foundation router
@@ -30,3 +30,11 @@ If the user wants a full cycle, open `gas-cv-foundation-flywheel` and stop readi
 Using a published DINOv2 or CLIP checkpoint for features is `gas-cv-vision-language`. Training your own is this sub-pack.
 
 Open one skill. Do not stack pretraining and a new data mixture and a new head in one iteration (`gas-cv-foundation-flywheel`).
+
+## Checklist
+
+- [ ] The ask matches one row
+- [ ] A full cycle uses the flywheel instead of this table
+- [ ] Downstream boxes stay in the parent domain
+- [ ] You did not open a second foundation skill in the same pass
+

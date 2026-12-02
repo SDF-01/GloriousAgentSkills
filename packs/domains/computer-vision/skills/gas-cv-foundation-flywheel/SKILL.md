@@ -66,3 +66,11 @@ Append one JSON object (or one MLflow run) before you call the iteration done:
 - Do not pretrain from random init on a web crawl because a downstream detector was weak. Fix the head and the labels first (`gas-cv-detection`, `gas-cv-training`).
 - Do not deploy the checkpoint that was still training when the job died.
 - Do not treat a demo image as a gate.
+
+## Checklist
+
+- [ ] The iteration sentence and the GPU-hour cap exist before launch
+- [ ] License is known
+- [ ] Gates were read from the eval file
+- [ ] `gas-cv-responsible` has no "no" before promotion
+

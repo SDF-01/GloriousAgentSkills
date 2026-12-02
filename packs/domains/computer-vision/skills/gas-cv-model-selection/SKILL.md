@@ -60,3 +60,11 @@ If the goal is an in-house backbone you will keep training, do not start by pick
 ## After the choice
 
 Write down: task, package, version pin, weight file, input size, and the metric you will report. Then open that one skill.
+
+## Checklist
+
+- [ ] The output type is named (boxes, masks, text, or something else)
+- [ ] The package and weight file exist in the version you pin
+- [ ] The metric you will report is named before training
+- [ ] An in-house encoder goes to the flywheel, not to a YOLO default
+

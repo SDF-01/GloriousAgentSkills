@@ -49,3 +49,11 @@ Numbers come from the log. If you did not run it, the cell stays empty.
 - Train and val both rose because the split leaked.
 - Two knobs moved.
 - The deploy preprocess was not the train preprocess.
+
+## Checklist
+
+- [ ] One hypothesis and one change
+- [ ] Val was frozen before the run
+- [ ] The log cell is filled from a command you ran
+- [ ] Stop rules were checked before a second experiment
+
