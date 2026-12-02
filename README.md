@@ -1,4 +1,4 @@
-```
+```text
   ██████████████          ██████████          ██████████████
 ████                    ████      ████      ████
 ████      ██████      ████          ████      ████████████
@@ -13,22 +13,40 @@ Welcome to Glorious Agent Skills (GAS). This is a Cursor-first harness of skills
 
 New here: start with the [quick start](#easy-install-npx) or the [60-second PowerShell install](#60-second-start-powershell-from-this-repo). Installing into another repo is the [/equip reference](#equip). The vision category, all 201 `/gas-cv-` skills, is [Computer Vision](#computer-vision).
 
-# GloriousAgentSkills by SDF-01
+<!-- SKILL_INDEX_TABLE_START -->
+## Skill overview
 
-**Cursor-first agent harness.** Skills, rules, specialist agents, and auto-engage routing you equip into application repos.
+3438 `SKILL.md` files under `packs/`. Each row is one pack. The full list for every row is in [`docs/SKILLS.md`](docs/SKILLS.md).
 
-| | |
-|---|---|
-| Public skills | **~3240** across platform, domains, and CAD specialties |
-| CAD methodology | **720** skills · **~100** rules · chief-engineer / mechanism / manufacturing / verification agents |
-| Source of truth | `packs/` |
-| Live Cursor tree | `.cursor/` (run `sync-cursor-live.ps1`, do **not** `-SkipHarvested`) |
-| Engineer briefing | [`docs/GloriousAgentSkills-Engineer-Report.pdf`](docs/GloriousAgentSkills-Engineer-Report.pdf) |
-| License | MIT |
+| Pack | Skills | What it covers | Folder | Equip |
+|---|---:|---|---|---|
+| Platform | 93 | Shared engineering standards for security, git, testing, and deployment. | [`packs/canonical`](packs/canonical). [list](docs/SKILLS.md#platform) | `standard`, and every profile except `minimal`, copies eight of these. The rest are `--extra`. |
+| AWS | 26 | CDK, IAM, compute, serverless, and Bedrock. | [`packs/domains/aws`](packs/domains/aws/ENGAGE.md). [list](docs/SKILLS.md#aws) | `aws` |
+| Superpowers | 15 | Planning, test-driven development, and debugging workflows. | [`packs/domains/superpowers`](packs/domains/superpowers/ENGAGE.md). [list](docs/SKILLS.md#superpowers) | No profile. `/equip-inspect` may suggest extras. |
+| UI/UX | 39 | Interface design, accessibility, and responsive layout. | [`packs/domains/ui-ux`](packs/domains/ui-ux/ENGAGE.md). [list](docs/SKILLS.md#ui-ux) | `frontend` and `fullstack` |
+| Gamedev | 576 | Unity, Unreal, Godot, Roblox, and web game skills. | [`packs/domains/gamedev`](packs/domains/gamedev/ENGAGE.md). [list](docs/SKILLS.md#gamedev) | `gamedev` |
+| Coding | 14 | Language choice, coding-loop speed, and stdlib-first habits. | [`packs/domains/coding`](packs/domains/coding/ENGAGE.md). [list](docs/SKILLS.md#coding) | No profile. Install a named skill with `--extra`. |
+| Robotics | 7 | Adafruit, Arduino, Raspberry Pi, and general robot loops. | [`packs/domains/robotics`](packs/domains/robotics/ENGAGE.md). [list](docs/SKILLS.md#robotics) | No profile. Install a named skill with `--extra`. |
+| Algorithms | 8 | Algorithm selection, pathfinding, dynamic programming, and estimation. | [`packs/domains/algorithms`](packs/domains/algorithms/ENGAGE.md). [list](docs/SKILLS.md#algorithms) | No profile. Install a named skill with `--extra`. |
+| Computer vision | 201 | OpenCV, training, deployment, and frontier vision-model design. | [`packs/domains/computer-vision`](packs/domains/computer-vision/ENGAGE.md). [in this README](#computer-vision) and [full list](docs/SKILLS.md#computer-vision) | `computer-vision`, or `-AllComputerVision` / `--all-computer-vision` for every skill. |
+| Claude templates | 860 | Specialist catalog used from Cursor. The folder name is historical. | [`packs/domains/claude-templates`](packs/domains/claude-templates/ENGAGE.md). [list](docs/SKILLS.md#claude-templates) | No profile. Install a named skill with `--extra`. |
+| CAD router | 0 | Router for SolidCraft, SolidWorks, and Fusion. The skill files are the specialty rows below. | [`packs/domains/cad`](packs/domains/cad/ENGAGE.md). [list](docs/SKILLS.md#cad) | `cad` writes a bridge rule and does not copy the specialty trees. |
+| SolidCraft | 362 | SolidCraft parametric CAD methodology. | [`packs/harvested/skills/SolidCraft`](packs/harvested/skills/SolidCraft). [list](docs/SKILLS.md#solidcraft) | Not copied by `/equip`. Open from the pack after sync. |
+| SolidWorks Agent | 358 | SolidWorks Agent methodology. Most names also exist in the SolidCraft tree. | [`packs/harvested/skills/SolidWorks Agent`](packs/harvested/skills/SolidWorks Agent). [list](docs/SKILLS.md#solidworks) | Not copied by `/equip`. Open from the pack after sync. |
+| Fritzing | 1 | Breadboard and electronics schematic harness. | [`packs/harvested/skills/Fritzing`](packs/harvested/skills/Fritzing). [list](docs/SKILLS.md#fritzing) | No profile. Install a named skill with `--extra`. |
+| Reverse Engineer Anything | 5 | Local reverse-engineering workflows. | [`packs/harvested/skills/Reverse Engineer Anything`](packs/harvested/skills/Reverse Engineer Anything). [list](docs/SKILLS.md#rea) | No profile. Install a named skill with `--extra`. |
+| Runtime archive | 873 | Claude template archive for non-Cursor adapters. Most names also exist under Claude templates. | [`packs/runtimes`](packs/runtimes). [list](docs/SKILLS.md#runtimes) | Not installed by `/equip`. |
+| **Total** | **3438** | Every `SKILL.md` under `packs/` | | |
 
-Open this repo (or an equipped app) in **Cursor**. The agent reads `.cursor/rules`, discovers skills, and follows routing.
+The SolidWorks Agent count repeats names that also sit in SolidCraft. The runtime archive repeats names that also sit in Claude templates. Those are separate files, so they are both in the total.
 
----
+## Repo layout
+
+Source of truth is `packs/`. The live Cursor tree is `.cursor/` (generate it with `scripts/sync-cursor-live.ps1`, and do not pass `-SkipHarvested`). Engineer briefing: [`docs/GloriousAgentSkills-Engineer-Report.pdf`](docs/GloriousAgentSkills-Engineer-Report.pdf). License: MIT.
+
+Open this repo, or an equipped app, in Cursor. The agent reads `.cursor/rules`, discovers skills, and follows routing.
+
+<!-- SKILL_INDEX_TABLE_END -->
 
 ## Easy install (npx)
 
