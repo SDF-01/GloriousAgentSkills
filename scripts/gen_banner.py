@@ -206,7 +206,7 @@ def main() -> None:
     # Footer rule and status
     draw.line((120, 640, 1080, 640), fill=(64, 52, 88, 255), width=1)
     status_font = ImageFont.truetype(FONT_REG, 16)
-    status = "skills online  ·  3,438 loaded  ·  ready to equip"
+    status = "skills online  ·  3,579 loaded  ·  ready to equip"
     sw = draw.textlength(status, font=status_font)
     draw.text(((WIDTH - sw) / 2, 662), status, font=status_font, fill=(120, 210, 170, 255))
 
@@ -295,7 +295,7 @@ def build_svg() -> str:
     )
     parts.append('<line x1="120" y1="640" x2="1080" y2="640" stroke="#403458"/>')
     parts.append(
-        '<text x="600" y="678" text-anchor="middle" fill="#78d2aa" font-family="DejaVu Sans Mono, monospace" font-size="16">skills online  ·  3,438 loaded  ·  ready to equip</text>'
+        '<text x="600" y="678" text-anchor="middle" fill="#78d2aa" font-family="DejaVu Sans Mono, monospace" font-size="16">skills online  ·  3,579 loaded  ·  ready to equip</text>'
     )
     parts.append("</svg>")
     return "\n".join(parts) + "\n"

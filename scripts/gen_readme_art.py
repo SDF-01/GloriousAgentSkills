@@ -26,6 +26,7 @@ PALETTE = {
     "robotics": "#3DD68C",
     "algorithms": "#2DD4BF",
     "computer-vision": "#22D3EE",
+    "design": "#F0ABFC",
     "claude-templates": "#60A5FA",
     "cad": "#FF8A3D",
     "solidcraft": "#FF7A45",
@@ -47,6 +48,7 @@ SECTIONS = [
     ("quick-start", "QUICK START"),
     ("overview", "SKILL OVERVIEW"),
     ("equip", "EQUIP"),
+    ("design", "DESIGN"),
     ("computer-vision", "COMPUTER VISION"),
     ("repo-layout", "REPO LAYOUT"),
     ("contributing", "CONTRIBUTING"),
@@ -83,10 +85,11 @@ def shield(label: str, message: str, color: str, style: str = "flat-square") -> 
     )
 
 
-def badge_row(total: int, cv: int) -> str:
+def badge_row(total: int, cv: int, design: int = 0) -> str:
     items = [
         (shield("skills", str(total), PALETTE["platform"], "for-the-badge"), f"{total} skills"),
         (shield("computer vision", str(cv), PALETTE["computer-vision"], "for-the-badge"), f"{cv} computer vision skills"),
+        *([(shield("design", str(design), PALETTE["design"], "for-the-badge"), f"{design} design skills")] if design else []),
         (shield("license", "MIT", PALETTE["license"], "for-the-badge"), "MIT license"),
         ("https://img.shields.io/badge/node-%3E%3D18-3DD68C?style=for-the-badge&labelColor=16141f", "Node 18 or newer"),
         (shield("Cursor", "first", PALETTE["gamedev"], "for-the-badge"), "Cursor first"),

@@ -150,7 +150,7 @@ function copySkill(skillName, sourceRoot, repoPath, force, packRoot) {
     const rel = path.relative(from, file);
     copyFileSafe(file, path.join(toRoot, rel), force);
   }
-  if (packRoot && String(skillName).startsWith('gas-cv-')) {
+  if (packRoot && /^gas-(cv|design)-/.test(String(skillName))) {
     const cmd = path.join(packRoot, '.cursor', 'commands', `${skillName}.md`);
     if (exists(cmd)) {
       copyFileSafe(
@@ -263,6 +263,7 @@ Re-run equip after updating the pack.
   const gameSkills = path.join(packRoot, 'packs', 'domains', 'gamedev', 'skills');
   const awsSkills = path.join(packRoot, 'packs', 'domains', 'aws', 'skills');
   const spSkills = path.join(packRoot, 'packs', 'domains', 'superpowers', 'skills');
+  const designDomain = path.join(packRoot, 'packs', 'domains', 'design');
   const claudeSkills = path.join(
     packRoot,
     'packs',
@@ -450,6 +451,7 @@ Do not copy the full CAD skill trees into this app unless you need them offline.
         gameSkills,
         awsSkills,
         spSkills,
+        designDomain,
         cvDomain,
         cvSkills,
         cvFoundationSkills,

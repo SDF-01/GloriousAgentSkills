@@ -205,6 +205,16 @@ foreach ($kv in $domainMap.GetEnumerator()) {
   }
 }
 
+# Design domain: top-level skills\ plus every sub-pack skills\ folder (react, shadcn, tailwind, ...).
+$designRoot = Join-Path $Root 'packs\domains\design'
+if (Test-Path -LiteralPath $designRoot) {
+  Get-ChildItem -LiteralPath $designRoot -Recurse -Directory -Filter skills -ErrorAction SilentlyContinue | ForEach-Object {
+    Get-ChildItem -LiteralPath $_.FullName -Directory -Filter 'gas-design-*' -ErrorAction SilentlyContinue | ForEach-Object {
+      Add-CategorizedSkill 'design' $_.Name $_.FullName
+    }
+  }
+}
+
 # Foundation sub-pack stays beside the applied CV skills in the same live category.
 # Every skills/ directory under the domain (foundation, improve, tasks, geometry, recipes, generative).
 $cvRoot = Join-Path $Root 'packs\domains\computer-vision'

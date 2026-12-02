@@ -1,0 +1,15 @@
+---
+description: Route frontend design, React, shadcn, Tailwind, Apple HIG, interaction, 3D web, art direction, HCD, and design-system work to packs/domains/design
+alwaysApply: false
+---
+
+# Design domain
+
+When the task is about how an interface looks, behaves, or is researched and validated (React or shadcn components, Tailwind tokens, typography, color, layout, Apple-style controls, interaction patterns, motion, 3D websites, art direction, accessibility, usability, or a design system):
+
+1. Read `packs/domains/design/ENGAGE.md`.
+2. Run `gas-design-start` to record the stack and existing design system. Stay inside that system.
+3. Open one sub-pack router and one or two skills. Do not load the whole category.
+4. Use `gas-design-hcd-wcag` while designing, not after.
+5. Finish UI work with `gas-design-critique`.
+6. Do not invent API names or version numbers. Read the installed library docs when a call fails.
