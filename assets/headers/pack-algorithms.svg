@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="96" viewBox="0 0 1200 96" role="img" aria-label="ALGORITHMS">
+  <rect width="1200" height="96" fill="#08080e"/>
+  <rect x="8" y="10" width="1184" height="76" rx="18" fill="#101018" stroke="#3a344e"/>
+  <rect x="8" y="10" width="10" height="76" rx="5" fill="#2DD4BF"/>
+  <g fill="#2DD4BF">
+    <circle cx="58" cy="36" r="3"/><circle cx="72" cy="36" r="3"/><circle cx="86" cy="36" r="3"/>
+    <circle cx="58" cy="50" r="3"/><circle cx="72" cy="50" r="4"/><circle cx="86" cy="50" r="3"/>
+    <circle cx="58" cy="64" r="3"/><circle cx="72" cy="64" r="3"/><circle cx="86" cy="64" r="3"/>
+    <circle cx="58" cy="84" r="2"/><circle cx="86" cy="84" r="2"/>
+  </g>
+  <text x="112" y="74" fill="#2DD4BF" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="36" font-weight="700">ALGORITHMS</text>
+</svg>
