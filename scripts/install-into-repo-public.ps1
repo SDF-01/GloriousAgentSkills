@@ -46,7 +46,7 @@ function Copy-Skill([string]$SkillName, [string]$SourceRoot) {
   }
   $to = Join-Path $RepoPath ".cursor\skills\$SkillName"
   Get-ChildItem -LiteralPath $from -Recurse -File -ErrorAction SilentlyContinue |
-    Where-Object { $_.Extension -match '\.(md|mdc|json|yml|yaml|txt)$' } |
+    Where-Object { $_.Extension -match '\.(md|mdc|json|yml|yaml|txt|py)$' } |
     ForEach-Object {
       $rel = $_.FullName.Substring($from.Length).TrimStart('\')
       Copy-FileSafe $_.FullName (Join-Path $to $rel) | Out-Null

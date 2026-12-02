@@ -172,7 +172,7 @@ Coverage includes harness / prompt-to-parametric, assemblies, print DFM, vehicle
 
 | Area | Skills | Open first |
 |---|---:|---|
-| OpenCV, YOLO and other open models, training, export, plus an in-house foundation loop | 58 | [`packs/domains/computer-vision/ENGAGE.md`](packs/domains/computer-vision/ENGAGE.md) |
+| OpenCV, YOLO and other open models, training, export, plus an in-house foundation loop | 59 | [`packs/domains/computer-vision/ENGAGE.md`](packs/domains/computer-vision/ENGAGE.md) |
 
 Applied skills cover I/O, classic OpenCV, data, detection, segmentation, pose, OCR, tracking, depth, and serving. The foundation sub-pack (`foundation/ENGAGE.md`) is the train, evaluate, deploy, and collect loop. Start an iteration at `cv-foundation-flywheel`. Equip profile: `computer-vision`.
 

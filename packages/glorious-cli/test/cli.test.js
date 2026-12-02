@@ -87,8 +87,8 @@ test('all computer vision flag copies a geometry skill without other domains', (
   const packRoot = path.resolve(__dirname, '..', '..', '..');
   const names = listComputerVisionSkills(packRoot);
   assert.ok(names.includes('cv-stereo'));
-  assert.ok(names.includes('cv-assess-existing'));
-  assert.ok(names.length >= 50);
+  assert.ok(names.includes('cv-silhouette-outline'));
+  assert.ok(names.length >= 59);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gas-cv-all-'));
   try {
     equip({
@@ -101,6 +101,11 @@ test('all computer vision flag copies a geometry skill without other domains', (
     assert.ok(fs.existsSync(path.join(tmp, '.cursor', 'skills', 'cv-stereo', 'SKILL.md')));
     assert.ok(
       fs.existsSync(path.join(tmp, '.cursor', 'skills', 'cv-recipe-documents', 'SKILL.md'))
+    );
+    assert.ok(
+      fs.existsSync(
+        path.join(tmp, '.cursor', 'skills', 'cv-silhouette-outline', 'silhouette_outline.py')
+      )
     );
     assert.equal(
       fs.existsSync(path.join(tmp, '.cursor', 'skills', 'godot-gdscript', 'SKILL.md')),

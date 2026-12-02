@@ -182,6 +182,7 @@ foreach ($engage in @(
   'packs\domains\computer-vision\GETTING-STARTED.md',
   'packs\domains\computer-vision\foundation\ENGAGE.md',
   'packs\domains\computer-vision\improve\ENGAGE.md',
+  'packs\domains\computer-vision\effects\ENGAGE.md',
   'packs\domains\claude-templates\ENGAGE.md',
   'packs\runtimes\ADAPTERS.md'
 )) {

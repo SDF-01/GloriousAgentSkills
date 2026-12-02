@@ -4,7 +4,7 @@ Use when building, training, evaluating, exporting, or serving computer vision s
 
 ## When to open this first
 
-User mentions computer vision, OpenCV, YOLO, Ultralytics, Detectron2, MMDetection, SAM, CLIP, DINOv2, timm, torchvision, MediaPipe, Albumentations, COCO, object detection, segmentation, pose, OCR, depth, point cloud, ONNX, TensorRT, OpenVINO, CoreML, TFLite, or a camera model pipeline.
+User mentions computer vision, OpenCV, YOLO, Ultralytics, Detectron2, MMDetection, SAM, CLIP, DINOv2, timm, torchvision, MediaPipe, Albumentations, COCO, object detection, segmentation, pose, OCR, depth, point cloud, ONNX, TensorRT, OpenVINO, CoreML, TFLite, silhouette outline, or a camera model pipeline.
 
 Robot control loops, GPIO, and motor safety stay in `packs/domains/robotics/ENGAGE.md`. Algorithm choice that is not a vision model stays in `packs/domains/algorithms/ENGAGE.md`. Hot-path language tuning stays in `packs/domains/coding/ENGAGE.md`.
 
@@ -59,6 +59,7 @@ Robot control loops, GPIO, and motor safety stay in `packs/domains/robotics/ENGA
 | `geometry/ENGAGE.md` | Stereo and multi-view |
 | `recipes/ENGAGE.md` | Inspection and document photos |
 | `generative/ENGAGE.md` | Synthetic train images |
+| `effects/ENGAGE.md` | Silhouette outline and similar video strokes |
 
 ## Foundation sub-pack
 

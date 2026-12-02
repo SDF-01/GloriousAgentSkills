@@ -76,7 +76,7 @@ const CANONICAL_RULE_NAMES = new Set([
   'git-hygiene.mdc',
 ]);
 
-const TEXT_EXT = new Set(['.md', '.mdc', '.json', '.yml', '.yaml', '.txt']);
+const TEXT_EXT = new Set(['.md', '.mdc', '.json', '.yml', '.yaml', '.txt', '.py']);
 
 function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true });
