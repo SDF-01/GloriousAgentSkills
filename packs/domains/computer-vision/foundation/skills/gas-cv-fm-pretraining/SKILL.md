@@ -46,6 +46,8 @@ The upstream development branch has been mid-refactor. If `import open_clip_trai
 
 Contrastive runs need captions. MAE does not. Do not point a CLIP job at shards with empty captions (`gas-cv-fm-data-curation`).
 
+A sigmoid loss, latent-target prediction, native aspect ratio, or a language decoder are not this table. Those decisions are `gas-cv-frontier-router`.
+
 ## Scaling
 
 Do not quote a law you have not fit.

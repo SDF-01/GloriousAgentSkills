@@ -172,7 +172,7 @@ Coverage includes harness / prompt-to-parametric, assemblies, print DFM, vehicle
 
 | Area | Skills | Open first |
 |---|---:|---|
-| OpenCV, YOLO and other open models, training, export, plus an in-house foundation loop | 184 | [`packs/domains/computer-vision/ENGAGE.md`](packs/domains/computer-vision/ENGAGE.md) |
+| OpenCV, YOLO and other open models, training, export, plus an in-house foundation loop | 201 | [`packs/domains/computer-vision/ENGAGE.md`](packs/domains/computer-vision/ENGAGE.md) |
 
 GAS CV is the computer-vision category: classic OpenCV, open models, training, eval, export, and an in-house foundation loop an agent can repeat. It is for a new vision project and for a teammate who already has a model. That teammate does not port their trainer. They start from the assessment.
 
@@ -215,8 +215,9 @@ Where to start: a model that already exists opens `/gas-cv-assess-existing`, the
 | Deploy | 10 | `/gas-cv-triton`, `/gas-cv-deepstream`, `/gas-cv-infer-cost` |
 | Spatial | 8 | `/gas-cv-lidar`, `/gas-cv-object-pose`, `/gas-cv-depth-sensors` |
 | Governance | 5 | `/gas-cv-license`, `/gas-cv-consent`, `/gas-cv-responsible` |
+| Frontier | 17 | `/gas-cv-frontier-design`, `/gas-cv-siglip`, `/gas-cv-vlm-design` |
 
-184 skills. The short catalog row above this section is the same count.
+201 skills. The short catalog row above this section is the same count. The paper list is [`FRONTIER-RESEARCH.md`](packs/domains/computer-vision/FRONTIER-RESEARCH.md).
 
 ### Algorithms
 

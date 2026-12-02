@@ -20,6 +20,7 @@ If the user wants a full cycle, open `gas-cv-foundation-flywheel` and stop readi
 | Average two checkpoints | `gas-cv-fm-merge` |
 | New data must not wipe the old slice | `gas-cv-fm-continual` |
 | Hand someone a checkpoint | `gas-cv-fm-release` |
+| A frontier choice that is not MAE, DINO, or CLIP | `gas-cv-frontier-router` |
 | torchrun, FSDP, DeepSpeed, resume, Slurm | `gas-cv-fm-distributed-train` |
 | Linear probe, detection head, LoRA, distill | `gas-cv-fm-adaptation` |
 | ImageNet, COCO, ADE20K, internal gate, model card | `gas-cv-fm-evaluation` |

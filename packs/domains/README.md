@@ -13,7 +13,7 @@ Specialized libraries ingested from `plugins-mirror`. Use these **by intent**, n
 | Coding (lang + loop + speed) | `coding/` | `coding/ENGAGE.md` | 13 |
 | Robotics | `robotics/` | `robotics/ENGAGE.md` | 7 |
 | Algorithms | `algorithms/` | `algorithms/ENGAGE.md` | 8 |
-| Computer vision | `computer-vision/` | `computer-vision/ENGAGE.md` | 184 |
+| Computer vision | `computer-vision/` | `computer-vision/ENGAGE.md` | 201 |
 
 ## Efficient engage
 

@@ -21,6 +21,7 @@ Invoke a skill with `/gas-cv-<topic>`. The command file is `.cursor/commands/gas
 7. `gas-cv-performance` after a measured baseline, not before.
 8. Lidar, a mesh pose, or a depth camera: `spatial/ENGAGE.md`.
 9. Before promotion: `gas-cv-responsible`.
+10. A new encoder design that is not yet MAE, DINO, or CLIP: `frontier/ENGAGE.md`.
 
 ## Skills
 
@@ -74,6 +75,7 @@ Invoke a skill with `/gas-cv-<topic>`. The command file is `.cursor/commands/gas
 | `deploy/ENGAGE.md` | Triton, DeepStream, browser, mobile, accelerators, cloud, cost |
 | `spatial/ENGAGE.md` | Lidar, fusion, 3D tracks, pose, bird's-eye, grasp, depth cameras |
 | `governance/ENGAGE.md` | License, consent, fairness, robustness, the ship checklist |
+| `frontier/ENGAGE.md` | Design choices for an in-house frontier vision or vision-language model |
 | `adapters/ENGAGE.md` | TensorFlow, JAX, ONNX, OpenMMLab, Paddle, TAO, and the predict template |
 
 ## Foundation sub-pack

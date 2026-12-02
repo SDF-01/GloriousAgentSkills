@@ -181,6 +181,7 @@ foreach ($engage in @(
   'packs\domains\computer-vision\ENGAGE.md',
   'packs\domains\computer-vision\GETTING-STARTED.md',
   'packs\domains\computer-vision\AUDIT.md',
+  'packs\domains\computer-vision\FRONTIER-RESEARCH.md',
   'packs\domains\computer-vision\validate_pack.py',
   'packs\domains\computer-vision\foundation\ENGAGE.md',
   'packs\domains\computer-vision\improve\ENGAGE.md',

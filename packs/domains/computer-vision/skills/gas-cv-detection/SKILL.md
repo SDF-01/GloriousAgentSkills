@@ -63,6 +63,8 @@ with torch.inference_mode():
 
 Text queries are lower case and end with a period in the Grounding DINO examples. Confirm on the model card. This is zero-shot. It is not a substitute for `model.val` mAP on your classes until you measure it.
 
+Open-vocabulary detection at web scale is the same task. OWLv2 (Minderer, Gritsenko, and Houlsby, 2023, https://arxiv.org/abs/2306.09683) self-trains boxes on image-text pairs and filters the pseudo-labels. If you do that, keep the human-labeled val set out of the pseudo-label pool (`gas-cv-auto-label`). Do not add a second detection skill for it.
+
 ## Detectron2
 
 Install from the official repo, matching your torch and CUDA. There is no universal PyPI wheel.
