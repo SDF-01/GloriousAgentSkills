@@ -38,6 +38,12 @@ The deltas are the product's, written by a person. Do not invent a tolerance in 
 
 Run eval off the training process, from the saved checkpoint, so a bug in the train loop's metric cannot grade itself.
 
+## CI
+
+This is the regression gate in CI. Do not add a second skill.
+
+The job checks out the commit, loads the candidate weights, runs the frozen suite, and exits non-zero when `promote.yaml` fails. It does not download a test split, and it does not retune thresholds. A green train log is not a green gate. Dataset protocol cards (`gas-cv-eval-coco` and the others) are what the job is allowed to call.
+
 ## Model card
 
 Same change as the promotion. Sections:

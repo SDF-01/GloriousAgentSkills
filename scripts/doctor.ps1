@@ -190,6 +190,7 @@ foreach ($engage in @(
   'packs\domains\computer-vision\runtimes\ENGAGE.md',
   'packs\domains\computer-vision\verticals\ENGAGE.md',
   'packs\domains\computer-vision\adapters\ENGAGE.md',
+  'packs\domains\computer-vision\data\ENGAGE.md',
   'packs\domains\claude-templates\ENGAGE.md',
   'packs\runtimes\ADAPTERS.md'
 )) {

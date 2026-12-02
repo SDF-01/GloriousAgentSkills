@@ -23,9 +23,13 @@ If they have no source id, the parent folder or the filename prefix is the first
 
 ## Sampling
 
+This is the frame-sampling procedure. Do not add a second skill for it.
+
 - Pick a documented stride (every Nth frame, or 1 fps). Adjacent frames are not independent samples.
-- Keep the id on every frame so the check still runs after you tile or crop.
+- Write the rule: uniform stride, or 1 fps, or a keyframe only when you also keep a uniform sample to compare. Keeping only high-motion frames trains a different problem than the video you will run.
+- Keep `source_id` on every frame so the leak check still runs after you tile or crop.
 - Val and test are scenes the train set never saw. A new day from the same camera can still leak if the background is fixed. Say so, and prefer a held-out camera when they have one (`gas-cv-domain-shift`).
+- Store the stride and the frame index in the manifest (`gas-cv-data-contract` once that schema exists, or in the table you already have).
 
 ## After you delete the leak
 

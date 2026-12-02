@@ -7,6 +7,19 @@ description: Use for /gas-cv-training. Use when training or fine-tuning a comput
 
 Start from pretrained weights. Random initialization is for a new head on a backbone you already trust, not for a detector on 200 images.
 
+## Which fine-tune
+
+Pick one. This is the strategy choice. Do not add a second skill.
+
+| Situation | Do |
+|---|---|
+| Linear readout of an encoder you pretrained | `gas-cv-fm-adaptation` probe, backbone frozen |
+| Small set, pretrained detector or classifier | Freeze the backbone, train the head, then unfreeze at a lower learning rate |
+| You must not rewrite the base weight file | LoRA in `gas-cv-fm-adaptation` |
+| The recipe that produced the checkpoint says full fine-tune | Follow that recipe, one learning-rate change at a time (`gas-cv-lr-schedule`) |
+
+A new strategy and a new augmentation in one run is not a result.
+
 ## Transfer learning
 
 1. Load a checkpoint trained on a large set (COCO, ImageNet).

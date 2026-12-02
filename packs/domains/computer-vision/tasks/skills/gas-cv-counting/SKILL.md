@@ -15,9 +15,14 @@ Count matched objects, not raw boxes.
 - Tiles (`gas-cv-small-objects`) double-count the overlap unless the merge step ran.
 - Tracks (`gas-cv-tracking`) count ids, not boxes per frame, when the question is "unique objects in the clip". A broken id that splits one person into three is a count error. Reset ids on a cut.
 
-## Density
+## Density (crowds)
 
-Use a density model only if objects overlap so hard that boxes are not the representation (crowds). The target is a sum of the density map. Check that the sum on a blank image is near zero.
+Use a density map when people overlap so hard that boxes are not the object. This is the crowd skill. Do not add a second one.
+
+- The label is points, or a density built from those points. The count is the sum of the map, not the number of local peaks, unless you measured peaks against the point count.
+- A blank image sums near zero. If it does not, the model is biased high and the MAE will lie.
+- Score MAE and RMSE of the count (`gas-cv-metrics` does not apply as mAP here).
+- Split by scene. The same plaza in train and val memorizes the crowd.
 
 ## Leakage
 

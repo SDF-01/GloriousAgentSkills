@@ -57,7 +57,8 @@ Invoke a skill with `/gas-cv-<topic>`. The command file is `.cursor/commands/gas
 |---|---|
 | `improve/ENGAGE.md` | Error analysis, labels, calibration, robustness, ablations, reproducibility |
 | `foundation/ENGAGE.md` | Data engine, pretraining, distributed train, eval gates, embeddings |
-| `tasks/ENGAGE.md` | Small objects, video leakage, imbalance, shift, anomaly, counting |
+| `tasks/ENGAGE.md` | Panoptic, keypoints, tracking, retrieval, lanes, and the earlier task failures |
+| `data/ENGAGE.md` | Simulators, auto-label, FiftyOne, contracts, redaction, versions |
 | `geometry/ENGAGE.md` | Stereo and multi-view |
 | `recipes/ENGAGE.md` | Inspection and document photos |
 | `generative/ENGAGE.md` | Synthetic train images |

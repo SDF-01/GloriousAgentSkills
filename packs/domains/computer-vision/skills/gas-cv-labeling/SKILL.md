@@ -15,7 +15,7 @@ A model cannot outgrow its label rules. Write the rules before the first box.
 - What is ignored (motion blur, tiny distant objects, reflections).
 - Who may appear in the images, and whether identity is in scope (`gas-cv-faces`).
 
-One object, one annotation. Do not invent classes mid-project without a version bump of the label spec.
+One object, one annotation. Class names, parents, and exclusive groups are `gas-cv-label-ontology`. Do not invent classes mid-project without a version bump of that spec. Agreement between labelers is `gas-cv-labeler-qa`.
 
 ## Tools
 

@@ -15,7 +15,7 @@ Quote per-class AP or recall next to the mean. A 0.9 mAP with one class at 0.05 
    - Ultralytics: their class weights or a data mix they document for the version you pin. Read the train settings page rather than inventing a flag.
    - A custom sampler: oversample the rare class's images, not the same single image a thousand times.
    - Loss weight inverse to frequency, capped so one class does not own the gradient.
-4. **More labels** of that class from the real distribution. Synthetic copies are `gas-cv-generative-aug` and stay out of val.
+4. **More labels** of that class from the real distribution. Finding those images in an unlabeled pool is `gas-cv-long-tail`. Synthetic copies are `gas-cv-generative-aug` and stay out of val.
 
 Change only one of step 3's methods per cycle (`gas-cv-ablations`).
 

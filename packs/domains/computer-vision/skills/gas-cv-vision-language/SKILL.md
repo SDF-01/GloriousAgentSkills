@@ -49,7 +49,7 @@ text = tokenizer(["a photo of a cat", "a photo of a dog"])
 
 ## DINOv2 features
 
-Use this for retrieval, clustering, or a linear probe. Do not read a class name out of a raw embedding.
+Use this for features. The index, the gallery split, and recall at K are `gas-cv-image-retrieval`. Do not read a class name out of a raw embedding.
 
 ```python
 from transformers import AutoImageProcessor, AutoModel

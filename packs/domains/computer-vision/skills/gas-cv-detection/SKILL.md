@@ -30,7 +30,9 @@ yolo val model=runs/detect/train/weights/best.pt data=data.yaml
 
 YOLO26 keeps a one-to-many head (NMS, the default) and a one-to-one head (`nms=False` on predict, val, or export). Do not mix the two when you compare mAP. Docs: https://docs.ultralytics.com/models/yolo26
 
-Oriented boxes: `yolo26n-obb.pt` and the OBB dataset format. Do not force axis-aligned labels into an OBB model.
+Oriented boxes, including ones that are not on a map: `yolo26n-obb.pt` and the OBB dataset format for the version you pin (four corners or xywhr, normalized). Do not force axis-aligned labels into an OBB model. Aerial tiles, GeoTIFF, and a geographic split stay in `gas-cv-aerial`. There is no second rotated-box skill.
+
+Open-vocabulary detection is the Grounding DINO section below. A text prompt and no labeled set is that path, not a new command. If the installed Ultralytics package ships a World or YOLOE weight, use the file its docs name. Do not invent `yolo26n-world.pt`.
 
 Train details live in `gas-cv-training`. Dataset YAML lives in `gas-cv-dataset-formats`.
 

@@ -43,12 +43,14 @@ Save with `model.save_pretrained` for a PEFT adapter. A raw `state_dict` of only
 
 ## Distillation
 
-The student is the model you will export (`gas-cv-export-runtimes`).
+This is the distillation recipe for an encoder student and for a task student. Do not add a second skill.
 
-- Match the teacher's frozen features (cosine or MSE on the named tensor), or the teacher's logits on a labeled head.
-- Record teacher checkpoint id and temperature if you use KL.
-- The gate is the student's score on the suite, not the training loss.
-- A student that was not evaluated does not replace the teacher in the registry.
+The student is the model you will export (`gas-cv-export-runtimes`). The teacher is frozen.
+
+- Logits: KL divergence with a temperature. Softmax both sides at that temperature, then multiply the loss by the temperature squared if you are matching the usual KD scaling. Record the temperature. Do not also add a second KL on raw scores.
+- Features: cosine or MSE on one named tensor you printed. Match shapes before the loss.
+- One of those losses, plus the labeled loss if you have labels. Adding both feature and logit losses in the same run is two changes (`gas-cv-ablations`).
+- Val is the student's score on the suite, not the KD loss. A student that was not evaluated does not replace the teacher in the registry.
 
 ## Checklist
 

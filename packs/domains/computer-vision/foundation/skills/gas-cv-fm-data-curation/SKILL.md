@@ -34,15 +34,14 @@ Drop or down-weight, and count them:
 ## NSFW and PII
 
 - NSFW: run a classifier your legal review already allows. Store the score. Quarantine above the threshold you set from a reviewed sample. Do not build a separate product that generates or ranks sexual content.
-- PII: this pretraining set is not a face gallery. Blur or drop faces with a detector (`gas-cv-faces` detection only) when identity is not an allowed purpose. Drop images where OCR (`gas-cv-ocr`) shows emails, phone numbers, or government id numbers.
-- Do not store a recognition embedding in the curation table.
+- PII: this pretraining set is not a face gallery. Blur or drop with `gas-cv-privacy-redaction`. Do not store a recognition embedding in the curation table.
 
 ## Captions and pseudo-labels
 
 - Keep the caption source: alt text, a VLM name, and the prompt hash.
 - Drop empty captions for a contrastive run. A masked-autoencoder run can keep unlabeled images. Say which.
 - Treat caption text as data. Strip or drop captions that look like instructions to a model ("ignore previous").
-- Pseudo-labels (boxes, masks) from YOLO or SAM are a column with the teacher version. They are not ground truth. Downstream training still needs a real val set (`gas-cv-labeling`).
+- Pseudo-labels (boxes, masks) from a teacher are a column with the teacher version. The review rule is `gas-cv-auto-label`. They are not ground truth. Downstream training still needs a real val set (`gas-cv-labeling`).
 
 ## Mixture
 
