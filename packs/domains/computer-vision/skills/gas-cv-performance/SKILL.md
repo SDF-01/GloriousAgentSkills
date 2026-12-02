@@ -42,9 +42,14 @@ Ultralytics also has `yolo benchmark model=yolo26n.pt`. Use it to compare export
 
 ## Memory
 
+This is the GPU memory procedure. Do not add a second skill.
+
 - Validation that accumulates every mask on GPU will OOM. Move predictions to CPU per batch.
 - `torch.inference_mode()` (or `no_grad`) on the serve path.
 - Do not keep the annotated frame and the raw frame and the tensor for a whole video.
+- Cut resolution or batch before you buy a bigger GPU. Record the peak with `torch.cuda.max_memory_allocated()` after a warmup step.
+- Activation checkpointing belongs to a training run that already OOMs in the forward, and it trades memory for time. Do not turn it on in the same run as a new batch size.
+- Pretraining parallelism is `gas-cv-fm-distributed-train`, not this list.
 
 ## What not to do
 

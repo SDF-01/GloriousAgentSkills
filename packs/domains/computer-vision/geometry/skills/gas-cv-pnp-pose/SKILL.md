@@ -5,7 +5,7 @@ description: Use for /gas-cv-pnp-pose. Use when estimating the pose of a known 3
 
 # Perspective-n-point pose
 
-The camera is already calibrated (`gas-cv-camera-calibration`). You have 3D points on the object and the matching 2D pixels. `solvePnP` returns the object pose in the camera frame.
+The camera is already calibrated (`gas-cv-camera-calibration`). You have 3D points on the object and the matching 2D pixels. `solvePnP` returns the object pose in the camera frame. A mesh or a learned pose model with no point list is `gas-cv-object-pose`.
 
 ```python
 ok, rvec, tvec = cv2.solvePnP(

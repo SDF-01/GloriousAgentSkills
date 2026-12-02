@@ -27,6 +27,13 @@ Open `gas-cv-foundation-flywheel` and follow it. It points at the skill for each
 | 8 | `gas-cv-fm-adaptation` | Probe, head, LoRA, or distill |
 | 9 | `gas-cv-fm-embeddings-platform` | Serve vectors |
 | 10 | `gas-cv-fm-continuous-training` | Failures, registry, shadow, drift |
+| 11 | `gas-cv-fm-patch` | Patch size and position grid |
+| 12 | `gas-cv-fm-scaling` | A small scaling comparison |
+| 13 | `gas-cv-fm-stability` | A ViT run that diverges |
+| 14 | `gas-cv-fm-checkpoint` | Shape change or head strip |
+| 15 | `gas-cv-fm-merge` | Average of two finished checkpoints |
+| 16 | `gas-cv-fm-continual` | New data without wiping the old slice |
+| 17 | `gas-cv-fm-release` | The files you hand someone |
 
 Downstream boxes, masks, and OCR still use the parent task skills. This sub-pack does not reimplement YOLO.
 

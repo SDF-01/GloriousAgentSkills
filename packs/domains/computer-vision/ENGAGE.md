@@ -62,13 +62,16 @@ Invoke a skill with `/gas-cv-<topic>`. The command file is `.cursor/commands/gas
 | `geometry/ENGAGE.md` | Stereo and multi-view |
 | `recipes/ENGAGE.md` | Inspection and document photos |
 | `generative/ENGAGE.md` | Synthetic train images |
-| `effects/ENGAGE.md` | Silhouette outline, matting, trails, highlight |
+| `effects/ENGAGE.md` | Outline, matting, rotoscope, pose graphics, AR, stabilize |
 | `evals/ENGAGE.md` | ImageNet, COCO, LVIS, ADE20K, Cityscapes, MOT file protocols |
 | `video/ENGAGE.md` | Action clips, VideoMAE, temporal localization |
 | `training/ENGAGE.md` | Detector and segmentation training internals, tracking metrics |
 | `ocr/ENGAGE.md` | Script-specific OCR and page layout |
 | `runtimes/ENGAGE.md` | QAT, TensorRT, OpenVINO |
-| `verticals/ENGAGE.md` | Medical images and aerial GeoTIFF |
+| `verticals/ENGAGE.md` | Medical, aerial, assembly, checkout, site work, wildlife, broadcast, driving |
+| `deploy/ENGAGE.md` | Triton, DeepStream, browser, mobile, accelerators, cloud, cost |
+| `spatial/ENGAGE.md` | Lidar, fusion, 3D tracks, pose, bird's-eye, grasp, depth cameras |
+| `governance/ENGAGE.md` | License, consent, fairness, robustness, the ship checklist |
 | `adapters/ENGAGE.md` | TensorFlow, JAX, ONNX, OpenMMLab, Paddle, TAO, and the predict template |
 
 ## Foundation sub-pack

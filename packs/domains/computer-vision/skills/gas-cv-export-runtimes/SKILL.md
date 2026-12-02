@@ -67,7 +67,7 @@ compiled = core.compile_model("model.xml", "CPU")  # or an .onnx path
 
 ## CoreML and TFLite
 
-Use Ultralytics `format="coreml"` or `format="tflite"` on the OS that toolchain expects (CoreML tools on macOS). Do not promise a CoreML file from a Linux CI image unless that image has the toolchain and you ran it.
+Use Ultralytics `format="coreml"` or `format="tflite"` on the OS that toolchain expects (CoreML tools on macOS). Do not promise a CoreML file from a Linux CI image unless that image has the toolchain and you ran it. The iOS app is `gas-cv-coreml-app`. The Android app is `gas-cv-litert-android`.
 
 ## Quantization rules
 

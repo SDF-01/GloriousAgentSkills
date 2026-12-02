@@ -67,7 +67,9 @@ Kubernetes: use the cluster's existing PyTorchJob or indexed job. Do not invent 
 
 ## When it is slow or dead
 
-Log images/sec, GPU util, and data-wait time separately.
+This is the multi-node debug. Do not add a second skill.
+
+Log images/sec, GPU util, and data-wait time separately. Set `NCCL_DEBUG=INFO` only for the failing job, and turn it off after. A hang that is one rank waiting on a collective is a deadlock or a missed barrier, not a reason to raise the timeout until the job "finishes".
 
 - High data wait: loader, shard storage, or too few workers. Not FSDP.
 - Hang at step 0: rank mismatch, a shard missing on one node, or NCCL and a firewall. Compare `world_size` to `nodes * gpus`.

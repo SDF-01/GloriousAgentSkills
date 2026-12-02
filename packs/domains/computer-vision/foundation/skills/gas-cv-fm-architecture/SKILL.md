@@ -57,6 +57,8 @@ cost = gpu_hours * dollars_per_gpu_hour
 
 Write the cap into the iteration sentence (`gas-cv-foundation-flywheel`). The job dies at the cap.
 
+This is the cluster cost log. Do not add a second skill. After the run, record GPU-hours from the scheduler (Slurm `Elapsed` times GPU count, or the cloud invoice). Compare that to the cap. If you do not have a dollar rate, stop at GPU-hours. Inference cost per image is `gas-cv-infer-cost`, not this plan.
+
 ## Checklist
 
 - [ ] Family yaml has patch, resolution, dim, depth, width

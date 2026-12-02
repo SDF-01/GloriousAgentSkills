@@ -13,7 +13,13 @@ If the user wants a full cycle, open `gas-cv-foundation-flywheel` and stop readi
 | Can we download or ingest these images or videos | `gas-cv-fm-data-sourcing` |
 | Dedup, blur, NSFW, captions, mix weights | `gas-cv-fm-data-curation` |
 | Tars, WebDataset, data version pin | `gas-cv-fm-data-shards` |
-| MAE, DINO-style, CLIP-style, patch size | `gas-cv-fm-pretraining` |
+| MAE, DINO-style, CLIP-style, patch size | `gas-cv-fm-pretraining`, then `gas-cv-fm-patch` |
+| Loss spikes on a ViT | `gas-cv-fm-stability` |
+| A scaling comparison | `gas-cv-fm-scaling` |
+| Resize a position table or strip a head | `gas-cv-fm-checkpoint` |
+| Average two checkpoints | `gas-cv-fm-merge` |
+| New data must not wipe the old slice | `gas-cv-fm-continual` |
+| Hand someone a checkpoint | `gas-cv-fm-release` |
 | torchrun, FSDP, DeepSpeed, resume, Slurm | `gas-cv-fm-distributed-train` |
 | Linear probe, detection head, LoRA, distill | `gas-cv-fm-adaptation` |
 | ImageNet, COCO, ADE20K, internal gate, model card | `gas-cv-fm-evaluation` |

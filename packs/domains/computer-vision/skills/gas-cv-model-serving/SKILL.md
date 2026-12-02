@@ -61,11 +61,7 @@ async def predict(file: UploadFile = File(...)):
 
 ## Triton
 
-Use Triton (or another model server) when you have several models, dynamic batching, or a GPU shared by many clients. A one-model internal tool does not need Triton.
-
-- The model repository layout is Triton's (`config.pbtxt`, version folder). Follow the current Triton model-repository doc for ONNX or TensorRT.
-- Set `max_batch_size` only if the ONNX graph has a dynamic batch dimension. A static batch of 1 will not dynamic-batch.
-- Client: `tritonclient.http` or grpc. Pin the client version to the server.
+Use Triton when you have several models, dynamic batching, or a GPU shared by many clients. A one-model internal tool does not need Triton. The repository, `config.pbtxt`, dynamic batch, and the client are `gas-cv-triton`.
 
 ## Checklist
 

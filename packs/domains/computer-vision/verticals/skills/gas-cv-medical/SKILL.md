@@ -34,7 +34,7 @@ Masks from a reader are not automatic truth. Report the split by patient, not by
 
 ## Claims
 
-Report Dice or detection metrics you computed (`gas-cv-segmentation-training`, `gas-cv-metrics`). Do not compare them to a clinical outcome you did not measure. Do not invent a regulatory clearance.
+Report Dice or detection metrics you computed (`gas-cv-segmentation-training`, `gas-cv-metrics`). Do not compare them to a clinical outcome you did not measure. Do not invent a regulatory clearance. A review queue around these files is `gas-cv-clinical-workflow`.
 
 ## Checklist
 

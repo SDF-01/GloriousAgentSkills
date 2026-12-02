@@ -47,6 +47,8 @@ Drop or down-weight, and count them:
 
 Write source weights in the manifest. A single website must not be most of the tokens unless that is the product. Temperature sampling (flatten the weights) is a choice you record. Do not change the mixture in the same iteration as the optimizer (`gas-cv-foundation-flywheel`).
 
+This is the mixture experiment. Do not add a second skill. Change one source weight, or the temperature, per run (`gas-cv-ablations`). The probe is the same frozen suite (`gas-cv-fm-evaluation`). A prettier mix that does not move the probe is not a result. Record the weights next to the data version.
+
 ## Checklist
 
 - [ ] Exact, perceptual, and embedding passes have counts

@@ -19,7 +19,7 @@ The class names in the simulator must match `gas-cv-label-ontology`. A sim class
 
 ## Use
 
-Domain randomization (light, texture, pose) is one experiment (`gas-cv-ablations`). Train on sim plus real only if real-val moves. Sim images never enter val. A perfect sim mAP is not the product metric (`gas-cv-domain-shift`).
+Domain randomization (light, texture, pose) is one experiment (`gas-cv-ablations`). Train on sim plus real only if real-val moves. Sim images never enter val. A perfect sim mAP is not the product metric (`gas-cv-domain-shift`). Judging the gap is `gas-cv-sim-to-real`.
 
 ## Checklist
 
