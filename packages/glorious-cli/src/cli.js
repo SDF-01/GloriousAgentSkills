@@ -26,6 +26,8 @@ Commands:
 Options:
   --profile <name>   ${PROFILES.join(' | ')} (default: standard)
   --extra <list>     Comma-separated skill folder names
+  --all-computer-vision
+                     With --profile computer-vision, copy every CV skill
   --force            Overwrite existing files
   --pack <path>      Use a local pack/harness root instead of cache/clone
   --repo <url>       Git remote for pack cache (default: ${DEFAULT_REPO})
@@ -53,6 +55,7 @@ function parseArgs(argv) {
     path: '',
     profile: 'standard',
     extra: '',
+    allComputerVision: false,
     force: false,
     pack: '',
     repo: DEFAULT_REPO,
@@ -66,6 +69,10 @@ function parseArgs(argv) {
     if (a === '-h' || a === '--help') {
       args.command = 'help';
       return args;
+    }
+    if (a === '--all-computer-vision') {
+      args.allComputerVision = true;
+      continue;
     }
     if (a === '--force') {
       args.force = true;
@@ -194,6 +201,7 @@ async function main(argv) {
       repoPath: args.path || process.cwd(),
       profile: args.profile,
       extraSkills: extras,
+      allComputerVision: args.allComputerVision,
       force: args.force,
     });
     return;

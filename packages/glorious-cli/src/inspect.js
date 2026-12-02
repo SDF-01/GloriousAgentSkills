@@ -26,6 +26,9 @@ function detectSignals(repoPath) {
       }
       if (/three|phaser|pixi|babylon|unity|godot/.test(blob)) signals.add('gamedev');
       if (/aws-cdk|@aws-sdk|serverless/.test(blob)) signals.add('aws');
+      if (/opencv|ultralytics|albumentations|open-clip|open_clip|detectron/.test(blob)) {
+        signals.add('computer-vision');
+      }
     } catch {
       /* ignore bad package.json */
     }
@@ -58,11 +61,20 @@ function detectSignals(repoPath) {
   }
 
   const readme = readText(path.join(repoPath, 'README.md')).toLowerCase();
+  const pythonDeps = [
+    readText(path.join(repoPath, 'requirements.txt')),
+    readText(path.join(repoPath, 'pyproject.toml')),
+  ]
+    .join('\n')
+    .toLowerCase();
   if (/unity|unreal|godot|roblox|phaser|game design|gdd/.test(readme)) {
     signals.add('gamedev');
   }
   if (/aws|cdk|lambda|bedrock|iam/.test(readme)) signals.add('aws');
   if (/fusion|solidworks|solidcraft|cad\b/.test(readme)) signals.add('cad');
+  if (/opencv|ultralytics|yolo|computer vision|albumentations/.test(`${readme}\n${pythonDeps}`)) {
+    signals.add('computer-vision');
+  }
 
   return [...signals];
 }
@@ -81,6 +93,7 @@ function recommendProfile(signals) {
     return 'gamedev';
   }
   if (signals.includes('aws')) return 'aws';
+  if (signals.includes('computer-vision')) return 'computer-vision';
   if (signals.includes('frontend') && signals.includes('backend')) return 'fullstack';
   if (signals.includes('frontend') || signals.includes('expo')) return 'frontend';
   if (signals.includes('node') || signals.includes('python') || signals.includes('rust') || signals.includes('go')) {

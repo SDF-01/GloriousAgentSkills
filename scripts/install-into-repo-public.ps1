@@ -2,10 +2,11 @@
 [CmdletBinding()]
 param(
   [string]$RepoPath = '',
-  [ValidateSet('minimal', 'standard', 'frontend', 'fullstack', 'gamedev', 'aws')]
+  [ValidateSet('minimal', 'standard', 'frontend', 'fullstack', 'gamedev', 'aws', 'computer-vision')]
   [string]$Profile = 'standard',
   [string]$ExtraSkills = '',
-  [switch]$Force
+  [switch]$Force,
+  [switch]$AllComputerVision
 )
 
 $ErrorActionPreference = 'Stop'
@@ -45,11 +46,15 @@ function Copy-Skill([string]$SkillName, [string]$SourceRoot) {
   }
   $to = Join-Path $RepoPath ".cursor\skills\$SkillName"
   Get-ChildItem -LiteralPath $from -Recurse -File -ErrorAction SilentlyContinue |
-    Where-Object { $_.Extension -match '\.(md|mdc|json|yml|yaml|txt)$' } |
+    Where-Object { $_.Extension -match '\.(md|mdc|json|yml|yaml|txt|py)$' } |
     ForEach-Object {
       $rel = $_.FullName.Substring($from.Length).TrimStart('\')
       Copy-FileSafe $_.FullName (Join-Path $to $rel) | Out-Null
     }
+  $cmd = Join-Path $Root ".cursor\commands\$SkillName.md"
+  if ($SkillName.StartsWith('gas-cv-') -and (Test-Path -LiteralPath $cmd)) {
+    Copy-FileSafe $cmd (Join-Path $RepoPath ".cursor\commands\$SkillName.md") | Out-Null
+  }
 }
 
 function Copy-NamedSkills([string[]]$Names, [string[]]$Roots) {
@@ -64,7 +69,18 @@ function Copy-NamedSkills([string[]]$Names, [string[]]$Roots) {
         break
       }
     }
-    if (-not $done) { Copy-Skill $s $Roots[0] }
+    if (-not $done) {
+      foreach ($rootDir in $Roots) {
+        if (-not (Test-Path -LiteralPath $rootDir)) { continue }
+        $hit = Get-ChildItem -LiteralPath $rootDir -Recurse -Directory -Filter $s -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($hit) {
+          Copy-Skill $s $rootDir
+          $done = $true
+          break
+        }
+      }
+    }
+    if (-not $done) { Write-Host "missing skill $s" -ForegroundColor DarkYellow }
   }
 }
 
@@ -95,6 +111,9 @@ $gameSkills = Join-Path $Root 'packs\domains\gamedev\skills'
 $awsSkills = Join-Path $Root 'packs\domains\aws\skills'
 $spSkills = Join-Path $Root 'packs\domains\superpowers\skills'
 $claudeSkills = Join-Path $Root 'packs\domains\claude-templates\skills'
+$cvSkills = Join-Path $Root 'packs\domains\computer-vision\skills'
+$cvFoundationSkills = Join-Path $Root 'packs\domains\computer-vision\foundation\skills'
+$cvDomain = Join-Path $Root 'packs\domains\computer-vision'
 
 $standardSkills = @(
   'global-task-completion-checklist',
@@ -134,6 +153,15 @@ $awsStarter = @(
   'aws-security',
   'signing-in-to-aws'
 )
+$computerVisionStarter = @(
+  'gas-cv-assess-existing',
+  'gas-cv-improve-loop',
+  'gas-cv-framework-map',
+  'gas-cv-metrics',
+  'gas-cv-model-selection',
+  'gas-cv-foundation-flywheel',
+  'gas-cv-fm-router'
+)
 
 switch ($Profile) {
   'minimal' { }
@@ -160,6 +188,26 @@ switch ($Profile) {
     $agent = Join-Path $Root 'packs\domains\aws\agents\aws-specialist.md'
     Copy-FileSafe $agent (Join-Path $RepoPath '.cursor\agents\aws-specialist.md') | Out-Null
   }
+  'computer-vision' {
+    Copy-NamedSkills ($standardSkills + $computerVisionStarter) @($cvDomain, $canonicalSkills)
+    $rule = Join-Path $Root 'packs\domains\computer-vision\rules\computer-vision-domain.mdc'
+    Copy-FileSafe $rule (Join-Path $RepoPath '.cursor\rules\computer-vision-domain.mdc') | Out-Null
+    $agent = Join-Path $Root 'packs\domains\computer-vision\agents\computer-vision-specialist.md'
+    Copy-FileSafe $agent (Join-Path $RepoPath '.cursor\agents\computer-vision-specialist.md') | Out-Null
+    Copy-FileSafe (Join-Path $cvDomain 'GETTING-STARTED.md') (Join-Path $RepoPath '.cursor\computer-vision\GETTING-STARTED.md') | Out-Null
+  }
+}
+
+if ($AllComputerVision) {
+  if (-not (Test-Path -LiteralPath $cvDomain)) { throw "Computer vision domain not found: $cvDomain" }
+  $cvNames = @(
+    Get-ChildItem -LiteralPath $cvDomain -Recurse -File -Filter SKILL.md -ErrorAction SilentlyContinue |
+      ForEach-Object { $_.Directory.Name } |
+      Select-Object -Unique
+  )
+  Write-Host "All computer-vision skills ($($cvNames.Count))" -ForegroundColor Cyan
+  Copy-NamedSkills $cvNames @($cvDomain)
+  Copy-FileSafe (Join-Path $cvDomain 'GETTING-STARTED.md') (Join-Path $RepoPath '.cursor\computer-vision\GETTING-STARTED.md') | Out-Null
 }
 
 if ($Profile -eq 'frontend' -or $Profile -eq 'fullstack') {
@@ -184,6 +232,9 @@ if ($extraList.Count -gt 0) {
     $gameSkills,
     $awsSkills,
     $spSkills,
+    $cvDomain,
+    $cvSkills,
+    $cvFoundationSkills,
     $claudeSkills
   )
   Copy-NamedSkills $extraList $extraRoots

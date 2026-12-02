@@ -1,0 +1,16 @@
+---
+description: Route computer vision, OpenCV, YOLO, and vision-model work to packs/domains/computer-vision
+alwaysApply: false
+---
+
+# Computer vision domain
+
+When the task is about images, video, cameras, OpenCV, detection, segmentation, pose, OCR, depth, or vision model training and deployment:
+
+1. Read `packs/domains/computer-vision/ENGAGE.md`.
+2. An existing model: `GETTING-STARTED.md`, then `gas-cv-assess-existing`, then `gas-cv-improve-loop`. Stay in their framework (`gas-cv-framework-map`).
+3. In-house foundation training: `gas-cv-foundation-flywheel`, then `packs/domains/computer-vision/foundation/ENGAGE.md`.
+4. If the library is not chosen, open `gas-cv-model-selection`.
+5. Open one task skill. Add `gas-cv-training` and `gas-cv-metrics` only when weights are fit or scored.
+6. For motors, GPIO, or robot safety, also open `packs/domains/robotics/ENGAGE.md`.
+7. Do not invent model scores, FPS, or package APIs. Measure, and read the installed library docs when a call fails.

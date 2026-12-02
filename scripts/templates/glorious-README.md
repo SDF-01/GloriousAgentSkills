@@ -25,7 +25,7 @@ npx glorious-agent-skills inspect .
 npx glorious-agent-skills doctor
 ```
 
-Profiles: `minimal` · `standard` · `frontend` · `fullstack` · `gamedev` · `aws` · `cad`
+Profiles: `minimal` · `standard` · `frontend` · `fullstack` · `gamedev` · `aws` · `cad` · `computer-vision`
 
 ```bash
 npx glorious-agent-skills equip . --profile gamedev --extra gdd-author,game-feel
@@ -73,7 +73,7 @@ This harness is built with (and ships methodology for) these projects. Use their
 
 **Design / UI upstreams** (skills and plugins you wire beside this pack; not vendored as app code): **[Mobbin](https://mobbin.com)**, **[Figma](https://www.figma.com)** (+ Figma MCP), **superdesign**, **[shadcn](https://ui.shadcn.com)**, plus selected frontend design skill sources listed in [`packs/domains/ui-ux/ENGAGE.md`](packs/domains/ui-ux/ENGAGE.md).
 
-**Also mirrored as domains:** AWS (CDK / Bedrock / well-architected), gamedev engines, coding-language optimization, robotics (Adafruit / Arduino / Pi), algorithms, and the large specialist catalog under `claude-templates/` (consumed from Cursor; name is historical).
+**Also mirrored as domains:** AWS (CDK / Bedrock / well-architected), gamedev engines, coding-language optimization, robotics (Adafruit / Arduino / Pi), algorithms, computer vision (OpenCV through an in-house foundation loop), and the large specialist catalog under `claude-templates/` (consumed from Cursor; name is historical).
 
 ---
 
@@ -168,6 +168,57 @@ Coverage includes harness / prompt-to-parametric, assemblies, print DFM, vehicle
 |---|---:|---|
 | Adafruit, Arduino, Pi, sense-plan-act | 7 | [`packs/domains/robotics/ENGAGE.md`](packs/domains/robotics/ENGAGE.md) |
 
+### Computer vision
+
+| Area | Skills | Open first |
+|---|---:|---|
+| OpenCV, YOLO and other open models, training, export, plus an in-house foundation loop | 201 | [`packs/domains/computer-vision/ENGAGE.md`](packs/domains/computer-vision/ENGAGE.md) |
+
+GAS CV is the computer-vision category: classic OpenCV, open models, training, eval, export, and an in-house foundation loop an agent can repeat. It is for a new vision project and for a teammate who already has a model. That teammate does not port their trainer. They start from the assessment.
+
+Install from this repo into the app repo (not into the pack):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\install-into-repo.ps1 `
+  -RepoPath "C:\path\to\your-app" -Profile computer-vision
+```
+
+```bash
+npx glorious-agent-skills equip ./your-app --profile computer-vision
+node packages/glorious-cli/bin/gas.js equip ./your-app --profile computer-vision --pack .
+```
+
+A subset adds names: `--extra gas-cv-error-analysis,gas-cv-calibration` or `-ExtraSkills` with the same list. The whole category and nothing else: `--all-computer-vision` or `-AllComputerVision`.
+
+Every skill is `/gas-cv-<topic>`. The command file, the folder, and the frontmatter `name` are `gas-cv-<topic>` with no leading slash.
+
+Where to start: a model that already exists opens `/gas-cv-assess-existing`, then `/gas-cv-improve-loop`. An in-house encoder opens `/gas-cv-foundation-flywheel`. Promotion opens `/gas-cv-responsible`. Details: [`GETTING-STARTED.md`](packs/domains/computer-vision/GETTING-STARTED.md). Index: [`ENGAGE.md`](packs/domains/computer-vision/ENGAGE.md). Findings: [`AUDIT.md`](packs/domains/computer-vision/AUDIT.md).
+
+| Sub-pack | Skills | Key skills |
+|---|---:|---|
+| Applied | 24 | `/gas-cv-model-selection`, `/gas-cv-detection`, `/gas-cv-training`, `/gas-cv-metrics` |
+| Improve | 12 | `/gas-cv-assess-existing`, `/gas-cv-improve-loop`, `/gas-cv-framework-map` |
+| Foundation | 18 | `/gas-cv-foundation-flywheel`, `/gas-cv-fm-pretraining`, `/gas-cv-fm-release` |
+| Tasks | 17 | `/gas-cv-panoptic`, `/gas-cv-tracking`, `/gas-cv-image-retrieval` |
+| Data | 10 | `/gas-cv-auto-label`, `/gas-cv-dataset-qa`, `/gas-cv-data-versioning` |
+| Geometry | 8 | `/gas-cv-camera-calibration`, `/gas-cv-stereo`, `/gas-cv-slam` |
+| Recipes | 7 | `/gas-cv-recipe-inspection`, `/gas-cv-recipe-documents`, `/gas-cv-recipe-retail-shelf` |
+| Generative | 5 | `/gas-cv-generative-aug`, `/gas-cv-controlnet`, `/gas-cv-inpainting` |
+| Effects | 10 | `/gas-cv-silhouette-outline`, `/gas-cv-background-matting`, `/gas-cv-rotoscope` |
+| Evals | 12 | `/gas-cv-eval-coco`, `/gas-cv-eval-imagenet`, `/gas-cv-significance` |
+| Video | 3 | `/gas-cv-action-recognition`, `/gas-cv-videomae`, `/gas-cv-temporal-detection` |
+| Training | 13 | `/gas-cv-detector-training`, `/gas-cv-lr-schedule`, `/gas-cv-overfit` |
+| OCR | 2 | `/gas-cv-ocr-scripts`, `/gas-cv-document-layout` |
+| Runtimes | 3 | `/gas-cv-tensorrt`, `/gas-cv-openvino`, `/gas-cv-qat` |
+| Verticals | 10 | `/gas-cv-medical`, `/gas-cv-aerial`, `/gas-cv-driving` |
+| Adapters | 7 | `/gas-cv-adapter-template`, `/gas-cv-adapter-onnx`, `/gas-cv-adapter-tensorflow` |
+| Deploy | 10 | `/gas-cv-triton`, `/gas-cv-deepstream`, `/gas-cv-infer-cost` |
+| Spatial | 8 | `/gas-cv-lidar`, `/gas-cv-object-pose`, `/gas-cv-depth-sensors` |
+| Governance | 5 | `/gas-cv-license`, `/gas-cv-consent`, `/gas-cv-responsible` |
+| Frontier | 17 | `/gas-cv-frontier-design`, `/gas-cv-siglip`, `/gas-cv-vlm-design` |
+
+201 skills. The short catalog row above this section is the same count. The paper list is [`FRONTIER-RESEARCH.md`](packs/domains/computer-vision/FRONTIER-RESEARCH.md).
+
 ### Algorithms
 
 | Area | Skills | Open first |
@@ -210,6 +261,7 @@ Folder name is historical. Load **one** skill after the category index. Consumed
 | `fullstack` | frontend + API contract skills | Full-stack apps |
 | `gamedev` | Game starter skills + specialist | Games |
 | `aws` | AWS starter skills + specialist | Cloud / CDK / IAM / serverless |
+| `computer-vision` | Platform hygiene plus vision starter skills and the foundation flywheel | OpenCV, detection, or an in-house vision encoder |
 
 See `.cursor/commands/equip.md` (`/equip`). Prefer thin equip over copying the entire library into every app.
 
@@ -241,6 +293,7 @@ See `.cursor/commands/equip.md` (`/equip`). Prefer thin equip over copying the e
 | Gameplay / engine | `packs/domains/gamedev/ENGAGE.md` |
 | Language / coding loop / speed | `packs/domains/coding/ENGAGE.md` |
 | Arduino / Adafruit / Pi | `packs/domains/robotics/ENGAGE.md` |
+| Computer vision / foundation model | `packs/domains/computer-vision/ENGAGE.md` |
 | Algorithm choice | `packs/domains/algorithms/ENGAGE.md` |
 | Niche specialist procedure | `packs/domains/claude-templates/ENGAGE.md` → one skill |
 | Ready to merge / deploy | `testing-test-before-complete` + `deployment-*` + `security-*` |
@@ -262,7 +315,8 @@ Cursor is primary. The same pack library is wired for Claude Code, Codex, Antigr
 packs/                          ← source of truth
   canonical/                    ← platform skills + rules
   domains/                      ← aws, ui-ux, gamedev, coding, robotics,
-                                  algorithms, superpowers, claude-templates, cad
+                                  algorithms, computer-vision, superpowers,
+                                  claude-templates, cad
   harvested/                    ← SolidCraft, SolidWorks Agent, Fritzing, REA
   runtimes/                     ← adapters + template archive
 scripts/                        ← sync, equip, doctor, report, export
