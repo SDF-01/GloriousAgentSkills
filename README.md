@@ -174,7 +174,49 @@ Coverage includes harness / prompt-to-parametric, assemblies, print DFM, vehicle
 |---|---:|---|
 | OpenCV, YOLO and other open models, training, export, plus an in-house foundation loop | 184 | [`packs/domains/computer-vision/ENGAGE.md`](packs/domains/computer-vision/ENGAGE.md) |
 
-Applied skills cover I/O, classic OpenCV, data, detection, segmentation, pose, OCR, tracking, depth, and serving. The foundation sub-pack (`foundation/ENGAGE.md`) is the train, evaluate, deploy, and collect loop. Start an iteration at `gas-cv-foundation-flywheel`. Equip profile: `computer-vision`.
+GAS CV is the computer-vision category: classic OpenCV, open models, training, eval, export, and an in-house foundation loop an agent can repeat. It is for a new vision project and for a teammate who already has a model. That teammate does not port their trainer. They start from the assessment.
+
+Install from this repo into the app repo (not into the pack):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\install-into-repo.ps1 `
+  -RepoPath "C:\path\to\your-app" -Profile computer-vision
+```
+
+```bash
+npx glorious-agent-skills equip ./your-app --profile computer-vision
+node packages/glorious-cli/bin/gas.js equip ./your-app --profile computer-vision --pack .
+```
+
+A subset adds names: `--extra gas-cv-error-analysis,gas-cv-calibration` or `-ExtraSkills` with the same list. The whole category and nothing else: `--all-computer-vision` or `-AllComputerVision`.
+
+Every skill is `/gas-cv-<topic>`. The command file, the folder, and the frontmatter `name` are `gas-cv-<topic>` with no leading slash.
+
+Where to start: a model that already exists opens `/gas-cv-assess-existing`, then `/gas-cv-improve-loop`. An in-house encoder opens `/gas-cv-foundation-flywheel`. Promotion opens `/gas-cv-responsible`. Details: [`GETTING-STARTED.md`](packs/domains/computer-vision/GETTING-STARTED.md). Index: [`ENGAGE.md`](packs/domains/computer-vision/ENGAGE.md). Findings: [`AUDIT.md`](packs/domains/computer-vision/AUDIT.md).
+
+| Sub-pack | Skills | Key skills |
+|---|---:|---|
+| Applied | 24 | `/gas-cv-model-selection`, `/gas-cv-detection`, `/gas-cv-training`, `/gas-cv-metrics` |
+| Improve | 12 | `/gas-cv-assess-existing`, `/gas-cv-improve-loop`, `/gas-cv-framework-map` |
+| Foundation | 18 | `/gas-cv-foundation-flywheel`, `/gas-cv-fm-pretraining`, `/gas-cv-fm-release` |
+| Tasks | 17 | `/gas-cv-panoptic`, `/gas-cv-tracking`, `/gas-cv-image-retrieval` |
+| Data | 10 | `/gas-cv-auto-label`, `/gas-cv-dataset-qa`, `/gas-cv-data-versioning` |
+| Geometry | 8 | `/gas-cv-camera-calibration`, `/gas-cv-stereo`, `/gas-cv-slam` |
+| Recipes | 7 | `/gas-cv-recipe-inspection`, `/gas-cv-recipe-documents`, `/gas-cv-recipe-retail-shelf` |
+| Generative | 5 | `/gas-cv-generative-aug`, `/gas-cv-controlnet`, `/gas-cv-inpainting` |
+| Effects | 10 | `/gas-cv-silhouette-outline`, `/gas-cv-background-matting`, `/gas-cv-rotoscope` |
+| Evals | 12 | `/gas-cv-eval-coco`, `/gas-cv-eval-imagenet`, `/gas-cv-significance` |
+| Video | 3 | `/gas-cv-action-recognition`, `/gas-cv-videomae`, `/gas-cv-temporal-detection` |
+| Training | 13 | `/gas-cv-detector-training`, `/gas-cv-lr-schedule`, `/gas-cv-overfit` |
+| OCR | 2 | `/gas-cv-ocr-scripts`, `/gas-cv-document-layout` |
+| Runtimes | 3 | `/gas-cv-tensorrt`, `/gas-cv-openvino`, `/gas-cv-qat` |
+| Verticals | 10 | `/gas-cv-medical`, `/gas-cv-aerial`, `/gas-cv-driving` |
+| Adapters | 7 | `/gas-cv-adapter-template`, `/gas-cv-adapter-onnx`, `/gas-cv-adapter-tensorflow` |
+| Deploy | 10 | `/gas-cv-triton`, `/gas-cv-deepstream`, `/gas-cv-infer-cost` |
+| Spatial | 8 | `/gas-cv-lidar`, `/gas-cv-object-pose`, `/gas-cv-depth-sensors` |
+| Governance | 5 | `/gas-cv-license`, `/gas-cv-consent`, `/gas-cv-responsible` |
+
+184 skills. The short catalog row above this section is the same count.
 
 ### Algorithms
 
