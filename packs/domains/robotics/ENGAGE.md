@@ -13,6 +13,7 @@ User mentions robot, robotics, Arduino, Adafruit, CircuitPython, Feather, Metro,
 3. Cross-cutting: `robotics-general` for architecture; then `robotics-sensors-buses`, `robotics-actuators`, `robotics-control-pid` as needed.
 4. For path planning / filters / estimation, also open `packs/domains/algorithms/ENGAGE.md` (`graph-pathfinding`, `state-estimation`).
 5. For host-side performance code, open `packs/domains/coding/ENGAGE.md`.
+6. For camera models, detection, or training a vision encoder, open `packs/domains/computer-vision/ENGAGE.md`.
 
 ## Skills in this domain
 

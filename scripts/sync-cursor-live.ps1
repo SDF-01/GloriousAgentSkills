@@ -195,12 +195,24 @@ $domainMap = @{
   'coding' = 'coding'
   'robotics' = 'robotics'
   'algorithms' = 'algorithms'
+  'computer-vision' = 'computer-vision'
 }
 foreach ($kv in $domainMap.GetEnumerator()) {
   $src = Join-Path $Root "packs\domains\$($kv.Key)\skills"
   if (-not (Test-Path -LiteralPath $src)) { continue }
   Get-ChildItem -LiteralPath $src -Directory | ForEach-Object {
     Add-CategorizedSkill $kv.Value $_.Name $_.FullName
+  }
+}
+
+# Foundation sub-pack stays beside the applied CV skills in the same live category.
+# Every skills/ directory under the domain (foundation, improve, tasks, geometry, recipes, generative).
+$cvRoot = Join-Path $Root 'packs\domains\computer-vision'
+if (Test-Path -LiteralPath $cvRoot) {
+  Get-ChildItem -LiteralPath $cvRoot -Recurse -Directory -Filter skills -ErrorAction SilentlyContinue | ForEach-Object {
+    Get-ChildItem -LiteralPath $_.FullName -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+      Add-CategorizedSkill 'computer-vision' $_.Name $_.FullName
+    }
   }
 }
 
@@ -267,7 +279,7 @@ if (-not $SkipHarvested) {
 $ruleStats = [ordered]@{ linked = 0; exists = 0; skip = 0; copied = 0 }
 
 # Clear old category junctions under rules that we manage (keep master flat mdc files)
-@('ai','backend','database','deployment','documentation','frontend','fullstack','global','project-profile','python','security','testing','_harvested','_user-global','projects','domains','cad','gamedev','aws','ui-ux','superpowers','coding','robotics','algorithms','harness') | ForEach-Object {
+@('ai','backend','database','deployment','documentation','frontend','fullstack','global','project-profile','python','security','testing','_harvested','_user-global','projects','domains','cad','gamedev','aws','ui-ux','superpowers','coding','robotics','algorithms','computer-vision','harness') | ForEach-Object {
   $p = Join-Path $ruleDest $_
   if ((Test-Path -LiteralPath $p) -and (Test-Reparse $p)) { Remove-Reparse $p }
 }
@@ -383,6 +395,7 @@ Get-ChildItem -LiteralPath (Join-Path $Root 'packs\canonical\agents') -File -Fil
     'coding' { $cat = 'coding' }
     'robotics' { $cat = 'robotics' }
     'algorithms' { $cat = 'algorithms' }
+    'computer-vision' { $cat = 'computer-vision' }
     'claude-templates' { $cat = 'claude-templates' }
     'harness' { $cat = 'harness' }
   }
@@ -401,6 +414,7 @@ Get-ChildItem -LiteralPath (Join-Path $Root 'packs\domains') -Directory -ErrorAc
     'coding' { 'coding' }
     'robotics' { 'robotics' }
     'algorithms' { 'algorithms' }
+    'computer-vision' { 'computer-vision' }
     'claude-templates' { 'claude-templates' }
     default { $dom }
   }
@@ -482,7 +496,8 @@ $gdCount = @(Get-ChildItem (Join-Path $skillDest 'gamedev') -Directory -EA Silen
 $codingCount = @(Get-ChildItem (Join-Path $skillDest 'coding') -Directory -EA SilentlyContinue).Count
 $roboticsCount = @(Get-ChildItem (Join-Path $skillDest 'robotics') -Directory -EA SilentlyContinue).Count
 $algorithmsCount = @(Get-ChildItem (Join-Path $skillDest 'algorithms') -Directory -EA SilentlyContinue).Count
-Write-Host "cad/solidcraft=$scCount cad/solidworks=$swCount cad/fusion=$fuCount gamedev=$gdCount coding=$codingCount robotics=$roboticsCount algorithms=$algorithmsCount" -ForegroundColor Cyan
+$cvCount = @(Get-ChildItem (Join-Path $skillDest 'computer-vision') -Directory -EA SilentlyContinue).Count
+Write-Host "cad/solidcraft=$scCount cad/solidworks=$swCount cad/fusion=$fuCount gamedev=$gdCount coding=$codingCount robotics=$roboticsCount algorithms=$algorithmsCount computer-vision=$cvCount" -ForegroundColor Cyan
 
 if ($liveSkillDirs -lt 1500) {
   Write-Host "WARNING: categorized skill count low ($liveSkillDirs). Expected ~2000+ with SolidCraft+SolidWorks+templates." -ForegroundColor Yellow

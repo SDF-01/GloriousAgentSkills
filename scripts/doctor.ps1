@@ -118,6 +118,8 @@ Info "gamedev skills: $((Get-ChildItem -LiteralPath (Join-Path $Root 'packs\doma
 Info "ui-ux skills: $((Get-ChildItem -LiteralPath (Join-Path $Root 'packs\domains\ui-ux\skills') -Directory -ErrorAction SilentlyContinue | Measure-Object).Count)"
 Info "superpowers skills: $((Get-ChildItem -LiteralPath (Join-Path $Root 'packs\domains\superpowers\skills') -Directory -ErrorAction SilentlyContinue | Measure-Object).Count)"
 Info "aws skills: $((Get-ChildItem -LiteralPath (Join-Path $Root 'packs\domains\aws\skills') -Directory -ErrorAction SilentlyContinue | Measure-Object).Count)"
+Info "computer-vision skills: $((Get-ChildItem -LiteralPath (Join-Path $Root 'packs\domains\computer-vision\skills') -Directory -ErrorAction SilentlyContinue | Measure-Object).Count)"
+Info "computer-vision foundation skills: $((Get-ChildItem -LiteralPath (Join-Path $Root 'packs\domains\computer-vision\foundation\skills') -Directory -ErrorAction SilentlyContinue | Measure-Object).Count)"
 Info "claude-templates skills: $((Get-ChildItem -LiteralPath (Join-Path $Root 'packs\domains\claude-templates\skills') -Directory -ErrorAction SilentlyContinue | Measure-Object).Count)"
 Info "harvested skill projects: $((Get-ChildItem -LiteralPath (Join-Path $Root 'packs\harvested\skills') -Directory -ErrorAction SilentlyContinue | Measure-Object).Count)"
 Info "harvested rule projects: $((Get-ChildItem -LiteralPath (Join-Path $Root 'packs\harvested\rules') -Directory -ErrorAction SilentlyContinue | Measure-Object).Count)"
@@ -176,6 +178,10 @@ foreach ($engage in @(
   'packs\domains\ui-ux\ENGAGE.md',
   'packs\domains\superpowers\ENGAGE.md',
   'packs\domains\aws\ENGAGE.md',
+  'packs\domains\computer-vision\ENGAGE.md',
+  'packs\domains\computer-vision\GETTING-STARTED.md',
+  'packs\domains\computer-vision\foundation\ENGAGE.md',
+  'packs\domains\computer-vision\improve\ENGAGE.md',
   'packs\domains\claude-templates\ENGAGE.md',
   'packs\runtimes\ADAPTERS.md'
 )) {

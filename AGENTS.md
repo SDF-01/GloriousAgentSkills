@@ -7,7 +7,7 @@ You are working with the **GloriousAgentSkills** public pack. Source of truth is
 
 1. Prefer Cursor workflows: `.cursor/rules`, `@` skills, `/equip`, and auto-engage routing.
 2. Prefer `packs/canonical/` for cross-cutting standards (security, git, testing, deployment).
-3. Open `packs/domains/<domain>/ENGAGE.md` when the task matches a domain (CAD, UI, gamedev, AWS, superpowers, claude-templates catalog).
+3. Open `packs/domains/<domain>/ENGAGE.md` when the task matches a domain (CAD, UI, gamedev, AWS, computer vision, superpowers, claude-templates catalog).
 4. For CAD: open `packs/domains/cad/ENGAGE.md` first, then one skill from SolidCraft or SolidWorks Agent. Do not invent host runners or MCP URLs.
 5. Use `scripts/install-into-repo.ps1` to copy a thin slice into an app repo. Do not copy the entire library into every project.
 6. Do not invent secrets, production deploy targets, or machine-local paths.

@@ -61,12 +61,18 @@ It does **not** dump the entire multi-thousand skill library into every app.
 | `gamedev` | standard + engine starters + gamedev agent/rule |
 | `aws` | standard + AWS starters + aws agent/rule |
 | `cad` | standard + CAD bridge rule (full CAD trees stay in the pack) |
+| `computer-vision` | standard + CV starter skills, rule, agent, and getting-started note |
+
+`--extra cv-error-analysis,cv-calibration` adds a named subset (any profile, including `minimal`).
+
+`--all-computer-vision` with `--profile computer-vision` copies every skill under `packs/domains/computer-vision` and no other domain.
 
 ## Options
 
 ```text
 --profile <name>
 --extra skill-a,skill-b
+--all-computer-vision
 --force
 --pack <local-pack-root>
 --repo <git-url>

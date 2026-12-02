@@ -25,7 +25,7 @@ npx glorious-agent-skills inspect .
 npx glorious-agent-skills doctor
 ```
 
-Profiles: `minimal` · `standard` · `frontend` · `fullstack` · `gamedev` · `aws` · `cad`
+Profiles: `minimal` · `standard` · `frontend` · `fullstack` · `gamedev` · `aws` · `cad` · `computer-vision`
 
 ```bash
 npx glorious-agent-skills equip . --profile gamedev --extra gdd-author,game-feel
@@ -73,7 +73,7 @@ This harness is built with (and ships methodology for) these projects. Use their
 
 **Design / UI upstreams** (skills and plugins you wire beside this pack; not vendored as app code): **[Mobbin](https://mobbin.com)**, **[Figma](https://www.figma.com)** (+ Figma MCP), **superdesign**, **[shadcn](https://ui.shadcn.com)**, plus selected frontend design skill sources listed in [`packs/domains/ui-ux/ENGAGE.md`](packs/domains/ui-ux/ENGAGE.md).
 
-**Also mirrored as domains:** AWS (CDK / Bedrock / well-architected), gamedev engines, coding-language optimization, robotics (Adafruit / Arduino / Pi), algorithms, and the large specialist catalog under `claude-templates/` (consumed from Cursor; name is historical).
+**Also mirrored as domains:** AWS (CDK / Bedrock / well-architected), gamedev engines, coding-language optimization, robotics (Adafruit / Arduino / Pi), algorithms, computer vision (OpenCV through an in-house foundation loop), and the large specialist catalog under `claude-templates/` (consumed from Cursor; name is historical).
 
 ---
 
@@ -168,6 +168,14 @@ Coverage includes harness / prompt-to-parametric, assemblies, print DFM, vehicle
 |---|---:|---|
 | Adafruit, Arduino, Pi, sense-plan-act | 7 | [`packs/domains/robotics/ENGAGE.md`](packs/domains/robotics/ENGAGE.md) |
 
+### Computer vision
+
+| Area | Skills | Open first |
+|---|---:|---|
+| OpenCV, YOLO and other open models, training, export, plus an in-house foundation loop | 58 | [`packs/domains/computer-vision/ENGAGE.md`](packs/domains/computer-vision/ENGAGE.md) |
+
+Applied skills cover I/O, classic OpenCV, data, detection, segmentation, pose, OCR, tracking, depth, and serving. The foundation sub-pack (`foundation/ENGAGE.md`) is the train, evaluate, deploy, and collect loop. Start an iteration at `cv-foundation-flywheel`. Equip profile: `computer-vision`.
+
 ### Algorithms
 
 | Area | Skills | Open first |
@@ -210,6 +218,7 @@ Folder name is historical. Load **one** skill after the category index. Consumed
 | `fullstack` | frontend + API contract skills | Full-stack apps |
 | `gamedev` | Game starter skills + specialist | Games |
 | `aws` | AWS starter skills + specialist | Cloud / CDK / IAM / serverless |
+| `computer-vision` | Platform hygiene plus vision starter skills and the foundation flywheel | OpenCV, detection, or an in-house vision encoder |
 
 See `.cursor/commands/equip.md` (`/equip`). Prefer thin equip over copying the entire library into every app.
 
@@ -241,6 +250,7 @@ See `.cursor/commands/equip.md` (`/equip`). Prefer thin equip over copying the e
 | Gameplay / engine | `packs/domains/gamedev/ENGAGE.md` |
 | Language / coding loop / speed | `packs/domains/coding/ENGAGE.md` |
 | Arduino / Adafruit / Pi | `packs/domains/robotics/ENGAGE.md` |
+| Computer vision / foundation model | `packs/domains/computer-vision/ENGAGE.md` |
 | Algorithm choice | `packs/domains/algorithms/ENGAGE.md` |
 | Niche specialist procedure | `packs/domains/claude-templates/ENGAGE.md` → one skill |
 | Ready to merge / deploy | `testing-test-before-complete` + `deployment-*` + `security-*` |
@@ -262,7 +272,8 @@ Cursor is primary. The same pack library is wired for Claude Code, Codex, Antigr
 packs/                          ← source of truth
   canonical/                    ← platform skills + rules
   domains/                      ← aws, ui-ux, gamedev, coding, robotics,
-                                  algorithms, superpowers, claude-templates, cad
+                                  algorithms, computer-vision, superpowers,
+                                  claude-templates, cad
   harvested/                    ← SolidCraft, SolidWorks Agent, Fritzing, REA
   runtimes/                     ← adapters + template archive
 scripts/                        ← sync, equip, doctor, report, export

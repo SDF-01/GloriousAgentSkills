@@ -12,6 +12,7 @@ const PROFILES = [
   'gamedev',
   'aws',
   'cad',
+  'computer-vision',
 ];
 
 const STANDARD_SKILLS = [
@@ -55,6 +56,16 @@ const AWS_STARTER = [
   'aws-serverless',
   'aws-security',
   'signing-in-to-aws',
+];
+
+const COMPUTER_VISION_STARTER = [
+  'cv-assess-existing',
+  'cv-improve-loop',
+  'cv-framework-map',
+  'cv-metrics',
+  'cv-model-selection',
+  'cv-foundation-flywheel',
+  'cv-fm-router',
 ];
 
 const CANONICAL_RULE_NAMES = new Set([
@@ -143,18 +154,43 @@ function copySkill(skillName, sourceRoot, repoPath, force) {
 
 function copyNamedSkills(names, roots, repoPath, force) {
   for (const name of names) {
-    let done = false;
+    let source = null;
     for (const rootDir of roots) {
       if (!exists(rootDir)) continue;
-      const direct = path.join(rootDir, name);
-      if (exists(direct)) {
-        copySkill(name, rootDir, repoPath, force);
-        done = true;
+      if (findSkillDir(name, rootDir)) {
+        source = rootDir;
         break;
       }
     }
-    if (!done && roots[0]) copySkill(name, roots[0], repoPath, force);
+    if (!source) {
+      console.log(`missing skill ${name}`);
+      continue;
+    }
+    copySkill(name, source, repoPath, force);
   }
+}
+
+function listComputerVisionSkills(packRoot) {
+  const root = path.join(packRoot, 'packs', 'domains', 'computer-vision');
+  const names = new Set();
+  function walk(dir) {
+    if (!exists(dir)) return;
+    let entries;
+    try {
+      entries = fs.readdirSync(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    if (entries.some((entry) => entry.isFile() && entry.name === 'SKILL.md')) {
+      names.add(path.basename(dir));
+      return;
+    }
+    for (const entry of entries) {
+      if (entry.isDirectory()) walk(path.join(dir, entry.name));
+    }
+  }
+  walk(root);
+  return [...names];
 }
 
 function copyCanonicalRules(packRoot, repoPath, force) {
@@ -183,6 +219,7 @@ function equip({
   profile = 'standard',
   extraSkills = [],
   force = false,
+  allComputerVision = false,
 }) {
   if (!PROFILES.includes(profile)) {
     throw new Error(`Unknown profile '${profile}'. Use: ${PROFILES.join(', ')}`);
@@ -223,6 +260,9 @@ Re-run equip after updating the pack.
     'claude-templates',
     'skills'
   );
+  const cvSkills = path.join(packRoot, 'packs', 'domains', 'computer-vision', 'skills');
+  const cvDomain = path.join(packRoot, 'packs', 'domains', 'computer-vision');
+  const cvFoundationSkills = path.join(cvDomain, 'foundation', 'skills');
 
   switch (profile) {
     case 'minimal':
@@ -326,6 +366,43 @@ Do not copy the full CAD skill trees into this app unless you need them offline.
       }
       break;
     }
+    case 'computer-vision':
+      copyNamedSkills(
+        [...STANDARD_SKILLS, ...COMPUTER_VISION_STARTER],
+        [cvDomain, canonicalSkills],
+        target,
+        force
+      );
+      copyFileSafe(
+        path.join(
+          packRoot,
+          'packs',
+          'domains',
+          'computer-vision',
+          'rules',
+          'computer-vision-domain.mdc'
+        ),
+        path.join(target, '.cursor', 'rules', 'computer-vision-domain.mdc'),
+        force
+      );
+      copyFileSafe(
+        path.join(
+          packRoot,
+          'packs',
+          'domains',
+          'computer-vision',
+          'agents',
+          'computer-vision-specialist.md'
+        ),
+        path.join(target, '.cursor', 'agents', 'computer-vision-specialist.md'),
+        force
+      );
+      copyFileSafe(
+        path.join(cvDomain, 'GETTING-STARTED.md'),
+        path.join(target, '.cursor', 'computer-vision', 'GETTING-STARTED.md'),
+        force
+      );
+      break;
     default:
       break;
   }
@@ -358,10 +435,24 @@ Do not copy the full CAD skill trees into this app unless you need them offline.
         gameSkills,
         awsSkills,
         spSkills,
+        cvDomain,
+        cvSkills,
+        cvFoundationSkills,
         claudeSkills,
         path.join(packRoot, '.cursor', 'skills'),
       ],
       target,
+      force
+    );
+  }
+
+  if (allComputerVision) {
+    const allNames = listComputerVisionSkills(packRoot);
+    console.log(`All computer-vision skills (${allNames.length})`);
+    copyNamedSkills(allNames, [cvDomain], target, force);
+    copyFileSafe(
+      path.join(cvDomain, 'GETTING-STARTED.md'),
+      path.join(target, '.cursor', 'computer-vision', 'GETTING-STARTED.md'),
       force
     );
   }
@@ -381,10 +472,11 @@ Do not copy the full CAD skill trees into this app unless you need them offline.
   console.log(
     `Done. Review ${path.join(target, '.cursor')} then reload the Cursor window if open.`
   );
-  return { target, profile, extras };
+  return { target, profile, extras, allComputerVision };
 }
 
 module.exports = {
   PROFILES,
   equip,
+  listComputerVisionSkills,
 };

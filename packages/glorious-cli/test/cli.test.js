@@ -33,9 +33,94 @@ test('parseArgs bare path defaults to equip', () => {
   assert.equal(args.path, './somewhere');
 });
 
-test('profiles list includes expected values', () => {
-  assert.ok(PROFILES.includes('standard'));
-  assert.ok(PROFILES.includes('cad'));
+test('profiles list includes computer vision', () => {
+  assert.ok(PROFILES.includes('computer-vision'));
+});
+
+test('parseArgs all computer vision flag', () => {
+  const args = parseArgs([
+    'equip',
+    './app',
+    '--profile',
+    'computer-vision',
+    '--all-computer-vision',
+    '--extra',
+    'cv-calibration',
+  ]);
+  assert.equal(args.profile, 'computer-vision');
+  assert.equal(args.allComputerVision, true);
+  assert.equal(args.extra, 'cv-calibration');
+});
+
+test('computer-vision profile copies starter and can add a nested skill', () => {
+  const packRoot = path.resolve(__dirname, '..', '..', '..');
+  assert.ok(isPackRoot(packRoot));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gas-cv-'));
+  try {
+    equip({
+      packRoot,
+      repoPath: tmp,
+      profile: 'computer-vision',
+      extraSkills: ['cv-error-analysis', 'cv-fm-router'],
+      force: true,
+    });
+    assert.ok(
+      fs.existsSync(path.join(tmp, '.cursor', 'skills', 'cv-assess-existing', 'SKILL.md'))
+    );
+    assert.ok(
+      fs.existsSync(path.join(tmp, '.cursor', 'skills', 'cv-error-analysis', 'SKILL.md'))
+    );
+    assert.ok(fs.existsSync(path.join(tmp, '.cursor', 'skills', 'cv-fm-router', 'SKILL.md')));
+    assert.ok(
+      fs.existsSync(path.join(tmp, '.cursor', 'agents', 'computer-vision-specialist.md'))
+    );
+    assert.ok(
+      fs.existsSync(path.join(tmp, '.cursor', 'computer-vision', 'GETTING-STARTED.md'))
+    );
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('all computer vision flag copies a geometry skill without other domains', () => {
+  const { listComputerVisionSkills } = require('../src/equip');
+  const packRoot = path.resolve(__dirname, '..', '..', '..');
+  const names = listComputerVisionSkills(packRoot);
+  assert.ok(names.includes('cv-stereo'));
+  assert.ok(names.includes('cv-assess-existing'));
+  assert.ok(names.length >= 50);
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gas-cv-all-'));
+  try {
+    equip({
+      packRoot,
+      repoPath: tmp,
+      profile: 'minimal',
+      allComputerVision: true,
+      force: true,
+    });
+    assert.ok(fs.existsSync(path.join(tmp, '.cursor', 'skills', 'cv-stereo', 'SKILL.md')));
+    assert.ok(
+      fs.existsSync(path.join(tmp, '.cursor', 'skills', 'cv-recipe-documents', 'SKILL.md'))
+    );
+    assert.equal(
+      fs.existsSync(path.join(tmp, '.cursor', 'skills', 'godot-gdscript', 'SKILL.md')),
+      false
+    );
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('recommendProfile prefers computer vision for an opencv python repo', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gas-cv-sig-'));
+  try {
+    fs.writeFileSync(path.join(tmp, 'requirements.txt'), 'ultralytics==8.4.0\n');
+    const signals = detectSignals(tmp);
+    assert.ok(signals.includes('computer-vision'));
+    assert.equal(recommendProfile(signals), 'computer-vision');
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 });
 
 test('recommendProfile prefers gamedev', () => {
