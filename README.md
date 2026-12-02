@@ -1,3 +1,18 @@
+```
+  ██████████████          ██████████          ██████████████
+████                    ████      ████      ████
+████      ██████      ████          ████      ████████████
+████        ████      ██████████████████                ████
+████        ████      ████          ████    ████        ████
+  ██████████████      ████          ████      ████████████
+```
+
+## Welcome
+
+Welcome to Glorious Agent Skills (GAS). This is a Cursor-first harness of skills, rules, and specialist agents that you equip into an application repo, so the agent in that repo follows the same workflows.
+
+New here: start with the [quick start](#easy-install-npx) or the [60-second PowerShell install](#60-second-start-powershell-from-this-repo). Installing into another repo is the [/equip reference](#equip). The vision category, all 201 `/gas-cv-` skills, is [Computer Vision](#computer-vision).
+
 # GloriousAgentSkills by SDF-01
 
 **Cursor-first agent harness.** Skills, rules, specialist agents, and auto-engage routing you equip into application repos.
