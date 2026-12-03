@@ -9,5 +9,5 @@ When the task is about language performance, hot paths, stdlib-first choices, or
 
 1. Read `packs/domains/coding/ENGAGE.md`.
 2. For agent turn speed: `coding-loop-speed` then `coding-verify-loop`.
-3. For runtime speed: `language-optimization` then one `language-*` skill.
-4. For deep language mastery, also open one Claude-templates `*-pro` skill via `packs/domains/claude-templates/ENGAGE.md`.
+3. For runtime speed: `language-optimization` then one `language-*` skill, or one `/gas-code-` skill from a sub-pack ENGAGE.
+4. For deep language mastery, also open one specialist-catalog `*-pro` skill via `packs/domains/claude-templates/ENGAGE.md`.

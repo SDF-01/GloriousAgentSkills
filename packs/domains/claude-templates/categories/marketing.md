@@ -1,4 +1,4 @@
-﻿# Claude templates: marketing
+﻿# Specialist catalog: marketing
 
 Skills in this category: 1
 

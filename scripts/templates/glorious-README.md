@@ -73,7 +73,7 @@ This harness is built with (and ships methodology for) these projects. Use their
 
 **Design / UI upstreams** (skills and plugins you wire beside this pack; not vendored as app code): **[Mobbin](https://mobbin.com)**, **[Figma](https://www.figma.com)** (+ Figma MCP), **superdesign**, **[shadcn](https://ui.shadcn.com)**, plus selected frontend design skill sources listed in [`packs/domains/ui-ux/ENGAGE.md`](packs/domains/ui-ux/ENGAGE.md).
 
-**Also mirrored as domains:** AWS (CDK / Bedrock / well-architected), gamedev engines, coding-language optimization, robotics (Adafruit / Arduino / Pi), algorithms, computer vision (OpenCV through an in-house foundation loop), and the large specialist catalog under `claude-templates/` (consumed from Cursor; name is historical).
+**Also mirrored as domains:** AWS (CDK / Bedrock / well-architected), gamedev engines, coding-language optimization, robotics (Adafruit / Arduino / Pi), algorithms, computer vision (OpenCV through an in-house foundation loop), and the large specialist catalog under `claude-templates/` (LLM/IDE-agnostic; folder name is historical).
 
 ---
 
@@ -241,7 +241,7 @@ Process skills first: `using-superpowers` → `brainstorming` / `writing-plans` 
 
 Equip profile: `gamedev`. Vendor binaries omitted; skill markdown is materialized.
 
-### Specialist catalog (Claude templates)
+### Specialist catalog (`claude-templates/`)
 
 | Area | Skills | Open first |
 |---|---:|---|

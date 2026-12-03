@@ -1,4 +1,4 @@
-﻿# Claude templates: document-processing
+﻿# Specialist catalog: document-processing
 
 Skills in this category: 18
 

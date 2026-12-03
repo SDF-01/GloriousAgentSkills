@@ -1,4 +1,4 @@
-﻿# Claude templates: web-data
+﻿# Specialist catalog: web-data
 
 Skills in this category: 6
 

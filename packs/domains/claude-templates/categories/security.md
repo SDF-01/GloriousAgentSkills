@@ -1,4 +1,4 @@
-﻿# Claude templates: security
+﻿# Specialist catalog: security
 
 Skills in this category: 45
 

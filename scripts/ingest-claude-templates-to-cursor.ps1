@@ -101,7 +101,7 @@ if ((Test-Path $Owasp) -and -not $existing.Contains('owasp-security') -and -not 
 foreach ($cat in ($byCategory.Keys | Sort-Object)) {
   $names = $byCategory[$cat] | Sort-Object
   $lines = @(
-    "# Claude templates: $cat",
+    "# Specialist catalog: $cat",
     '',
     "Skills in this category: $($names.Count)",
     '',
@@ -116,16 +116,17 @@ foreach ($cat in ($byCategory.Keys | Sort-Object)) {
 
 # Main ENGAGE.md
 $engage = @(
-  '# Claude templates domain (Cursor-ingested)',
+  '# Specialist skill catalog',
   '',
-  'Skills harvested from `packs/runtimes/claude/templates` into a flat Cursor-friendly index.',
+  'LLM- and IDE-agnostic specialty skills indexed under `packs/domains/claude-templates/` (folder name is historical).',
+  'Skills harvested from `packs/runtimes/claude/templates` into a flat index.',
   'Duplicates already present in `packs/canonical` or other domains were skipped.',
   '',
   '## Engage when',
   '',
-  '- User asks for a specialized Claude-template skill (research, scientific, marketing, security catalog, etc.)',
+  '- User asks for a specialized catalog skill (research, scientific, marketing, security, development, etc.)',
   '- Need a skill not found in `packs/canonical` or other `packs/domains/*`',
-  '- Exploring the Claude Code component catalog from this harness',
+  '- Exploring the specialist catalog from this harness on any supported LLM / IDE',
   '',
   '## Efficiency',
   '',

@@ -1,4 +1,4 @@
-﻿# Claude templates: sports
+﻿# Specialist catalog: sports
 
 Skills in this category: 1
 

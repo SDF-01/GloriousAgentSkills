@@ -1,4 +1,4 @@
-﻿# Claude templates: git
+﻿# Specialist catalog: git
 
 Skills in this category: 2
 

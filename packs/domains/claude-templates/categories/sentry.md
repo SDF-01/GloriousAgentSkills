@@ -1,4 +1,4 @@
-﻿# Claude templates: sentry
+﻿# Specialist catalog: sentry
 
 Skills in this category: 6
 

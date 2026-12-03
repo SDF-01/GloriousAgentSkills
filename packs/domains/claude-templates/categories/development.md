@@ -1,4 +1,4 @@
-﻿# Claude templates: development
+﻿# Specialist catalog: development
 
 Skills in this category: 210
 

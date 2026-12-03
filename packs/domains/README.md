@@ -9,8 +9,8 @@ Specialized libraries ingested from `plugins-mirror`. Use these **by intent**, n
 | UI / UX | `ui-ux/` | `ui-ux/ENGAGE.md` | 40 |
 | Superpowers | `superpowers/` | `superpowers/ENGAGE.md` | 15 |
 | AWS | `aws/` | `aws/ENGAGE.md` | 26 |
-| Claude templates (Cursor-ingested) | `claude-templates/` | `claude-templates/ENGAGE.md` | ~850 |
-| Coding (lang + loop + speed) | `coding/` | `coding/ENGAGE.md` | 13 |
+| Specialist catalog (LLM/IDE-agnostic; path historical) | `claude-templates/` | `claude-templates/ENGAGE.md` | ~850 |
+| Coding (lang + loop + `/gas-code-`) | `coding/` | `coding/ENGAGE.md` | 80 |
 | Robotics | `robotics/` | `robotics/ENGAGE.md` | 7 |
 | Algorithms | `algorithms/` | `algorithms/ENGAGE.md` | 8 |
 | Computer vision | `computer-vision/` | `computer-vision/ENGAGE.md` | 201 |

@@ -6,7 +6,7 @@ Adapter index: `ADAPTERS.md`.
 
 | Runtime | Live root | This folder |
 |---|---|---|
-| Claude Code | `.claude/`, `.claude-plugin/` | `claude/` (templates archive; Cursor index in `domains/claude-templates`) |
+| Claude Code | `.claude/`, `.claude-plugin/` | `claude/` (templates archive; LLM/IDE-agnostic index in `domains/claude-templates`) |
 | Antigravity | `.antigravity-plugin/`, `skills/` | `antigravity/` (+ `adapters/`) |
 | Codex | `.codex/`, `.codex-plugin/` | `codex/` (+ `adapters/`) |
 | Devin | `.devin-plugin/` | `devin/` (+ `adapters/`) |

@@ -1,14 +1,16 @@
 ---
-description: Route specialized Claude-template catalog skills into Cursor via packs/domains/claude-templates
+description: Route specialist catalog skills (LLM/IDE-agnostic) via packs/domains/claude-templates
 alwaysApply: false
 ---
 
-# Claude templates domain (Cursor)
+# Specialist skill catalog
 
 When the needed skill is not in `packs/canonical` or another domain pack:
 
 1. Open `packs/domains/claude-templates/ENGAGE.md`.
 2. Pick a category index under `categories/`.
 3. Load only the matching `skills/<name>/SKILL.md`.
+
+The path `claude-templates/` is historical. Skills apply across Cursor, Copilot/VS Code, Gemini/Antigravity, Codex, GrokBuild, and other harnesses that read this pack.
 
 Do not dump `packs/runtimes/claude/templates` into context.

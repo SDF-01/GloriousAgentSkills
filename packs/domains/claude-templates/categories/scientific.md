@@ -1,4 +1,4 @@
-﻿# Claude templates: scientific
+﻿# Specialist catalog: scientific
 
 Skills in this category: 139
 

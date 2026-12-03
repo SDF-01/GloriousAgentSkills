@@ -1,4 +1,4 @@
-﻿# Claude templates: design-to-code
+﻿# Specialist catalog: design-to-code
 
 Skills in this category: 1
 

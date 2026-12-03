@@ -190,3 +190,49 @@ test('computer vision pack validator passes', () => {
   const result = spawnSync('python3', [script], { encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
 });
+
+test('coding pack validator passes', () => {
+  const packRoot = path.resolve(__dirname, '..', '..', '..');
+  const script = path.join(packRoot, 'packs', 'domains', 'coding', 'validate_pack.py');
+  const result = spawnSync('python3', [script], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr + result.stdout);
+});
+
+test('equip --extra copies nested gas-code skill and command', () => {
+  const packRoot = path.resolve(__dirname, '..', '..', '..');
+  assert.ok(isPackRoot(packRoot));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gas-code-'));
+  try {
+    equip({
+      packRoot,
+      repoPath: tmp,
+      profile: 'minimal',
+      extraSkills: ['gas-code-cpu-profiling', 'gas-code-perf-rust'],
+      force: true,
+    });
+    assert.ok(
+      fs.existsSync(path.join(tmp, '.cursor', 'skills', 'gas-code-cpu-profiling', 'SKILL.md'))
+    );
+    assert.ok(
+      fs.existsSync(path.join(tmp, '.cursor', 'skills', 'gas-code-perf-rust', 'SKILL.md'))
+    );
+    assert.ok(
+      fs.existsSync(path.join(tmp, '.cursor', 'commands', 'gas-code-cpu-profiling.md'))
+    );
+    assert.ok(fs.existsSync(path.join(tmp, '.cursor', 'commands', 'gas-code-perf-rust.md')));
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('parseArgs equip with gas-code extras', () => {
+  const args = parseArgs([
+    'equip',
+    './app',
+    '--profile',
+    'standard',
+    '--extra',
+    'gas-code-fuzzing,gas-code-benchmarking',
+  ]);
+  assert.equal(args.extra, 'gas-code-fuzzing,gas-code-benchmarking');
+});

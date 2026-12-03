@@ -10,7 +10,7 @@ This repository is the **canonical** DevOps agent control plane for Software Pro
 - Live runtimes: see `RUNTIMES.md` (`.cursor`, `.claude`, `.codex`, Antigravity, Devin, Hermes, Kimi, Muse, OpenCode, Gemini).
 - `.cursor/` must stay a **full categorized live mirror** of packs via `scripts/sync-cursor-live.ps1` (see `packs/CATEGORIES.md`). Do not thin it empty or flatten categories away.
 - Prefer `packs/canonical/` for platform work; `packs/domains/*/ENGAGE.md` for specialized work.
-- Claude template archive lives in `packs/runtimes/claude/templates/` (not under `reference/`).
+- Upstream template archive lives in `packs/runtimes/claude/templates/` (not under `reference/`). The Cursor index is the LLM/IDE-agnostic specialist catalog at `packs/domains/claude-templates/`.
 - Put new shared standards in `packs/canonical/`. Put domain plugin skills under `packs/domains/<domain>/`. Put project one-offs under `packs/harvested/<type>/<project>/`.
 - Before adding MCP, verify the server and do not enable unverified ones. Machine-local allowlists are not part of the public pack.
 - UI tasks: `packs/domains/ui-ux/ENGAGE.md` then Mobbin/Figma/superdesign when available.

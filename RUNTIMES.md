@@ -21,7 +21,7 @@ Each coding agent gets a **root folder parallel to `.cursor/`**. Shared librarie
 1. Open this repo in the target runtime.
 2. That runtime reads its live dot-folder.
 3. For domain work, still open `packs/domains/<domain>/ENGAGE.md`.
-4. For Claude-template catalog skills on Cursor, open `packs/domains/claude-templates/ENGAGE.md`.
+4. For specialist catalog skills (any LLM/IDE), open `packs/domains/claude-templates/ENGAGE.md`.
 
 ## Adapters vs Cursor skills
 

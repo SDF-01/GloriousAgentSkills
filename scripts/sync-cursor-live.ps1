@@ -216,6 +216,16 @@ if (Test-Path -LiteralPath $cvRoot) {
   }
 }
 
+# Coding /gas-code- sub-packs (perf, verify, numerics, ...) stay in the coding live category.
+$codingRoot = Join-Path $Root 'packs\domains\coding'
+if (Test-Path -LiteralPath $codingRoot) {
+  Get-ChildItem -LiteralPath $codingRoot -Recurse -Directory -Filter skills -ErrorAction SilentlyContinue | ForEach-Object {
+    Get-ChildItem -LiteralPath $_.FullName -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+      Add-CategorizedSkill 'coding' $_.Name $_.FullName
+    }
+  }
+}
+
 # user-skills vendor -> platform by name prefix
 $userVendor = Join-Path $Root 'packs\domains\user-skills\vendor'
 if (Test-Path -LiteralPath $userVendor) {
@@ -229,7 +239,7 @@ if (Test-Path -LiteralPath $userVendor) {
   }
 }
 
-# Claude templates by category index
+# Specialist catalog (path claude-templates/; LLM/IDE-agnostic) by category index
 if (-not $SkipClaudeTemplates) {
   $ctSkills = Join-Path $Root 'packs\domains\claude-templates\skills'
   if (Test-Path -LiteralPath $ctSkills) {

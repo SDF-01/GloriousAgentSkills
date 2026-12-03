@@ -1,4 +1,4 @@
-﻿# Claude templates: business-marketing
+﻿# Specialist catalog: business-marketing
 
 Skills in this category: 48
 

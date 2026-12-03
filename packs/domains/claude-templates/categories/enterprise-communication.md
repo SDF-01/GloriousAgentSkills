@@ -1,4 +1,4 @@
-﻿# Claude templates: enterprise-communication
+﻿# Specialist catalog: enterprise-communication
 
 Skills in this category: 33
 

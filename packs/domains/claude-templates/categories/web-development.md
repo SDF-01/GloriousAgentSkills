@@ -1,4 +1,4 @@
-﻿# Claude templates: web-development
+﻿# Specialist catalog: web-development
 
 Skills in this category: 30
 

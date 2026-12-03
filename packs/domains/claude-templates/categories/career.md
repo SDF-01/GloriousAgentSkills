@@ -1,4 +1,4 @@
-﻿# Claude templates: career
+﻿# Specialist catalog: career
 
 Skills in this category: 21
 

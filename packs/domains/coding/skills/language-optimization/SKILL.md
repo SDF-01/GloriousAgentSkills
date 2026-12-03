@@ -21,4 +21,4 @@ description: Speed up language hot paths: complexity, allocation, I/O, concurren
 
 ## Pair with
 
-One `language-*` skill in this domain, or one Claude-templates `*-pro` skill for deep idioms.
+One `language-*` skill in this domain, one `/gas-code-` skill from a coding sub-pack, or one specialist-catalog `*-pro` skill via `packs/domains/claude-templates/ENGAGE.md`.

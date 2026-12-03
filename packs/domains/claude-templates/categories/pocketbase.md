@@ -1,4 +1,4 @@
-﻿# Claude templates: pocketbase
+﻿# Specialist catalog: pocketbase
 
 Skills in this category: 6
 

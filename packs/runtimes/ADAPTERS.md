@@ -14,4 +14,4 @@ Do not treat them as Cursor tool instructions.
 Cursor-compatible skill libraries:
 
 - `packs/canonical/`
-- `packs/domains/*/` (including `claude-templates/`)
+- `packs/domains/*/` (including the specialist catalog at `claude-templates/`)

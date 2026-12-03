@@ -1,4 +1,4 @@
-﻿# Claude templates: ai-maestro
+﻿# Specialist catalog: ai-maestro
 
 Skills in this category: 6
 

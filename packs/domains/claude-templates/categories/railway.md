@@ -1,4 +1,4 @@
-﻿# Claude templates: railway
+﻿# Specialist catalog: railway
 
 Skills in this category: 12
 

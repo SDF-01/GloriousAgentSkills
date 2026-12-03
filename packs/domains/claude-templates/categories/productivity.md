@@ -1,4 +1,4 @@
-﻿# Claude templates: productivity
+﻿# Specialist catalog: productivity
 
 Skills in this category: 40
 

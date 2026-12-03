@@ -7,7 +7,7 @@ You are working with the **GloriousAgentSkills** public pack. Source of truth is
 
 1. Prefer Cursor workflows: `.cursor/rules`, `@` skills, `/equip`, and auto-engage routing.
 2. Prefer `packs/canonical/` for cross-cutting standards (security, git, testing, deployment).
-3. Open `packs/domains/<domain>/ENGAGE.md` when the task matches a domain (CAD, UI, gamedev, AWS, computer vision, superpowers, claude-templates catalog).
+3. Open `packs/domains/<domain>/ENGAGE.md` when the task matches a domain (CAD, UI, gamedev, AWS, computer vision, superpowers, specialist catalog).
 4. For CAD: open `packs/domains/cad/ENGAGE.md` first, then one skill from SolidCraft or SolidWorks Agent. Do not invent host runners or MCP URLs.
 5. Use `scripts/install-into-repo.ps1` to copy a thin slice into an app repo. Do not copy the entire library into every project.
 6. Do not invent secrets, production deploy targets, or machine-local paths.
@@ -43,7 +43,7 @@ Full map: `RUNTIMES.md`. Adapters under `packs/runtimes/*/adapters/` are for non
 
 ## Naming note
 
-`claude-templates/` is a **catalog category** of specialized skills usable from Cursor. It is not a statement that Claude is the primary engine.
+`claude-templates/` is a **specialist skill catalog** usable across LLMs and IDEs (Cursor, Copilot/VS Code, Gemini/Antigravity, Codex, GrokBuild, and others). The folder name is historical; it is not a statement that Claude is the primary engine.
 
 ## Output expectations
 

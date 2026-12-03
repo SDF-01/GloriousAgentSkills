@@ -77,7 +77,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-into-repo.ps1 -RepoPa
 powershell -ExecutionPolicy Bypass -File .\scripts\install-into-repo.ps1 -RepoPath "C:\path\to\your-app" -Profile frontend -Force
 ```
 
-`-ExtraSkills` is a comma-separated list. The script searches canonical skills, UI, gamedev, AWS, superpowers, the computer-vision tree, Claude-template skills, and `.cursor/skills`. `-AllComputerVision` runs after the profile switch and copies every `SKILL.md` under `packs/domains/computer-vision`, plus `GETTING-STARTED.md`. It does not remove the profile's other files, and it does not check that `-Profile` is `computer-vision`. `-Force` overwrites files that already exist. Without it, existing targets are skipped.
+`-ExtraSkills` is a comma-separated list. The script searches canonical skills, UI, gamedev, AWS, superpowers, the coding tree (`/gas-code-`), the computer-vision tree, the specialist catalog (`claude-templates/`), and `.cursor/skills`. `-AllComputerVision` runs after the profile switch and copies every `SKILL.md` under `packs/domains/computer-vision`, plus `GETTING-STARTED.md`. It does not remove the profile's other files, and it does not check that `-Profile` is `computer-vision`. `-Force` overwrites files that already exist. Without it, existing targets are skipped.
 
 ### PowerShell: `scripts/install-into-repo-public.ps1`
 

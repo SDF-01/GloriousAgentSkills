@@ -1,4 +1,4 @@
-﻿# Claude templates: media
+﻿# Specialist catalog: media
 
 Skills in this category: 5
 

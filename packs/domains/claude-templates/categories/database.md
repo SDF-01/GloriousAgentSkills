@@ -1,4 +1,4 @@
-﻿# Claude templates: database
+﻿# Specialist catalog: database
 
 Skills in this category: 13
 

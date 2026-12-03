@@ -1,4 +1,4 @@
-﻿# Claude templates: video
+﻿# Specialist catalog: video
 
 Skills in this category: 4
 

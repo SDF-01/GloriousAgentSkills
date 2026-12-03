@@ -1,4 +1,4 @@
-﻿# Claude templates: analytics
+﻿# Specialist catalog: analytics
 
 Skills in this category: 1
 

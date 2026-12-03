@@ -1,4 +1,4 @@
-﻿# Claude templates: workflow-automation
+﻿# Specialist catalog: workflow-automation
 
 Skills in this category: 22
 

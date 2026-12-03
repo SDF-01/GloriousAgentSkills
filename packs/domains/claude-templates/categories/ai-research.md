@@ -1,4 +1,4 @@
-﻿# Claude templates: ai-research
+﻿# Specialist catalog: ai-research
 
 Skills in this category: 128
 

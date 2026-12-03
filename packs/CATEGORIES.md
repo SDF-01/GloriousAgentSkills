@@ -18,7 +18,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\sync-cursor-live.ps1
 | `robotics/` | Adafruit, Arduino, Raspberry Pi, generalized robotics |
 | `algorithms/` | Algorithm selection, pathfinding, DP, estimation, concurrency |
 | `computer-vision/` | OpenCV, detection, training, and an in-house vision foundation loop |
-| `claude-templates/` | Specialist catalog (usable from Cursor) |
+| `claude-templates/` | Specialist catalog (LLM/IDE-agnostic; folder name historical) |
 | `cad/` | SolidCraft + SolidWorks + Fusion methodology (from specialty harvested) |
 | `electronics/` | Fritzing breadboard harness |
 | `reverse-engineering/` | Reverse Engineer Anything workflow |

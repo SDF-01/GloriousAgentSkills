@@ -1,4 +1,4 @@
-﻿# Claude templates: gmod-addon-maker
+﻿# Specialist catalog: gmod-addon-maker
 
 Skills in this category: 1
 

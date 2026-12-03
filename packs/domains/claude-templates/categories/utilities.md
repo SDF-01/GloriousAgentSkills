@@ -1,4 +1,4 @@
-﻿# Claude templates: utilities
+﻿# Specialist catalog: utilities
 
 Skills in this category: 11
 

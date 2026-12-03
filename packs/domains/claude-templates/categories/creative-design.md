@@ -1,4 +1,4 @@
-﻿# Claude templates: creative-design
+﻿# Specialist catalog: creative-design
 
 Skills in this category: 40
 
