@@ -1,0 +1,287 @@
+{
+  "version": "1.0.0",
+  "product": "AIRPOWER Maintainer Sim",
+  "trainingBoundary": "Fictional writeups. Not a TO. Open panels are state feedback only. Never clickable repair steps.",
+  "animationModel": "paper2d_flipbook_layers",
+  "layerOrder": [
+    "env_sky_apron",
+    "env_hangar_shell",
+    "env_far_gse",
+    "ac_fuselage",
+    "ac_parts",
+    "eq_active",
+    "char_crew",
+    "ui_marker",
+    "ui_cabinet"
+  ],
+  "hangarBackdrops": {
+    "fighter": "hangar-fighter",
+    "heavy": "hangar-heavy",
+    "heli": "hangar-heli"
+  },
+  "zones": [
+    "nose",
+    "cockpit",
+    "engine",
+    "wing",
+    "gear",
+    "tail",
+    "bay",
+    "fuselage",
+    "station"
+  ],
+  "aircraftParts": [
+    "canopy",
+    "panel_nose",
+    "panel_cockpit",
+    "panel_engine",
+    "panel_wing",
+    "panel_gear",
+    "panel_tail",
+    "panel_bay",
+    "panel_fuselage",
+    "panel_station",
+    "gear_door"
+  ],
+  "partStates": [
+    "closed",
+    "opening",
+    "open",
+    "closing"
+  ],
+  "crewStates": [
+    "idle",
+    "walk",
+    "inspect",
+    "tablet",
+    "tool",
+    "celebrate",
+    "depart"
+  ],
+  "gseStates": [
+    "offscreen",
+    "arrive",
+    "idle_connected",
+    "work",
+    "depart"
+  ],
+  "findingMarkers": {
+    "unchecked": "ui_marker_discrepancy_unchecked",
+    "working": "ui_marker_discrepancy_working",
+    "found": "ui_marker_discrepancy_found",
+    "verified": "ui_marker_discrepancy_verified"
+  },
+  "actionFlipbooks": {
+    "log": "tablet",
+    "dispatch": "tablet",
+    "release": "tablet",
+    "deliver": "tool",
+    "access": "inspect",
+    "inspect": "inspect",
+    "repair": "inspect",
+    "troubleshoot": "tablet",
+    "test": "tablet",
+    "account": "tablet",
+    "ops": "tablet",
+    "clear": "celebrate"
+  },
+  "phaserSheetBridge": {
+    "log": "crew-tablet",
+    "dispatch": "crew-tablet",
+    "release": "crew-tablet",
+    "deliver": "crew-walk",
+    "access": "crew-inspect",
+    "inspect": "crew-inspect",
+    "repair": "crew-inspect",
+    "troubleshoot": "crew-tablet",
+    "test": "crew-tablet",
+    "account": "crew-tablet",
+    "ops": "crew-tablet",
+    "clear": "crew-celebrate"
+  },
+  "siteMarks": {
+    "aircraft": "hotspot_zone",
+    "desk": "mark_desk",
+    "workshop": "mark_workshop",
+    "stores": "mark_stores"
+  },
+  "equipmentChecklistKeys": [
+    "eq_stand_generic",
+    "eq_b4",
+    "eq_dash60_idle",
+    "eq_powercart_idle",
+    "eq_aircart",
+    "eq_nitrogen_idle",
+    "eq_hydmule_idle",
+    "eq_r11_idle",
+    "eq_mj1_idle",
+    "eq_ladder_idle",
+    "eq_toolbox_idle"
+  ],
+  "timelineMs": [
+    {
+      "phase": "crew_walk",
+      "msMin": 400,
+      "msMax": 600,
+      "reducedMotion": "snap"
+    },
+    {
+      "phase": "action_loop",
+      "msMin": 800,
+      "msMax": 1000,
+      "reducedMotion": "still"
+    },
+    {
+      "phase": "gse_arrive",
+      "msMin": 500,
+      "msMax": 700,
+      "reducedMotion": "pop"
+    },
+    {
+      "phase": "panel_open",
+      "msMin": 300,
+      "msMax": 500,
+      "reducedMotion": "instant_open"
+    },
+    {
+      "phase": "interrupt_settle",
+      "msMin": 0,
+      "msMax": 150,
+      "reducedMotion": "immediate_idle"
+    }
+  ],
+  "cues": [
+    {
+      "id": "bay.reset",
+      "when": "job_start",
+      "layers": [
+        "ac_fuselage",
+        "ui_marker"
+      ],
+      "crewState": "idle",
+      "gseState": "offscreen",
+      "markerState": "unchecked",
+      "notes": "All panels closed. Far GSE dim."
+    },
+    {
+      "id": "marker.found",
+      "when": "zoneKnown",
+      "layers": [
+        "ui_marker",
+        "ac_parts"
+      ],
+      "markerState": "found",
+      "panel": "optional_zone_crack",
+      "notes": "Soft focus on zone hotspot."
+    },
+    {
+      "id": "bay.interrupt",
+      "when": "wrong_call",
+      "layers": [
+        "char_crew",
+        "eq_active"
+      ],
+      "crewState": "idle",
+      "notes": "Cancel in-flight arrive/work. Do not replay long anims. Tray explains."
+    },
+    {
+      "id": "crew.desk",
+      "when": "node_complete:log|dispatch|release|ops",
+      "layers": [
+        "char_crew"
+      ],
+      "crewState": "tablet",
+      "notes": "Play at mark_desk."
+    },
+    {
+      "id": "gse.sequence",
+      "when": "node_complete:equipment",
+      "layers": [
+        "eq_active",
+        "char_crew"
+      ],
+      "gseState": "arrive",
+      "crewState": "tool",
+      "markerState": "working",
+      "notes": "Then gse work loop. checklistKey from equipment catalog."
+    },
+    {
+      "id": "crew.aircraft",
+      "when": "node_complete:task",
+      "layers": [
+        "char_crew",
+        "ac_parts",
+        "ui_marker"
+      ],
+      "crewState": "inspect_or_tablet",
+      "markerState": "working",
+      "panel": "panel_{zone}_open",
+      "notes": "Walk to hotspot then action from task family."
+    },
+    {
+      "id": "crew.lane_b",
+      "when": "parallel_ready",
+      "layers": [
+        "char_crew"
+      ],
+      "crewState": "idle",
+      "notes": "Second actor at second zone. Rules unchanged."
+    },
+    {
+      "id": "crew.celebrate",
+      "when": "node_complete:clear",
+      "layers": [
+        "char_crew"
+      ],
+      "crewState": "celebrate",
+      "notes": "Short loop; allow skip."
+    },
+    {
+      "id": "marker.verified",
+      "when": "job_cleared",
+      "layers": [
+        "ui_marker",
+        "ac_parts"
+      ],
+      "markerState": "verified",
+      "notes": "Hold bay frame into AAR."
+    },
+    {
+      "id": "bay.teardown",
+      "when": "menu_exit",
+      "layers": [
+        "env_sky_apron",
+        "env_hangar_shell",
+        "env_far_gse",
+        "ac_fuselage",
+        "ac_parts",
+        "eq_active",
+        "char_crew",
+        "ui_marker",
+        "ui_cabinet"
+      ],
+      "notes": "Cancel tweens. No score submit."
+    }
+  ],
+  "falseAffordance": {
+    "panelsClickable": false,
+    "gseTeachesProcedure": false,
+    "captionsMayIncludeBannedTerms": false
+  },
+  "progressiveComplexity": {
+    "practice": [
+      "ac_fuselage",
+      "char_crew",
+      "ui_marker",
+      "ui_cabinet"
+    ],
+    "scoredSupport": [
+      "eq_active",
+      "env_far_gse"
+    ],
+    "redXParallel": [
+      "crew_lane_b",
+      "ac_parts"
+    ]
+  }
+}

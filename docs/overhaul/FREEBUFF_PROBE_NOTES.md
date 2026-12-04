@@ -1,0 +1,7 @@
+# Freebuff live probe notes
+
+- **Nose-left station order (crew → avionics → fuels → ndi → electrical):** `crew_chief` stands at the nose/gear (~x108, face right) → `avionics` at cockpit AV (~x148, or aft AV when zone is engine/tail) → `fuels` mid-fuselage (~x220, or wing fuel ~x248) → `ndi` at wing (~x268) → electrical/left-gen Code 3 aft (~x318, face left). Source: `stationForPack()`, `stationForElectrical()`, `resolveBayStation()` in `src/game/specialist-stations.ts`.
+- **Packs under `public/specialists`:** five — `crew_chief`, `avionics`, `egress`, `fuels`, `ndi`. Each ships idle / walk / work / inspect / interact / tablet / celebrate strips in left+right facings, plus a side-views contact sheet and a README.
+- **Electrical pack status:** not generated yet — there is no `public/specialists/electrical` directory. Electrical Code 3 still resolves a station via `stationForElectrical()` (~x318, "LEFT GEN / ENGINE") but has no sprite, so it renders as a station stand-in until the pack art lands (listed as still-open item 1 in the bay UI brief).
+- **Free `/model` id in use:** `DeepSeek V4.1 Flash Fast` (open free picker, per the kickoff note); `meta/muse-spark-1.3-contributor` / MiMo Flash Fast is the alternate open pick — no locked Claude/GPT was used.
+- **Chrome file that paints the bay console:** `src/game/hangar-chrome.ts` — `paintBayConsole()` draws the continuous bottom bay console under the jet, with `paintConsoleWell()` for its inset wells, plus `paintHangarPlate()` / `paintHeaderBar()` for the stencil plates and instrument bezel.

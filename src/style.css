@@ -1,0 +1,76 @@
+html,
+body,
+#game {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: #07080c;
+  overflow: hidden;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+canvas.hud-overlay {
+  image-rendering: auto;
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+}
+
+.error-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background: #12141c;
+  color: #d8dee8;
+  font-family: "IBM Plex Mono", monospace;
+  text-align: center;
+}
+
+.error-screen h1 {
+  margin: 0;
+  color: #e39b3a;
+  font-size: 22px;
+}
+
+.error-screen p {
+  max-width: 36em;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.error-screen .error-detail {
+  color: #8a93a3;
+  font-size: 12px;
+}
+
+.error-screen button {
+  min-width: 160px;
+  min-height: 44px;
+  margin-top: 8px;
+  border: 2px solid #e39b3a;
+  background: #1c2030;
+  color: #e39b3a;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}

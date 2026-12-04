@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hangar Minigame Prototype</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #12141c; color: #e8e4f0; font-family: monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; image-rendering: pixelated; }
+  h1 { font-size: 16px; margin-bottom: 4px; color: #7C5CFF; letter-spacing: 2px; text-transform: uppercase; }
+  #info { font-size: 11px; color: #888; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
+  canvas { border: 3px solid #333; border-radius: 0; image-rendering: pixelated; box-shadow: 0 0 20px rgba(124,92,255,0.2); }
+  #controls { margin-top: 8px; }
+  button { background: #1a1a2e; color: #e8e4f0; border: 2px solid #555; padding: 6px 16px; cursor: pointer; font-family: monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin: 2px; }
+  button:hover { background: #7C5CFF; border-color: #7C5CFF; }
+  #timer { font-size: 13px; color: #F5A524; margin: 4px 0; letter-spacing: 1px; }
+  #result { font-size: 14px; margin: 6px 0; min-height: 20px; letter-spacing: 2px; text-transform: uppercase; }
+  .success { color: #22D3EE; }
+  .fail { color: #FF6B9D; }
+  #gameName { font-size: 10px; color: #555; margin-top: 4px; }
+</style>
+</head>
+<body>
+<h1>HANGAR MINIGAME PROTOTYPE</h1>
+<div id="info"></div>
+<div id="timer"></div>
+<canvas id="c" width="480" height="270"></canvas>
+<div id="result"></div>
+<div id="controls">
+  <button onclick="prev()">◀ PREV</button>
+  <button onclick="next()">NEXT ▶</button>
+  <button onclick="restart()">RESTART</button>
+</div>
+<div id="gameName">AIRPOWER: FLIGHTLINE TO FRONTLINE — MAINTENANCE MINIGAMES</div>
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const W = 480, H = 270;
+let current = 0;
+let timer = 0, timerMax = 0, running = false, done = false, success = false;
+let drag = null;
+let state = {};
+
+const games = [
+  { name: "OPEN PANEL — Access", family: "access" },
+  { name: "WIRE CONNECT — Avionics", family: "avionics" },
+  { name: "GAUGE ALIGN — Propulsion", family: "propulsion" },
+  { name: "SAFETY SEQUENCE — Egress", family: "egress" },
+  { name: "SWIPE TO PUMP — Fuels", family: "fuels" },
+  { name: "FIND THE LEAK — Hydraulics", family: "hydraulics" },
+  { name: "CLOSE CIRCUIT — Electrical", family: "electrical" },
+  { name: "SPOT DEFECT — NDI", family: "ndi" },
+  { name: "PATCH PANEL — Structures", family: "structures" },
+  { name: "METER READ — Backshop", family: "backshop" },
+  { name: "CYCLE STATION — Armament", family: "armament" },
+  { name: "COUNT CONFIRM — Munitions", family: "munitions" },
+];
+
+const C = {
+  bg: '#12141c', panel: '#1a1a2e', card: '#222240',
+  purple: '#7C5CFF', cyan: '#22D3EE', amber: '#F5A524',
+  pink: '#FF6B9D', green: '#3DD68C', white: '#e8e4f0',
+  gray: '#555', darkgray: '#333',
+};
+
+function px(x,y,w,h,color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+}
+
+function text(str, x, y, size, color, align) {
+  ctx.fillStyle = color;
+  ctx.font = size + 'px monospace';
+  ctx.textAlign = align || 'left';
+  ctx.fillText(str, Math.round(x), Math.round(y));
+}
+
+function init() {
+  const g = games[current];
+  document.getElementById('info').textContent = g.name;
+  state = {};
+  done = false; success = false; running = true;
+  timerMax = 0; timer = 0;
+  setup(g.family);
+}
+
+function setup(family) {
+  switch(family) {
+    case 'access':
+      state = { panels: [{x:60,y:80,w:100,h:70,open:false},{x:190,y:80,w:100,h:70,open:false},{x:320,y:80,w:100,h:70,open:false}], correct: 1 };
+      timerMax = 3; break;
+    case 'avionics':
+      state = { wires: [{color:C.pink,ly:70,ry:70},{color:C.cyan,ly:120,ry:180},{color:C.amber,ly:170,ry:120}], dragging: null, matched: [false,false,false] };
+      timerMax = 5; break;
+    case 'propulsion':
+      state = { needle: 90, target: 45, holding: 0 };
+      timerMax = 4; break;
+    case 'egress':
+      state = { seq: [0,1,2,3], progress: 0, buttons: [{label:'PIN',x:60,y:70},{label:'HANDLE',x:190,y:70},{label:'STRAP',x:320,y:70},{label:'CANOPY',x:190,y:160}] };
+      timerMax = 5; break;
+    case 'fuels':
+      state = { level: 0, target: 0.7, dragging: false };
+      timerMax = 4; break;
+    case 'hydraulics':
+      state = { points: [{x:80,y:70,drip:false},{x:180,y:110,drip:true},{x:280,y:80,drip:false},{x:100,y:180,drip:false},{x:260,y:170,drip:false},{x:360,y:130,drip:false}] };
+      timerMax = 5; break;
+    case 'electrical':
+      state = { switchX: 160, closed: false };
+      timerMax = 3; break;
+    case 'ndi':
+      state = { defect: {x:340,y:130,r:8}, found: false };
+      timerMax = 5; break;
+    case 'structures':
+      state = { patches: [{shape:'rect',x:50,y:50,w:50,h:35,color:C.purple},{shape:'circle',x:130,y:50,r:20,color:C.cyan},{shape:'tri',x:210,y:50,w:50,h:35,color:C.amber}], target: {x:200,y:170,w:50,h:35}, dragging: null, placed: false };
+      timerMax = 5; break;
+    case 'backshop':
+      state = { value: 12.4, min: 10, max: 15, answered: false };
+      timerMax = 3; break;
+    case 'armament':
+      state = { stationState: 0, target: 2, taps: 0 };
+      timerMax = 4; break;
+    case 'munitions':
+      state = { count: 7, options: [5,7,9], answered: false };
+      timerMax = 3; break;
+  }
+  timer = timerMax;
+}
+
+function update(dt) {
+  if (!running || done) return;
+  timer -= dt;
+  if (timer <= 0) { timer = 0; fail(); return; }
+  if (games[current].family === 'propulsion' && state.holding >= 1) succeed();
+}
+
+function succeed() {
+  if (done) return;
+  done = true; success = true; running = false;
+  document.getElementById('result').innerHTML = '<span class="success">✓ TASK COMPLETE</span>';
+}
+
+function fail() {
+  if (done) return;
+  done = true; success = false; running = false;
+  document.getElementById('result').innerHTML = '<span class="fail">✗ RETRY</span>';
+}
+
+function draw() {
+  px(0,0,W,H,C.bg);
+  const f = games[current].family;
+  switch(f) {
+    case 'access': drawAccess(); break;
+    case 'avionics': drawAvionics(); break;
+    case 'propulsion': drawPropulsion(); break;
+    case 'egress': drawEgress(); break;
+    case 'fuels': drawFuels(); break;
+    case 'hydraulics': drawHydraulics(); break;
+    case 'electrical': drawElectrical(); break;
+    case 'ndi': drawNdi(); break;
+    case 'structures': drawStructures(); break;
+    case 'backshop': drawBackshop(); break;
+    case 'armament': drawArmament(); break;
+    case 'munitions': drawMunitions(); break;
+  }
+  // timer bar
+  if (running) {
+    px(10, H-12, W-20, 6, C.darkgray);
+    px(10, H-12, (W-20)*(timer/timerMax), 6, timer/timerMax > 0.3 ? C.amber : C.pink);
+  }
+}
+
+function drawAccess() {
+  px(120, 60, 240, 150, C.card);
+  text('TAP CORRECT PANEL', 160, 40, 11, C.amber);
+  state.panels.forEach((p,i) => {
+    px(p.x, p.y, p.w, p.h, p.open ? C.cyan : C.gray);
+    // border
+    px(p.x, p.y, p.w, 2, C.white); px(p.x, p.y+p.h-2, p.w, 2, C.white);
+    px(p.x, p.y, 2, p.h, C.white); px(p.x+p.w-2, p.y, 2, p.h, C.white);
+    text('PANEL '+(i+1), p.x+25, p.y+40, 10, C.white);
+  });
+  // aircraft silhouette
+  px(180, 160, 120, 30, C.darkgray);
+}
+
+function drawAvionics() {
+  text('DRAG WIRES TO MATCH', 130, 30, 11, C.amber);
+  // left boxes
+  [70,120,170].forEach((y,i) => { px(30, y-12, 50, 24, state.wires[i].color); });
+  // right boxes (shuffled)
+  const rightY = [70,170,120];
+  rightY.forEach((y,i) => { px(400, y-12, 50, 24, state.wires[i].color); });
+  // wires
+  state.wires.forEach((w,i) => {
+    ctx.strokeStyle = w.color;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(80, [70,120,170][i]);
+    ctx.lineTo(400, rightY[i]);
+    ctx.stroke();
+  });
+}
+
+function drawPropulsion() {
+  text('DRAG NEEDLE INTO GREEN', 120, 30, 11, C.amber);
+  // gauge circle
+  ctx.strokeStyle = C.gray;
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(240, 135, 70, 0, Math.PI*2); ctx.stroke();
+  // target zone
+  ctx.fillStyle = 'rgba(34,211,238,0.25)';
+  ctx.beginPath();
+  ctx.moveTo(240,135);
+  ctx.arc(240,135,70, (state.target-15)*Math.PI/180, (state.target+15)*Math.PI/180);
+  ctx.closePath(); ctx.fill();
+  // needle
+  const ang = state.needle * Math.PI/180;
+  ctx.strokeStyle = C.pink;
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(240,135);
+  ctx.lineTo(240+60*Math.cos(ang), 135+60*Math.sin(ang));
+  ctx.stroke();
+  // center dot
+  px(237, 132, 6, 6, C.white);
+  text('HOLD IN GREEN 1s', 160, 230, 10, C.gray);
+}
+
+function drawEgress() {
+  text('TAP IN ORDER: PIN → HANDLE → STRAP → CANOPY', 40, 30, 10, C.amber);
+  state.buttons.forEach((b,i) => {
+    const done = i < state.progress;
+    px(b.x, b.y, 100, 50, done ? C.cyan : C.gray);
+    px(b.x, b.y, 100, 2, C.white); px(b.x, b.y+48, 100, 2, C.white);
+    px(b.x, b.y, 2, 50, C.white); px(b.x+98, b.y, 2, 50, C.white);
+    text(b.label, b.x+15, b.y+30, 11, C.white);
+    if (done) { text('✓', b.x+75, b.y+30, 12, C.green); }
+  });
+}
+
+function drawFuels() {
+  text('SWIPE UP TO FILL TO TARGET', 120, 30, 11, C.amber);
+  px(180, 50, 120, 180, C.card);
+  px(182, 50+(1-state.level)*176, 116, state.level*176, C.cyan);
+  // target line
+  const ty = 50+(1-state.target)*176;
+  for (let x=180; x<300; x+=6) px(x, ty, 4, 2, C.amber);
+  text(Math.round(state.level*100)+'%', 220, 250, 12, C.white);
+}
+
+function drawHydraulics() {
+  text('TAP THE DRIPPING CONNECTION', 110, 30, 11, C.amber);
+  // pipe background
+  px(40, 60, 400, 160, C.card);
+  state.points.forEach(p => {
+    px(p.x-12, p.y-12, 24, 24, p.drip ? C.pink : C.gray);
+    if (p.drip) {
+      // drip animation
+      const dripY = p.y + 18 + (Date.now()%600)/10;
+      px(p.x-2, dripY, 4, 6, C.pink);
+    }
+  });
+}
+
+function drawElectrical() {
+  text('DRAG SWITCH TO CLOSE CIRCUIT', 110, 30, 11, C.amber);
+  // circuit path
+  ctx.strokeStyle = C.gray; ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(60, 135); ctx.lineTo(180, 135); ctx.lineTo(180, 80); ctx.lineTo(300, 80); ctx.lineTo(300, 135); ctx.lineTo(420, 135);
+  ctx.stroke();
+  // switch
+  px(state.switchX-8, 115, 16, 40, state.closed ? C.cyan : C.pink);
+  // light
+  px(405, 120, 30, 30, state.closed ? C.amber : C.darkgray);
+  text(state.closed ? 'ON' : 'OFF', 410, 140, 10, C.white);
+}
+
+function drawNdi() {
+  text('TAP THE DEFECT', 170, 30, 11, C.amber);
+  // reference
+  px(30, 50, 190, 170, C.card);
+  px(45, 65, 160, 140, C.darkgray);
+  text('REFERENCE', 85, 45, 10, C.gray);
+  // actual
+  px(260, 50, 190, 170, C.card);
+  px(275, 65, 160, 140, C.darkgray);
+  // defect
+  if (!state.found) {
+    px(state.defect.x-6, state.defect.y-6, 12, 12, C.pink);
+  } else {
+    px(state.defect.x-8, state.defect.y-8, 16, 16, C.cyan);
+  }
+  text('ACTUAL', 325, 45, 10, C.gray);
+}
+
+function drawStructures() {
+  text('DRAG MATCHING PATCH', 130, 30, 11, C.amber);
+  // damaged area
+  px(state.target.x, state.target.y, state.target.w, state.target.h, C.pink);
+  px(state.target.x+2, state.target.y+2, state.target.w-4, state.target.h-4, C.card);
+  // patches
+  state.patches.forEach(p => {
+    if (p.shape === 'rect') px(p.x, p.y, p.w, p.h, p.color);
+    else if (p.shape === 'circle') {
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
+    } else {
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.moveTo(p.x, p.y+p.h); ctx.lineTo(p.x+p.w/2, p.y); ctx.lineTo(p.x+p.w, p.y+p.h); ctx.closePath(); ctx.fill();
+    }
+  });
+  if (state.placed) text('PATCH SEATED', 160, 160, 12, C.cyan);
+}
+
+function drawBackshop() {
+  text('IN LIMITS? (10-15)', 140, 30, 11, C.amber);
+  px(140, 60, 200, 100, C.card);
+  text(state.value.toFixed(1), 200, 115, 28, C.cyan, 'center');
+  text('Limits: '+state.min+' - '+state.max, 180, 145, 10, C.gray);
+  // PASS button
+  px(100, 180, 120, 40, C.green);
+  text('PASS', 135, 205, 14, C.bg);
+  // FAIL button
+  px(260, 180, 120, 40, C.pink);
+  text('FAIL', 295, 205, 14, C.bg);
+}
+
+function drawArmament() {
+  text('TARGET: '+['SAFE','ARMED','CLEARED'][state.target], 150, 30, 11, C.amber);
+  const states = ['SAFE','ARMED','CLEARED'];
+  const colors = [C.cyan, C.pink, C.amber];
+  px(160, 70, 160, 100, colors[state.stationState]);
+  px(160, 70, 160, 2, C.white); px(160, 168, 160, 2, C.white);
+  px(160, 70, 2, 100, C.white); px(318, 70, 2, 100, C.white);
+  text(states[state.stationState], 195, 125, 16, C.bg);
+  text('TAP PYLON TO CYCLE', 140, 200, 10, C.gray);
+  text('Taps: '+state.taps+'/3', 180, 230, 10, C.gray);
+}
+
+function drawMunitions() {
+  text('COUNT THE ITEMS', 160, 30, 11, C.amber);
+  for (let i = 0; i < state.count; i++) {
+    px(50 + (i%5)*72, 60 + Math.floor(i/5)*45, 50, 35, C.gray);
+    px(52, 62 + (i%5)*0, 46, 31, C.card);
+  }
+  state.options.forEach((n,i) => {
+    px(80 + i*130, 185, 90, 35, C.darkgray);
+    px(82, 187 + i*0, 86, 31, C.card);
+    text(String(n), 115 + i*130, 208, 16, C.white, 'center');
+  });
+}
+
+canvas.addEventListener('click', (e) => {
+  const rect = canvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (W / rect.width);
+  const my = (e.clientY - rect.top) * (H / rect.height);
+  if (done) return;
+  const f = games[current].family;
+  switch(f) {
+    case 'access':
+      state.panels.forEach((p,i) => {
+        if (mx>=p.x && mx<=p.x+p.w && my>=p.y && my<=p.y+p.h) {
+          if (i === state.correct) { p.open = true; succeed(); } else fail();
+        }
+      }); break;
+    case 'hydraulics':
+      state.points.forEach(p => {
+        if (Math.hypot(mx-p.x, my-p.y) < 14) {
+          if (p.drip) succeed(); else fail();
+        }
+      }); break;
+    case 'egress':
+      state.buttons.forEach((b,i) => {
+        if (mx>=b.x && mx<=b.x+100 && my>=b.y && my<=b.y+50) {
+          if (i === state.progress) { state.progress++; if (state.progress >= 4) succeed(); }
+          else fail();
+        }
+      }); break;
+    case 'electrical':
+      if (Math.abs(mx-160) < 20 && Math.abs(my-135) < 30) { state.closed = true; succeed(); } break;
+    case 'ndi':
+      if (Math.hypot(mx-state.defect.x, my-state.defect.y) < state.defect.r+8) { state.found = true; succeed(); }
+      else fail(); break;
+    case 'backshop':
+      if (mx>=100 && mx<=220 && my>=180 && my<=220) {
+        const inL = state.value >= state.min && state.value <= state.max;
+        if (inL) succeed(); else fail();
+      }
+      if (mx>=260 && mx<=380 && my>=180 && my<=220) {
+        const inL = state.value >= state.min && state.value <= state.max;
+        if (!inL) succeed(); else fail();
+      } break;
+    case 'armament':
+      if (mx>=160 && mx<=320 && my>=70 && my<=170) {
+        state.stationState = (state.stationState+1)%3; state.taps++;
+        if (state.stationState === state.target) succeed();
+        if (state.taps >= 3 && state.stationState !== state.target) fail();
+      } break;
+    case 'munitions':
+      state.options.forEach((n,i) => {
+        if (mx>=80+i*130 && mx<=170+i*130 && my>=185 && my<=220) {
+          if (n === state.count) succeed(); else fail();
+        }
+      }); break;
+  }
+});
+
+canvas.addEventListener('mousedown', (e) => {
+  const rect = canvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (W / rect.width);
+  const my = (e.clientY - rect.top) * (H / rect.height);
+  const f = games[current].family;
+  if (f === 'fuels' && mx>=180 && mx<=300 && my>=50 && my<=230) state.dragging = true;
+  if (f === 'structures') {
+    state.patches.forEach(p => {
+      const cx = p.shape==='circle' ? p.x : p.x+p.w/2;
+      const cy = p.shape==='circle' ? p.y : p.y+p.h/2;
+      if (Math.hypot(mx-cx, my-cy) < 30) state.dragging = p;
+    });
+  }
+  if (f === 'propulsion' && Math.hypot(mx-240, my-135) < 80) state.dragging = true;
+  if (f === 'electrical' && Math.abs(mx-160) < 20 && Math.abs(my-135) < 30) state.dragging = true;
+});
+
+canvas.addEventListener('mousemove', (e) => {
+  const rect = canvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (W / rect.width);
+  const my = (e.clientY - rect.top) * (H / rect.height);
+  const f = games[current].family;
+  if (f === 'fuels' && state.dragging) {
+    state.level = Math.max(0, Math.min(1, 1 - (my-50)/180));
+    if (Math.abs(state.level - state.target) < 0.05) succeed();
+  }
+  if (f === 'structures' && state.dragging) {
+    state.dragging.x = mx - 25; state.dragging.y = my - 17;
+    const t = state.target;
+    if (Math.abs(state.dragging.x - t.x) < 12 && Math.abs(state.dragging.y - t.y) < 12) { state.placed = true; succeed(); }
+  }
+  if (f === 'propulsion' && state.dragging) {
+    const ang = Math.atan2(my-135, mx-240) * 180/Math.PI;
+    state.needle = (ang + 360) % 360;
+    const diff = Math.abs(state.needle - state.target);
+    if (diff < 15 || diff > 345) state.holding += 0.016; else state.holding = 0;
+  }
+  if (f === 'electrical' && state.dragging) {
+    state.switchX = Math.max(140, Math.min(180, mx));
+    if (state.switchX > 160) { state.closed = true; succeed(); }
+  }
+});
+
+canvas.addEventListener('mouseup', () => {
+  const f = games[current].family;
+  if (f === 'fuels') state.dragging = false;
+  if (f === 'structures') state.dragging = null;
+  if (f === 'propulsion') state.dragging = false;
+  if (f === 'electrical') state.dragging = false;
+});
+
+function prev() { current = (current - 1 + games.length) % games.length; init(); }
+function next() { current = (current + 1) % games.length; init(); }
+function restart() { init(); }
+
+let last = performance.now();
+function loop(now) {
+  const dt = (now - last) / 1000;
+  last = now;
+  update(dt);
+  draw();
+  document.getElementById('timer').textContent = running ? 'TIME: ' + timer.toFixed(1) + 's' : (success ? 'COMPLETE' : 'RETRY');
+  requestAnimationFrame(loop);
+}
+init();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
