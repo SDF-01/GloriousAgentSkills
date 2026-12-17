@@ -4,7 +4,7 @@
 [CmdletBinding()]
 param(
   [string]$RepoPath = '',
-  [ValidateSet('minimal', 'standard', 'frontend', 'fullstack', 'gamedev', 'aws', 'cad', 'computer-vision')]
+  [ValidateSet('minimal', 'standard', 'frontend', 'fullstack', 'gamedev', 'aws', 'cad', 'computer-vision', 'engineer')]
   [string]$Profile = 'standard',
   [string]$ExtraSkills = '',
   [switch]$Force,
@@ -54,7 +54,7 @@ function Copy-Skill([string]$SkillName, [string]$SourceRoot) {
       Copy-FileSafe $_.FullName (Join-Path $to $rel) | Out-Null
     }
   $cmd = Join-Path $Root ".cursor\commands\$SkillName.md"
-  if (($SkillName.StartsWith('gas-cv-') -or $SkillName.StartsWith('gas-code-') -or $SkillName.StartsWith('gas-design-')) -and (Test-Path -LiteralPath $cmd)) {
+  if (($SkillName.StartsWith('gas-cv-') -or $SkillName.StartsWith('gas-code-') -or $SkillName.StartsWith('gas-design-') -or $SkillName.StartsWith('gas-eng-')) -and (Test-Path -LiteralPath $cmd)) {
     Copy-FileSafe $cmd (Join-Path $RepoPath ".cursor\commands\$SkillName.md") | Out-Null
   }
 }
@@ -117,6 +117,7 @@ $cvSkills = Join-Path $Root 'packs\domains\computer-vision\skills'
 $cvFoundationSkills = Join-Path $Root 'packs\domains\computer-vision\foundation\skills'
 $codingDomain = Join-Path $Root 'packs\domains\coding'
 $cvDomain = Join-Path $Root 'packs\domains\computer-vision'
+$engDomain = Join-Path $Root 'packs\domains\engineering'
 
 $standardSkills = @(
   'global-task-completion-checklist',
@@ -223,6 +224,30 @@ Do not copy the full CAD skill trees into this app.
       Copy-FileSafe $chief (Join-Path $RepoPath '.cursor\agents\chief-engineer.md') | Out-Null
     }
   }
+  'engineer' {
+    Copy-NamedSkills $standardSkills @($canonicalSkills)
+    $engNames = @(
+      Get-ChildItem -LiteralPath $engDomain -Recurse -File -Filter SKILL.md -ErrorAction SilentlyContinue |
+        ForEach-Object { $_.Directory.Name } |
+        Select-Object -Unique
+    )
+    Copy-NamedSkills $engNames @($engDomain)
+    # Always-on: alwaysApply rules for Cursor, UserPromptSubmit hook for Claude Code.
+    foreach ($rule in @('gas-eng-prompt-refiner.mdc', 'gas-eng-de-slop.mdc', 'engineering-domain.mdc')) {
+      Copy-FileSafe (Join-Path $engDomain "rules\$rule") (Join-Path $RepoPath ".cursor\rules\$rule") | Out-Null
+    }
+    Copy-FileSafe (Join-Path $engDomain 'agents\engineer-specialist.md') (Join-Path $RepoPath '.cursor\agents\engineer-specialist.md') | Out-Null
+    Copy-FileSafe (Join-Path $engDomain 'hooks\gas-eng-always-on.js') (Join-Path $RepoPath '.claude\hooks\gas-eng-always-on.js') | Out-Null
+    $snippet = Join-Path $engDomain 'hooks\claude-settings.snippet.json'
+    Copy-FileSafe $snippet (Join-Path $RepoPath '.claude\hooks\claude-settings.snippet.json') | Out-Null
+    $claudeSettings = Join-Path $RepoPath '.claude\settings.json'
+    if (Test-Path -LiteralPath $claudeSettings) {
+      Write-Host "keep $claudeSettings : merge .claude\hooks\claude-settings.snippet.json into it to run the hook" -ForegroundColor DarkYellow
+    } else {
+      Copy-Item -LiteralPath $snippet -Destination $claudeSettings
+      Write-Host "write $claudeSettings" -ForegroundColor Green
+    }
+  }
   'computer-vision' {
     Copy-NamedSkills ($standardSkills + $computerVisionStarter) @($cvDomain, $canonicalSkills)
     $rule = Join-Path $Root 'packs\domains\computer-vision\rules\computer-vision-domain.mdc'
@@ -273,6 +298,7 @@ if ($extraList.Count -gt 0) {
     $cvSkills,
     $cvFoundationSkills,
     $codingDomain,
+    $engDomain,
     (Join-Path $Root 'packs\domains\claude-templates\skills'),
     (Join-Path $Root '.cursor\skills')
   )

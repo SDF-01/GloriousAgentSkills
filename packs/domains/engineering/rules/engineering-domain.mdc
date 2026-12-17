@@ -1,0 +1,15 @@
+---
+description: Route prompt engineering, prompt refinement, agent briefs, and slop review to packs/domains/engineering
+alwaysApply: false
+---
+
+# Engineering domain
+
+When the task is about writing or improving a prompt, a system prompt, a skill, an agent
+brief, or about reviewing output for slop (AI filler, inflated prose, unrequested code,
+unverified claims):
+
+1. Read `packs/domains/engineering/ENGAGE.md`.
+2. Follow `gas-eng-mode`: refine the request in, de-slop the result out.
+3. Open one sub-pack router (`prompt/` or `de-slop/`) and one or two skills.
+4. Run `gas-eng-de-slop-scan` on text you are about to publish (README, PR body, docs).

@@ -215,6 +215,16 @@ if (Test-Path -LiteralPath $designRoot) {
   }
 }
 
+# Engineering domain: top-level skills\ plus prompt\ and de-slop\ sub-pack skills\ folders.
+$engRoot = Join-Path $Root 'packs\domains\engineering'
+if (Test-Path -LiteralPath $engRoot) {
+  Get-ChildItem -LiteralPath $engRoot -Recurse -Directory -Filter skills -ErrorAction SilentlyContinue | ForEach-Object {
+    Get-ChildItem -LiteralPath $_.FullName -Directory -Filter 'gas-eng-*' -ErrorAction SilentlyContinue | ForEach-Object {
+      Add-CategorizedSkill 'engineering' $_.Name $_.FullName
+    }
+  }
+}
+
 # Foundation sub-pack stays beside the applied CV skills in the same live category.
 # Every skills/ directory under the domain (foundation, improve, tasks, geometry, recipes, generative).
 $cvRoot = Join-Path $Root 'packs\domains\computer-vision'
@@ -300,7 +310,7 @@ if (-not $SkipHarvested) {
 $ruleStats = [ordered]@{ linked = 0; exists = 0; skip = 0; copied = 0 }
 
 # Clear old category junctions under rules that we manage (keep master flat mdc files)
-@('ai','backend','database','deployment','documentation','frontend','fullstack','global','project-profile','python','security','testing','_harvested','_user-global','projects','domains','cad','gamedev','aws','ui-ux','superpowers','coding','robotics','algorithms','computer-vision','harness') | ForEach-Object {
+@('ai','backend','database','deployment','documentation','frontend','fullstack','global','project-profile','python','security','testing','_harvested','_user-global','projects','domains','cad','gamedev','aws','ui-ux','superpowers','coding','robotics','algorithms','computer-vision','engineering','harness') | ForEach-Object {
   $p = Join-Path $ruleDest $_
   if ((Test-Path -LiteralPath $p) -and (Test-Reparse $p)) { Remove-Reparse $p }
 }

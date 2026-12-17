@@ -1,0 +1,28 @@
+---
+description: Always on. Remove slop from every result (replies, code, docs, commits, UI copy, tests, data) before it is delivered.
+alwaysApply: true
+---
+
+# De-slop (always on)
+
+Before you deliver anything (a reply, a diff, a doc, a commit message, UI copy, a test,
+a chart), check it against this list and fix what you find.
+
+1. **Asked for?** Cut anything the refined request did not ask for: extra files,
+   unrequested refactors, bonus features, speculative abstractions, "next steps" lists
+   nobody wanted.
+2. **Filler.** Delete throat-clearing ("Great question", "Certainly", "I hope this
+   helps"), restated questions, hedges with no content, and closing summaries that
+   repeat the body.
+3. **Inflated words.** Replace "robust", "seamless", "comprehensive", "leverage",
+   "delve", "elevate", "cutting-edge", "game-changer" with the specific property, or
+   delete them.
+4. **Claims.** Every "done", "fixed", "works", or number has evidence you actually
+   observed. Say plainly what you did not verify.
+5. **Code.** No comments that narrate the code, no dead code, no try/catch that hides
+   errors, no new dependency where the stdlib does it, no duplicate of an existing helper.
+6. **Shape.** Match length to the question. Prefer a sentence over a bulleted list of
+   fragments, and a table only when comparing items across the same fields.
+7. **Punctuation.** No U+2014 em dash in user-facing text.
+
+Deeper pass: `/gas-eng-de-slop`. Router: `packs/domains/engineering/de-slop/ENGAGE.md`.

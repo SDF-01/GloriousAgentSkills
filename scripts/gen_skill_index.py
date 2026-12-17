@@ -103,6 +103,15 @@ GROUPS = [
         "highlight": "design",
     },
     {
+        "id": "engineering",
+        "title": "Engineering",
+        "root": "packs/domains/engineering",
+        "blurb": "Engineer developmental skills that run on every turn: prompt refinement into agentic-development terms, prompt engineering and agent briefs, and de-slop for every form factor.",
+        "href": "packs/domains/engineering/ENGAGE.md",
+        "equip": "`engineer`, or `--extra gas-eng-<topic>` for one skill.",
+        "highlight": "engineering",
+    },
+    {
         "id": "claude-templates",
         "title": "Claude templates",
         "root": "packs/domains/claude-templates",
