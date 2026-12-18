@@ -22,6 +22,7 @@ The Node CLI is the same installer for the public pack: `npx glorious-agent-skil
 | `aws` | Standard skills, plus `aws-auth`, `aws-iam`, `aws-compute`, `aws-serverless`, `aws-security`, `signing-in-to-aws`, the AWS rule, and `aws-specialist`. |
 | `cad` | Standard skills, a short `cad-domain.mdc` bridge (it does not copy the CAD trees), and `chief-engineer` when that harvested agent file exists. Not in `install-into-repo-public.ps1`. |
 | `computer-vision` | Standard skills, plus `gas-cv-assess-existing`, `gas-cv-improve-loop`, `gas-cv-framework-map`, `gas-cv-metrics`, `gas-cv-model-selection`, `gas-cv-foundation-flywheel`, `gas-cv-fm-router`, the computer-vision rule, `computer-vision-specialist`, and `GETTING-STARTED.md`. Each `gas-cv-*` skill also copies its `.cursor/commands` file and any `.py` next to the skill. |
+| `engineer` | Standard skills, plus every `gas-eng-*` skill and its `.cursor/commands` file, the always-on rules `gas-eng-prompt-refiner.mdc` and `gas-eng-de-slop.mdc`, `engineering-domain.mdc`, `engineer-specialist`, and `.claude/hooks/gas-eng-always-on.js`. It writes `.claude/settings.json` from `claude-settings.snippet.json` only when that file does not exist; otherwise merge the snippet by hand. |
 
 The eight platform skills are `global-task-completion-checklist`, `global-project-structure-awareness`, `global-no-duplicate-implementations`, `security-sensitive-data-handling`, `security-no-destructive-commands`, `testing-test-before-complete`, `deployment-git-hygiene`, and `deployment-project-connections-required`.
 
@@ -93,7 +94,7 @@ Commands: `equip` (default path is the current directory), `inspect`, `doctor`, 
 
 | Flag | Accepted forms | What it does |
 |---|---|---|
-| `--profile` | `--profile <name>`, `--profile=<name>` | One of `minimal`, `standard`, `frontend`, `fullstack`, `gamedev`, `aws`, `cad`, `computer-vision`. Default `standard`. |
+| `--profile` | `--profile <name>`, `--profile=<name>` | One of `minimal`, `standard`, `frontend`, `fullstack`, `gamedev`, `aws`, `cad`, `computer-vision`, `engineer`. Default `standard`. |
 | `--extra` | `--extra`, `--extras`, `--extra-skills`, `--extra=<list>` | Comma-separated skill folder names, same role as `-ExtraSkills`. |
 | `--all-computer-vision` | flag | Copies every computer-vision skill after the profile. Not limited to `--profile computer-vision` in code. |
 | `--force` | flag | Overwrite existing files. |

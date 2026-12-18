@@ -247,3 +247,58 @@ test('extra gas-code skills resolve from coding sub-packs with their command fil
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test('engineering pack validator passes', () => {
+  const packRoot = path.resolve(__dirname, '..', '..', '..');
+  const script = path.join(packRoot, 'packs', 'domains', 'engineering', 'validate_pack.py');
+  const result = spawnSync('python3', [script], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test('engineer profile installs gas-eng skills, always-on rules, and the Claude Code hook', () => {
+  const packRoot = path.resolve(__dirname, '..', '..', '..');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gas-eng-'));
+  try {
+    assert.ok(PROFILES.includes('engineer'));
+    equip({ packRoot, repoPath: tmp, profile: 'engineer', force: true });
+    for (const name of ['gas-eng-mode', 'gas-eng-prompt-refiner', 'gas-eng-de-slop', 'gas-eng-de-slop-scan']) {
+      assert.ok(fs.existsSync(path.join(tmp, '.cursor', 'skills', name, 'SKILL.md')), name);
+      assert.ok(fs.existsSync(path.join(tmp, '.cursor', 'commands', `${name}.md`)), `${name} command`);
+    }
+    assert.ok(fs.existsSync(path.join(tmp, '.cursor', 'skills', 'gas-eng-de-slop-scan', 'slop_scan.py')));
+    for (const rule of ['gas-eng-prompt-refiner.mdc', 'gas-eng-de-slop.mdc']) {
+      const text = fs.readFileSync(path.join(tmp, '.cursor', 'rules', rule), 'utf8');
+      assert.match(text, /alwaysApply: true/, rule);
+    }
+    assert.ok(fs.existsSync(path.join(tmp, '.claude', 'hooks', 'gas-eng-always-on.js')));
+    const settings = JSON.parse(fs.readFileSync(path.join(tmp, '.claude', 'settings.json'), 'utf8'));
+    assert.ok(settings.hooks.UserPromptSubmit[0].hooks[0].command.includes('gas-eng-always-on.js'));
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('engineer profile keeps an existing .claude/settings.json', () => {
+  const packRoot = path.resolve(__dirname, '..', '..', '..');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gas-eng-'));
+  try {
+    fs.mkdirSync(path.join(tmp, '.claude'), { recursive: true });
+    fs.writeFileSync(path.join(tmp, '.claude', 'settings.json'), '{"model":"keep"}');
+    equip({ packRoot, repoPath: tmp, profile: 'engineer', force: true });
+    assert.equal(fs.readFileSync(path.join(tmp, '.claude', 'settings.json'), 'utf8'), '{"model":"keep"}');
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('always-on hook injects refiner and de-slop context, and skips slash commands', () => {
+  const hook = path.resolve(__dirname, '..', '..', '..', 'packs', 'domains', 'engineering', 'hooks', 'gas-eng-always-on.js');
+  const run = (prompt) =>
+    spawnSync(process.execPath, [hook], { input: JSON.stringify({ prompt }), encoding: 'utf8' });
+  const out = run('make the login faster');
+  assert.equal(out.status, 0, out.stderr);
+  const ctx = JSON.parse(out.stdout).hookSpecificOutput.additionalContext;
+  assert.match(ctx, /prompt refiner/);
+  assert.match(ctx, /de-slop/);
+  assert.equal(run('/gas-eng-de-slop').stdout, '');
+});
