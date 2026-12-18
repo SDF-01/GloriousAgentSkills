@@ -114,7 +114,7 @@ GROUPS = [
         "id": "cad",
         "title": "CAD router",
         "root": "packs/domains/cad",
-        "blurb": "Router for SolidCraft, SolidWorks, and Fusion. The skill files are the specialty rows below.",
+        "blurb": "Router for SolidCraft, SolidWorks, and Fusion, plus the 31 /gas-cad-scifi sci-fi hard-surface design skills for CAD and Blender. The other skill files are the specialty rows below.",
         "href": "packs/domains/cad/ENGAGE.md",
         "equip": "`cad` writes a bridge rule and does not copy the specialty trees.",
     },

@@ -4,7 +4,7 @@ Reusable CAD methodology for Cursor: SolidCraft, SolidWorks, and Fusion 360 harn
 
 ## When to open this first
 
-User mentions CAD, SolidWorks, Fusion, Fusion 360, SolidCraft, parametric part, assembly, STEP, FDM print of a part, wishbone, wing loft, clevis, mesh reverse, or functional product design in 3D.
+User mentions CAD, Blender, hard-surface, sci-fi design, mech, greebles, SolidWorks, Fusion, Fusion 360, SolidCraft, parametric part, assembly, STEP, FDM print of a part, wishbone, wing loft, clevis, mesh reverse, or functional product design in 3D.
 
 ## Load order
 
@@ -32,6 +32,10 @@ Do **not** pass `-SkipHarvested`. Specialty CAD packs live under `packs/harveste
 | Skill trees, CAD rules, specialist agents | Host-only runners (`swa.cmd`, local COM), private MCP URLs |
 | Function-register / verify / print methodology | Personal product models and app-specific packs |
 | Fritzing / ERD / reverse-engineering niches (sibling packs) | Engawa / Habblaud, secrets, per-app project rules |
+
+## Sci-fi hard-surface style (default design language)
+
+Every CAD or Blender design task applies the sci-fi hard-surface doctrine unless the user opts out. Invoke `/gas-cad-scifi`; router `packs/domains/cad/scifi/ENGAGE.md` (30 skills: theory, construction, detail vocabulary, archetypes, finish). Rule: `packs/domains/cad/rules/cad-scifi-domain.mdc`. Validate: `python3 packs/domains/cad/scifi/validate_pack.py`.
 
 ## Related niches
 

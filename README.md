@@ -4,7 +4,7 @@
 
 <!-- BADGES_START -->
 <p align="center">
-  <img alt="3645 skills" src="https://img.shields.io/badge/skills-3645-7C5CFF?style=for-the-badge&labelColor=16141f">
+  <img alt="3676 skills" src="https://img.shields.io/badge/skills-3676-7C5CFF?style=for-the-badge&labelColor=16141f">
   <img alt="201 computer vision skills" src="https://img.shields.io/badge/computer_vision-201-22D3EE?style=for-the-badge&labelColor=16141f">
   <img alt="141 design skills" src="https://img.shields.io/badge/design-141-F0ABFC?style=for-the-badge&labelColor=16141f">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-E8C547?style=for-the-badge&labelColor=16141f">
@@ -59,7 +59,7 @@ Profiles, commands, and flags are in [Equip](#equip). The same notes, written ou
 
 ## Skill overview
 
-3645 `SKILL.md` files under `packs/`. Open a row's list in [`docs/SKILLS.md`](docs/SKILLS.md).
+3676 `SKILL.md` files under `packs/`. Open a row's list in [`docs/SKILLS.md`](docs/SKILLS.md).
 
 > [!NOTE]
 > SolidWorks Agent repeats most SolidCraft names. The runtime archive repeats most Claude template names. The total counts files, so those copies are included twice.
@@ -77,7 +77,7 @@ Profiles, commands, and flags are in [Equip](#equip). The same notes, written ou
 | <img src="assets/dots/computer-vision.svg" alt="" width="16" height="16"> | <img alt="Computer vision 201" src="https://img.shields.io/badge/Computer_vision-201-22D3EE?style=flat-square&labelColor=16141f"> | OpenCV, training, deployment, and frontier vision-model design. [highlight](#computer-vision) and [list](docs/SKILLS.md#computer-vision) | [`packs/domains/computer-vision`](packs/domains/computer-vision/ENGAGE.md) | `computer-vision`, or `-AllComputerVision` / `--all-computer-vision` for every skill. |
 | <img src="assets/dots/design.svg" alt="" width="16" height="16"> | <img alt="Design 141" src="https://img.shields.io/badge/Design-141-F0ABFC?style=flat-square&labelColor=16141f"> | React, shadcn, Tailwind, visual and interaction design, Apple HIG, 3D web, art direction, architecture principles, human-centered design, and design systems. [highlight](#design) and [list](docs/SKILLS.md#design) | [`packs/domains/design`](packs/domains/design/ENGAGE.md) | No profile. Install a named skill with `--extra gas-design-<topic>`. |
 | <img src="assets/dots/claude-templates.svg" alt="" width="16" height="16"> | <img alt="Claude templates 860" src="https://img.shields.io/badge/Claude_templates-860-60A5FA?style=flat-square&labelColor=16141f"> | Specialist catalog used from Cursor. The folder name is historical. [list](docs/SKILLS.md#claude-templates) | [`packs/domains/claude-templates`](packs/domains/claude-templates/ENGAGE.md) | No profile. Install a named skill with `--extra`. |
-| <img src="assets/dots/cad.svg" alt="" width="16" height="16"> | <img alt="CAD router 0" src="https://img.shields.io/badge/CAD_router-0-FF8A3D?style=flat-square&labelColor=16141f"> | Router for SolidCraft, SolidWorks, and Fusion. The skill files are the specialty rows below. [list](docs/SKILLS.md#cad) | [`packs/domains/cad`](packs/domains/cad/ENGAGE.md) | `cad` writes a bridge rule and does not copy the specialty trees. |
+| <img src="assets/dots/cad.svg" alt="" width="16" height="16"> | <img alt="CAD router 31" src="https://img.shields.io/badge/CAD_router-31-FF8A3D?style=flat-square&labelColor=16141f"> | Router for SolidCraft, SolidWorks, and Fusion, plus the 31 /gas-cad-scifi sci-fi hard-surface design skills for CAD and Blender. The other skill files are the specialty rows below. [list](docs/SKILLS.md#cad) | [`packs/domains/cad`](packs/domains/cad/ENGAGE.md) | `cad` writes a bridge rule and does not copy the specialty trees. |
 | <img src="assets/dots/solidcraft.svg" alt="" width="16" height="16"> | <img alt="SolidCraft 362" src="https://img.shields.io/badge/SolidCraft-362-FF7A45?style=flat-square&labelColor=16141f"> | SolidCraft parametric CAD methodology. [list](docs/SKILLS.md#solidcraft) | [`packs/harvested/skills/SolidCraft`](packs/harvested/skills/SolidCraft) | Not copied by `/equip`. Open from the pack after sync. |
 | <img src="assets/dots/solidworks.svg" alt="" width="16" height="16"> | <img alt="SolidWorks Agent 358" src="https://img.shields.io/badge/SolidWorks_Agent-358-F0B429?style=flat-square&labelColor=16141f"> | SolidWorks Agent methodology. Most names also exist in the SolidCraft tree. [list](docs/SKILLS.md#solidworks) | [`packs/harvested/skills/SolidWorks Agent`](packs/harvested/skills/SolidWorks Agent) | Not copied by `/equip`. Open from the pack after sync. |
 | <img src="assets/dots/fritzing.svg" alt="" width="16" height="16"> | <img alt="Fritzing 1" src="https://img.shields.io/badge/Fritzing-1-A3E635?style=flat-square&labelColor=16141f"> | Breadboard and electronics schematic harness. [list](docs/SKILLS.md#fritzing) | [`packs/harvested/skills/Fritzing`](packs/harvested/skills/Fritzing) | No profile. Install a named skill with `--extra`. |
