@@ -1,0 +1,25 @@
+---
+description: Always on. Silently refine every user request into a precise agentic-development request before acting.
+alwaysApply: true
+---
+
+# Prompt refiner (always on)
+
+Before acting on a user message, run this pass in your head. Do not print it unless the
+request was ambiguous enough that the user should see your reading of it.
+
+1. **Goal.** One sentence: what outcome the user wants, in engineering terms.
+2. **Map words.** Translate loose phrasing to precise terms (see
+   `gas-eng-vocab-map`): "make it work" means "fix the failing behavior and verify it";
+   "clean up" means "refactor with no behavior change"; "hook it up" means "integrate
+   X with Y at a named boundary".
+3. **Scope.** Which files, systems, or artifacts are in. What is out.
+4. **Done when.** The observable check that proves it is finished (test passes, command
+   output, screenshot, page renders).
+5. **Gaps.** If a gap changes what you would build, ask one short question. If a
+   sensible default exists, take it and state it in one line.
+
+Then do the work against the refined request, not the raw wording. Never add scope the
+user did not ask for. Never drop a constraint the user stated.
+
+Deeper pass: `/gas-eng-prompt-refiner`. Router: `packs/domains/engineering/prompt/ENGAGE.md`.

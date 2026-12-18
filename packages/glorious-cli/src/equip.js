@@ -13,6 +13,7 @@ const PROFILES = [
   'aws',
   'cad',
   'computer-vision',
+  'engineer',
 ];
 
 const STANDARD_SKILLS = [
@@ -150,7 +151,7 @@ function copySkill(skillName, sourceRoot, repoPath, force, packRoot) {
     const rel = path.relative(from, file);
     copyFileSafe(file, path.join(toRoot, rel), force);
   }
-  if (packRoot && /^gas-(cv|code|design)-/.test(String(skillName))) {
+  if (packRoot && /^gas-(cv|code|design|eng)-/.test(String(skillName))) {
     const cmd = path.join(packRoot, '.cursor', 'commands', `${skillName}.md`);
     if (exists(cmd)) {
       copyFileSafe(
@@ -275,6 +276,7 @@ Re-run equip after updating the pack.
   const cvDomain = path.join(packRoot, 'packs', 'domains', 'computer-vision');
   const cvFoundationSkills = path.join(cvDomain, 'foundation', 'skills');
   const codingDomain = path.join(packRoot, 'packs', 'domains', 'coding');
+  const engDomain = path.join(packRoot, 'packs', 'domains', 'engineering');
 
   switch (profile) {
     case 'minimal':
@@ -382,6 +384,11 @@ Do not copy the full CAD skill trees into this app unless you need them offline.
       }
       break;
     }
+    case 'engineer':
+      copyNamedSkills(STANDARD_SKILLS, [canonicalSkills], target, force, packRoot);
+      copyNamedSkills(listEngineeringSkills(packRoot), [engDomain], target, force, packRoot);
+      installEngineeringAlwaysOn(engDomain, target, force);
+      break;
     case 'computer-vision':
       copyNamedSkills(
         [...STANDARD_SKILLS, ...COMPUTER_VISION_STARTER],
@@ -457,6 +464,7 @@ Do not copy the full CAD skill trees into this app unless you need them offline.
         cvSkills,
         cvFoundationSkills,
         codingDomain,
+        engDomain,
         claudeSkills,
         path.join(packRoot, '.cursor', 'skills'),
       ],
@@ -495,8 +503,51 @@ Do not copy the full CAD skill trees into this app unless you need them offline.
   return { target, profile, extras, allComputerVision };
 }
 
+function listEngineeringSkills(packRoot) {
+  const root = path.join(packRoot, 'packs', 'domains', 'engineering');
+  if (!exists(root)) return [];
+  return walkFiles(root)
+    .filter((f) => path.basename(f) === 'SKILL.md')
+    .map((f) => path.basename(path.dirname(f)))
+    .filter((v, i, a) => a.indexOf(v) === i)
+    .sort();
+}
+
+// Always-on wiring: two alwaysApply rules for Cursor, a UserPromptSubmit hook for Claude Code.
+function installEngineeringAlwaysOn(engDomain, target, force) {
+  for (const rule of ['gas-eng-prompt-refiner.mdc', 'gas-eng-de-slop.mdc', 'engineering-domain.mdc']) {
+    copyFileSafe(
+      path.join(engDomain, 'rules', rule),
+      path.join(target, '.cursor', 'rules', rule),
+      force
+    );
+  }
+  copyFileSafe(
+    path.join(engDomain, 'agents', 'engineer-specialist.md'),
+    path.join(target, '.cursor', 'agents', 'engineer-specialist.md'),
+    force
+  );
+  const hooksDir = path.join(target, '.claude', 'hooks');
+  copyFileSafe(
+    path.join(engDomain, 'hooks', 'gas-eng-always-on.js'),
+    path.join(hooksDir, 'gas-eng-always-on.js'),
+    force
+  );
+  const snippet = path.join(engDomain, 'hooks', 'claude-settings.snippet.json');
+  copyFileSafe(snippet, path.join(hooksDir, 'claude-settings.snippet.json'), force);
+  const settings = path.join(target, '.claude', 'settings.json');
+  if (exists(settings)) {
+    console.log(
+      `keep ${settings}: merge .claude/hooks/claude-settings.snippet.json into it to run the hook`
+    );
+  } else {
+    copyFileSafe(snippet, settings, false);
+  }
+}
+
 module.exports = {
   PROFILES,
   equip,
   listComputerVisionSkills,
+  listEngineeringSkills,
 };

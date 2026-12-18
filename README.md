@@ -4,7 +4,7 @@
 
 <!-- BADGES_START -->
 <p align="center">
-  <img alt="3645 skills" src="https://img.shields.io/badge/skills-3645-7C5CFF?style=for-the-badge&labelColor=16141f">
+  <img alt="3664 skills" src="https://img.shields.io/badge/skills-3664-7C5CFF?style=for-the-badge&labelColor=16141f">
   <img alt="201 computer vision skills" src="https://img.shields.io/badge/computer_vision-201-22D3EE?style=for-the-badge&labelColor=16141f">
   <img alt="141 design skills" src="https://img.shields.io/badge/design-141-F0ABFC?style=for-the-badge&labelColor=16141f">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-E8C547?style=for-the-badge&labelColor=16141f">
@@ -20,6 +20,7 @@
 - [Quick start](#quick-start)
 - [Skill overview](#skill-overview)
 - [Equip](#equip)
+- [Engineering](#engineering)
 - [Design](#design)
 - [Computer vision](#computer-vision)
 - [Coding performance and research](#coding-performance-and-research)
@@ -59,7 +60,7 @@ Profiles, commands, and flags are in [Equip](#equip). The same notes, written ou
 
 ## Skill overview
 
-3645 `SKILL.md` files under `packs/`. Open a row's list in [`docs/SKILLS.md`](docs/SKILLS.md).
+3664 `SKILL.md` files under `packs/`. Open a row's list in [`docs/SKILLS.md`](docs/SKILLS.md).
 
 > [!NOTE]
 > SolidWorks Agent repeats most SolidCraft names. The runtime archive repeats most Claude template names. The total counts files, so those copies are included twice.
@@ -76,13 +77,14 @@ Profiles, commands, and flags are in [Equip](#equip). The same notes, written ou
 | <img src="assets/dots/algorithms.svg" alt="" width="16" height="16"> | <img alt="Algorithms 8" src="https://img.shields.io/badge/Algorithms-8-2DD4BF?style=flat-square&labelColor=16141f"> | Algorithm selection, pathfinding, dynamic programming, and estimation. [list](docs/SKILLS.md#algorithms) | [`packs/domains/algorithms`](packs/domains/algorithms/ENGAGE.md) | No profile. Install a named skill with `--extra`. |
 | <img src="assets/dots/computer-vision.svg" alt="" width="16" height="16"> | <img alt="Computer vision 201" src="https://img.shields.io/badge/Computer_vision-201-22D3EE?style=flat-square&labelColor=16141f"> | OpenCV, training, deployment, and frontier vision-model design. [highlight](#computer-vision) and [list](docs/SKILLS.md#computer-vision) | [`packs/domains/computer-vision`](packs/domains/computer-vision/ENGAGE.md) | `computer-vision`, or `-AllComputerVision` / `--all-computer-vision` for every skill. |
 | <img src="assets/dots/design.svg" alt="" width="16" height="16"> | <img alt="Design 141" src="https://img.shields.io/badge/Design-141-F0ABFC?style=flat-square&labelColor=16141f"> | React, shadcn, Tailwind, visual and interaction design, Apple HIG, 3D web, art direction, architecture principles, human-centered design, and design systems. [highlight](#design) and [list](docs/SKILLS.md#design) | [`packs/domains/design`](packs/domains/design/ENGAGE.md) | No profile. Install a named skill with `--extra gas-design-<topic>`. |
-| <img src="assets/dots/claude-templates.svg" alt="" width="16" height="16"> | <img alt="Claude templates 860" src="https://img.shields.io/badge/Claude_templates-860-60A5FA?style=flat-square&labelColor=16141f"> | Specialist catalog used from Cursor. The folder name is historical. [list](docs/SKILLS.md#claude-templates) | [`packs/domains/claude-templates`](packs/domains/claude-templates/ENGAGE.md) | No profile. Install a named skill with `--extra`. |
+| <img src="assets/dots/engineering.svg" alt="" width="16" height="16"> | <img alt="Engineering 17" src="https://img.shields.io/badge/Engineering-17-E2E8F0?style=flat-square&labelColor=16141f"> | Engineer developmental skills that run on every turn: prompt refinement into agentic-development terms, prompt engineering and agent briefs, and de-slop for every form factor. [highlight](#engineering) and [list](docs/SKILLS.md#engineering) | [`packs/domains/engineering`](packs/domains/engineering/ENGAGE.md) | `engineer`, or `--extra gas-eng-<topic>` for one skill. |
+| <img src="assets/dots/claude-templates.svg" alt="" width="16" height="16"> | <img alt="Claude templates 861" src="https://img.shields.io/badge/Claude_templates-861-60A5FA?style=flat-square&labelColor=16141f"> | Specialist catalog used from Cursor. The folder name is historical. [list](docs/SKILLS.md#claude-templates) | [`packs/domains/claude-templates`](packs/domains/claude-templates/ENGAGE.md) | No profile. Install a named skill with `--extra`. |
 | <img src="assets/dots/cad.svg" alt="" width="16" height="16"> | <img alt="CAD router 0" src="https://img.shields.io/badge/CAD_router-0-FF8A3D?style=flat-square&labelColor=16141f"> | Router for SolidCraft, SolidWorks, and Fusion. The skill files are the specialty rows below. [list](docs/SKILLS.md#cad) | [`packs/domains/cad`](packs/domains/cad/ENGAGE.md) | `cad` writes a bridge rule and does not copy the specialty trees. |
 | <img src="assets/dots/solidcraft.svg" alt="" width="16" height="16"> | <img alt="SolidCraft 362" src="https://img.shields.io/badge/SolidCraft-362-FF7A45?style=flat-square&labelColor=16141f"> | SolidCraft parametric CAD methodology. [list](docs/SKILLS.md#solidcraft) | [`packs/harvested/skills/SolidCraft`](packs/harvested/skills/SolidCraft) | Not copied by `/equip`. Open from the pack after sync. |
 | <img src="assets/dots/solidworks.svg" alt="" width="16" height="16"> | <img alt="SolidWorks Agent 358" src="https://img.shields.io/badge/SolidWorks_Agent-358-F0B429?style=flat-square&labelColor=16141f"> | SolidWorks Agent methodology. Most names also exist in the SolidCraft tree. [list](docs/SKILLS.md#solidworks) | [`packs/harvested/skills/SolidWorks Agent`](packs/harvested/skills/SolidWorks Agent) | Not copied by `/equip`. Open from the pack after sync. |
 | <img src="assets/dots/fritzing.svg" alt="" width="16" height="16"> | <img alt="Fritzing 1" src="https://img.shields.io/badge/Fritzing-1-A3E635?style=flat-square&labelColor=16141f"> | Breadboard and electronics schematic harness. [list](docs/SKILLS.md#fritzing) | [`packs/harvested/skills/Fritzing`](packs/harvested/skills/Fritzing) | No profile. Install a named skill with `--extra`. |
 | <img src="assets/dots/rea.svg" alt="" width="16" height="16"> | <img alt="Reverse Engineer Anything 5" src="https://img.shields.io/badge/Reverse_Engineer_Anything-5-FB7185?style=flat-square&labelColor=16141f"> | Local reverse-engineering workflows. [list](docs/SKILLS.md#rea) | [`packs/harvested/skills/Reverse Engineer Anything`](packs/harvested/skills/Reverse Engineer Anything) | No profile. Install a named skill with `--extra`. |
-| <img src="assets/dots/runtimes.svg" alt="" width="16" height="16"> | <img alt="Runtime archive 873" src="https://img.shields.io/badge/Runtime_archive-873-818CF8?style=flat-square&labelColor=16141f"> | Claude template archive for non-Cursor adapters. Most names also exist under Claude templates. [list](docs/SKILLS.md#runtimes) | [`packs/runtimes`](packs/runtimes) | Not installed by `/equip`. |
+| <img src="assets/dots/runtimes.svg" alt="" width="16" height="16"> | <img alt="Runtime archive 874" src="https://img.shields.io/badge/Runtime_archive-874-818CF8?style=flat-square&labelColor=16141f"> | Claude template archive for non-Cursor adapters. Most names also exist under Claude templates. [list](docs/SKILLS.md#runtimes) | [`packs/runtimes`](packs/runtimes) | Not installed by `/equip`. |
 
 <p align="center"><img src="assets/stats.svg" alt="Skill counts by pack" width="100%"></p>
 
@@ -110,6 +112,7 @@ The five rules are `task-completion-checklist`, `no-destructive-commands`, `sens
 | `aws` | `standard`, plus `aws-auth`, `aws-iam`, `aws-compute`, `aws-serverless`, `aws-security`, `signing-in-to-aws`, `aws-domain.mdc`, and `aws-specialist`. | The repo uses CDK, IAM, or serverless. |
 | `cad` | `standard`, plus `cad-domain.mdc`, and `chief-engineer` when `packs/harvested/agents/SolidCraft/chief-engineer.md` exists. It leaves the CAD trees in the pack. `install-into-repo-public.ps1` rejects this profile. | The repo is SolidCraft, SolidWorks, or Fusion. |
 | `computer-vision` | `standard`, plus `gas-cv-assess-existing`, `gas-cv-improve-loop`, `gas-cv-framework-map`, `gas-cv-metrics`, `gas-cv-model-selection`, `gas-cv-foundation-flywheel`, `gas-cv-fm-router`, `computer-vision-domain.mdc`, `computer-vision-specialist`, and `GETTING-STARTED.md`. A `gas-cv-*` copy also copies its command file and any `.py` beside the skill. | The repo is OpenCV, detection, or an in-house vision model. |
+| `engineer` | `standard`, plus every `gas-eng-*` skill and command, the always-on rules `gas-eng-prompt-refiner.mdc` and `gas-eng-de-slop.mdc`, `engineering-domain.mdc`, `engineer-specialist`, and the Claude Code hook `.claude/hooks/gas-eng-always-on.js` (wired in `.claude/settings.json` only when that file does not exist). | You want every request refined and every result de-slopped, on every turn, with no slash command. |
 
 ### Node CLI
 
@@ -221,6 +224,19 @@ flowchart LR
   profiles --> cursor[".cursor/"]
   cursor --> app["app repo"]
 ```
+
+<p align="center"><img src="assets/headers/engineering.svg" alt="" width="100%"></p>
+
+## Engineering
+
+Engineer developmental skills, modeled on gstack (role skills that chain and hand artifacts forward) and pstack (one always-on mode skill that routes the rest). Three of them run on every turn without invocation: `gas-eng-mode`, `gas-eng-prompt-refiner`, and `gas-eng-de-slop`. In Cursor that is two `alwaysApply: true` rules; in Claude Code it is a `UserPromptSubmit` hook. The rest load when a turn needs them, or by slash command.
+
+| Sub-pack | Covers | Start with |
+|---|---|---|
+| [`prompt/`](packs/domains/engineering/prompt/ENGAGE.md) | Prompt refiner (user words to goal, scope, constraints, done-when in agentic-development terms), intent extraction, vocabulary map, ambiguity gate, agent briefs, prompt compression, prompt engineering, prompt review | `/gas-eng-prompt-refiner` |
+| [`de-slop/`](packs/domains/engineering/de-slop/ENGAGE.md) | Slop prevention for chat replies, code, docs and commits and PRs, UI copy, tests, and data and charts, plus `slop_scan.py` for a mechanical pass before publishing | `/gas-eng-de-slop` |
+
+Install with `--profile engineer`. Open the grouped list in [docs/ENGINEERING.md](docs/ENGINEERING.md). Router: [ENGAGE.md](packs/domains/engineering/ENGAGE.md). First session: [GETTING-STARTED.md](packs/domains/engineering/GETTING-STARTED.md). Check the pack: `python3 packs/domains/engineering/validate_pack.py`.
 
 <p align="center"><img src="assets/headers/design.svg" alt="" width="100%"></p>
 

@@ -7,13 +7,28 @@ gen_skill_index.py calls this after it counts SKILL.md files.
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
-FONT_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
+
+
+def _font_dir() -> str:
+    """DejaVu Sans Mono: system path on Linux, else the copy bundled with matplotlib."""
+    linux = "/usr/share/fonts/truetype/dejavu"
+    if os.path.exists(os.path.join(linux, "DejaVuSansMono.ttf")):
+        return linux
+    try:
+        import matplotlib
+        return os.path.join(os.path.dirname(matplotlib.__file__), "mpl-data", "fonts", "ttf")
+    except ImportError:
+        return linux
+
+
+FONT = os.path.join(_font_dir(), "DejaVuSansMono-Bold.ttf")
+FONT_REG = os.path.join(_font_dir(), "DejaVuSansMono.ttf")
 
 # Violet, magenta, orange from the banner, plus teal, green, and gold.
 PALETTE = {
@@ -27,6 +42,7 @@ PALETTE = {
     "algorithms": "#2DD4BF",
     "computer-vision": "#22D3EE",
     "design": "#F0ABFC",
+    "engineering": "#E2E8F0",
     "claude-templates": "#60A5FA",
     "cad": "#FF8A3D",
     "solidcraft": "#FF7A45",
@@ -50,6 +66,7 @@ SECTIONS = [
     ("overview", "SKILL OVERVIEW"),
     ("equip", "EQUIP"),
     ("design", "DESIGN"),
+    ("engineering", "ENGINEERING"),
     ("computer-vision", "COMPUTER VISION"),
     ("coding-research", "CODING: SPEED AND RESEARCH"),
     ("repo-layout", "REPO LAYOUT"),

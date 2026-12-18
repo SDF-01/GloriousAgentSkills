@@ -10,6 +10,7 @@ You are working with the **GloriousAgentSkills** public pack. Source of truth is
 3. Open `packs/domains/<domain>/ENGAGE.md` when the task matches a domain (CAD, UI, gamedev, AWS, computer vision, coding performance and research-grade methods, superpowers, claude-templates catalog).
 4. For CAD: open `packs/domains/cad/ENGAGE.md` first, then one skill from SolidCraft or SolidWorks Agent. Do not invent host runners or MCP URLs.
 5. For frontend, visual, interaction, Apple HIG, 3D web, accessibility, or design-system work: open `packs/domains/design/ENGAGE.md`, run `gas-design-start`, open one sub-pack router, and finish with `gas-design-critique`.
+5a. On every turn, follow `gas-eng-mode` (`packs/domains/engineering/ENGAGE.md`): refine the request with `gas-eng-prompt-refiner` before acting, and run `gas-eng-de-slop` on the result before delivering it.
 6. Use `scripts/install-into-repo.ps1` to copy a thin slice into an app repo. Do not copy the entire library into every project.
 7. Do not invent secrets, production deploy targets, or machine-local paths.
 8. Run applicable tests before claiming work is complete.
@@ -38,6 +39,7 @@ Full map: `RUNTIMES.md`. Adapters under `packs/runtimes/*/adapters/` are for non
 | Fritzing / RE | `packs/harvested/skills/{Fritzing,Reverse Engineer Anything}/` |
 | Superpowers workflows | `packs/domains/superpowers/ENGAGE.md` |
 | Design theory and frontend craft (`/gas-design-*`) | `packs/domains/design/ENGAGE.md`, `docs/DESIGN.md` |
+| Prompt refinement, prompt engineering, de-slop (`/gas-eng-*`, always on) | `packs/domains/engineering/ENGAGE.md`, `docs/ENGINEERING.md` |
 | Live Cursor tree (after sync) | `.cursor/skills/`, `.cursor/rules/` |
 | Category counts | `packs/CATEGORIES.md` |
 | Equip command | `.cursor/commands/equip.md` |
