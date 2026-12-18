@@ -10,6 +10,7 @@ When the user request matches a row, open ENGAGE.md or the matching skill first,
 | Intent signals | Open first |
 |---|---|
 | CAD, SolidWorks, Fusion, Fusion 360, SolidCraft, parametric part, assembly, STEP, FDM part, loft, clevis, mesh reverse | `packs/domains/cad/ENGAGE.md` + `.cursor/skills/cad/` + `.cursor/rules/cad/` |
+| Blender, hard-surface, sci-fi design, mech, mecha, greebles, kitbash, panel lines, sci-fi prop or corridor, or any CAD design styling | `/gas-cad-scifi` + `packs/domains/cad/scifi/ENGAGE.md` |
 | Fritzing, breadboard, electronics schematic (Fritzing) | `.cursor/skills/` Fritzing / `packs/harvested/skills/Fritzing/` |
 | Reverse engineer binary, REA, artifact RE | `packs/harvested/skills/Reverse Engineer Anything/` |
 | UI, UX, landing, layout, component visual, Mobbin, Figma | `.cursor/skills/ui-ux/` + `packs/domains/ui-ux/ENGAGE.md` |

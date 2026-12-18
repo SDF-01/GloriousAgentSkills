@@ -1,0 +1,17 @@
+---
+description: Standing sci-fi hard-surface design style for all CAD and Blender design work (Fusion 360, SolidWorks, SolidCraft, Blender). Routes to /gas-cad-scifi.
+globs: "**/*.{f3d,f3z,blend,step,stp,stl,3mf,py}"
+alwaysApply: false
+---
+
+# Sci-fi hard-surface style (default for CAD and Blender design)
+
+When the task designs, styles, or details a part, prop, vehicle, mech, environment, or accessory in CAD or Blender, apply `/gas-cad-scifi` by default unless the user says the part is plain functional or asks for another style.
+
+- Open `packs/domains/cad/scifi/skills/gas-cad-scifi/SKILL.md` first, then route with `packs/domains/cad/scifi/ENGAGE.md`.
+- Run the six passes in order: brief, blockout, secondary forms, panelization, tertiary detail, finish. No detail before the blockout silhouette is approved.
+- Function first: every vent, seam, fastener, light, and label has a stated job.
+- Chamfer over fillet, constant panel gaps, 60-30-10 color by role, rest areas protected.
+- Engineering contracts still win: real fits, tolerances, and clearance rules from the CAD rules are never broken for looks.
+- Original designs only; no copied franchise geometry, names, or logos.
+- Finish with `/gas-cad-scifi-critique`.

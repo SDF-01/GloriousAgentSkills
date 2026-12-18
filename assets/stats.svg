@@ -17,7 +17,7 @@
 <rect x="300" y="192" width="28" height="16" rx="4" fill="#FF6B9D"/>
 <text x="980" y="204" fill="#FF6B9D" font-family="DejaVu Sans Mono, monospace" font-size="14">39</text>
 <text x="24" y="240" fill="#c4bed6" font-family="DejaVu Sans Mono, monospace" font-size="14">Gamedev</text>
-<rect x="300" y="228" width="421" height="16" rx="4" fill="#A855F7"/>
+<rect x="300" y="228" width="422" height="16" rx="4" fill="#A855F7"/>
 <text x="980" y="240" fill="#A855F7" font-family="DejaVu Sans Mono, monospace" font-size="14">576</text>
 <text x="24" y="276" fill="#c4bed6" font-family="DejaVu Sans Mono, monospace" font-size="14">Coding</text>
 <rect x="300" y="264" width="58" height="16" rx="4" fill="#E040FB"/>
@@ -39,10 +39,10 @@
 <text x="980" y="456" fill="#E2E8F0" font-family="DejaVu Sans Mono, monospace" font-size="14">17</text>
 <text x="24" y="492" fill="#c4bed6" font-family="DejaVu Sans Mono, monospace" font-size="14">Claude templates</text>
 <rect x="300" y="480" width="630" height="16" rx="4" fill="#60A5FA"/>
-<text x="980" y="492" fill="#60A5FA" font-family="DejaVu Sans Mono, monospace" font-size="14">861</text>
+<text x="980" y="492" fill="#60A5FA" font-family="DejaVu Sans Mono, monospace" font-size="14">860</text>
 <text x="24" y="528" fill="#c4bed6" font-family="DejaVu Sans Mono, monospace" font-size="14">CAD router</text>
-<rect x="300" y="516" width="0" height="16" rx="4" fill="#FF8A3D"/>
-<text x="980" y="528" fill="#FF8A3D" font-family="DejaVu Sans Mono, monospace" font-size="14">0</text>
+<rect x="300" y="516" width="22" height="16" rx="4" fill="#FF8A3D"/>
+<text x="980" y="528" fill="#FF8A3D" font-family="DejaVu Sans Mono, monospace" font-size="14">31</text>
 <text x="24" y="564" fill="#c4bed6" font-family="DejaVu Sans Mono, monospace" font-size="14">SolidCraft</text>
 <rect x="300" y="552" width="265" height="16" rx="4" fill="#FF7A45"/>
 <text x="980" y="564" fill="#FF7A45" font-family="DejaVu Sans Mono, monospace" font-size="14">362</text>
@@ -57,6 +57,6 @@
 <text x="980" y="672" fill="#FB7185" font-family="DejaVu Sans Mono, monospace" font-size="14">5</text>
 <text x="24" y="708" fill="#c4bed6" font-family="DejaVu Sans Mono, monospace" font-size="14">Runtime archive</text>
 <rect x="300" y="696" width="640" height="16" rx="4" fill="#818CF8"/>
-<text x="980" y="708" fill="#818CF8" font-family="DejaVu Sans Mono, monospace" font-size="14">874</text>
-<text x="600" y="746" text-anchor="middle" fill="#78d2aa" font-family="DejaVu Sans Mono, monospace" font-size="16">3664 SKILL.md files</text>
+<text x="980" y="708" fill="#818CF8" font-family="DejaVu Sans Mono, monospace" font-size="14">873</text>
+<text x="600" y="746" text-anchor="middle" fill="#78d2aa" font-family="DejaVu Sans Mono, monospace" font-size="16">3693 SKILL.md files</text>
 </svg>
